@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目时间轴 · 横向视口管理</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>项目时间轴</h1>
+    <div class="toolbar">
+      <button id="zoom-out" type="button" aria-label="缩小">－</button>
+      <button id="zoom-in" type="button" aria-label="放大">＋</button>
+      <button id="reset-view" type="button">重置视口</button>
+      <span class="hint">滚轮以光标为锚点缩放 · 拖动平移 · ←→ 移动选中</span>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="筛选">
+    <label>类型 <select id="filter-kind"></select></label>
+    <label>状态 <select id="filter-status"></select></label>
+    <label>负责人 <select id="filter-owner"><option value="">全部</option></select></label>
+    <button id="apply-filter" type="button">应用筛选</button>
+    <button id="clear-filter" type="button">清除筛选</button>
+    <span id="filter-state" class="filter-state"></span>
+  </section>
+
+  <main>
+    <div id="timeline-scroll" class="timeline-scroll" tabindex="0"
+         aria-label="横向时间轴，支持方向键移动">
+      <div id="timeline-canvas" class="timeline-canvas">
+        <div id="ruler" class="ruler"></div>
+        <div id="track" class="track"></div>
+      </div>
+    </div>
+    <div id="selection-readout" class="readout" aria-live="polite"></div>
+  </main>
+
+  <aside id="detail-panel" class="detail-panel hidden" role="dialog" aria-modal="true">
+    <div class="detail-head">
+      <button id="detail-back" type="button">← 返回时间轴</button>
+      <h2 id="detail-title"></h2>
+    </div>
+    <dl id="detail-body" class="detail-body"></dl>
+    <div class="detail-actions">
+      <label>状态
+        <select id="detail-status">
+          <option value="pending">pending</option>
+          <option value="active">active</option>
+          <option value="done">done</option>
+        </select>
+      </label>
+      <button id="detail-save" type="button">后台写回</button>
+      <button id="detail-confirm" type="button" disabled>用户确认</button>
+    </div>
+    <p id="detail-session-state" class="session-state"></p>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
