@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>并发下载队列联调台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>并发下载队列</h1>
+      <div class="proxy-meta">
+        代理版本：<span id="proxy-version">读取中…</span>
+        <span class="dot" id="proxy-dot"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="sources-title">
+        <h2 id="sources-title">输入来源</h2>
+        <p class="hint">移除来源只删除界面引用；已入队任务保留来源快照，失败后仍可定位来源与版本。</p>
+        <form id="source-form" class="source-form">
+          <input id="source-label" placeholder="来源名称，例如 报表A" required />
+          <input id="source-url" placeholder="相对路径 /mock/alpha.txt 或完整 URL" required />
+          <input id="source-version" placeholder="来源版本，例如 v1.2" />
+          <button type="submit">添加来源</button>
+        </form>
+        <ul id="source-list" class="source-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="queue-title">
+        <h2 id="queue-title">队列控制</h2>
+        <div class="controls">
+          <label>并发上限
+            <input id="concurrency" type="number" min="1" max="8" value="3" />
+          </label>
+          <label>自动重试
+            <input id="max-retries" type="number" min="0" max="6" value="2" />
+          </label>
+          <button id="btn-enqueue-selected" type="button">下载选中来源</button>
+          <button id="btn-pause" type="button">暂停队列</button>
+          <button id="btn-resume" type="button" disabled>恢复队列</button>
+          <button id="btn-close" type="button" class="danger">关闭并释放</button>
+        </div>
+        <div class="controls">
+          <label class="check"><input id="opt-flaky" type="checkbox" /> 注入 flaky（前两次 500，验证重试）</label>
+          <label class="check"><input id="opt-fail" type="checkbox" /> 强制失败（验证失败隔离与汇总）</label>
+          <label class="check"><input id="opt-delay" type="checkbox" /> 附加 400ms 延迟（观察并发）</label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">任务列表</h2>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">完成汇总</h2>
+        <div id="summary" class="summary"></div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
