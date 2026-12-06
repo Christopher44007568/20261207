@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多面板工作区 · Multi-panel Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">5×</div>
+      <div>
+        <p class="eyebrow">MULTI-PANEL WORKSPACE</p>
+        <h1>多面板工作区</h1>
+        <p class="profile-copy" id="profile-copy">正在读取布局…</p>
+      </div>
+    </div>
+
+    <div class="toolbar" aria-label="工作区设置">
+      <label class="control">
+        <span>设备</span>
+        <select id="device-select">
+          <option value="desktop">桌面</option>
+          <option value="tablet">平板</option>
+          <option value="phone">手机</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>任务模式</span>
+        <select id="task-select">
+          <option value="authoring">创作</option>
+          <option value="review">审阅</option>
+          <option value="debug">调试</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>断点</span>
+        <select id="breakpoint-select">
+          <option value="compact">Compact &lt; 720</option>
+          <option value="medium">Medium 720–1099</option>
+          <option value="wide">Wide ≥ 1100</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>过滤</span>
+        <select id="filter-select">
+          <option value="all">全部</option>
+          <option value="pending">待处理</option>
+          <option value="errors">错误</option>
+        </select>
+      </label>
+      <label class="control control-check">
+        <input type="checkbox" id="auto-breakpoint" checked>
+        <span>随窗口切换断点</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="workspace-card" aria-labelledby="workspace-title">
+      <div class="stage-toolbar">
+        <div class="stage-title">
+          <h2 id="workspace-title">工作区</h2>
+          <span class="scope-pill" id="scope-pill">desktop/authoring/wide</span>
+        </div>
+        <div class="stage-actions" role="group" aria-label="布局操作">
+          <button class="text-button" id="direction-button" type="button">
+            <span class="button-glyph" aria-hidden="true">⇄</span>
+            切换为纵向
+          </button>
+          <button class="text-button" data-preset="balanced" type="button">均衡</button>
+          <button class="text-button" data-preset="canvas" type="button">画布优先</button>
+          <button class="text-button" data-preset="inspect" type="button">检查优先</button>
+        </div>
+      </div>
+      <div class="workspace-scroll" id="workspace-scroll" tabindex="0">
+        <div class="panels" id="panels" data-direction="horizontal" aria-label="多面板工作区"></div>
+      </div>
+      <div class="workspace-foot">
+        <span id="fit-status" role="status">正在计算可容纳尺寸…</span>
+        <span class="legend"><i></i>拖动分隔条调整尺寸，尺寸按设备 / 任务模式 / 断点独立保存</span>
+      </div>
+    </section>
+
+    <section class="ops-grid" aria-label="并发与环节控制">
+      <article class="ops-card" id="layout-ops">
+        <header>
+          <div>
+            <p class="eyebrow">OPTIMISTIC LOCK</p>
+            <h2>布局写入</h2>
+          </div>
+          <span class="save-state" id="save-state">rev 0</span>
+        </header>
+        <p class="ops-copy">自动保存会携带读取时的 revision。并发写入不会覆盖，
+          服务器返回 409 与两份完整布局，等待你明确选择。</p>
+        <div class="ops-actions">
+          <button class="primary-button" id="simulate-conflict" type="button">模拟并发写入</button>
+          <button class="text-button" id="reset-layout" type="button">恢复本断点默认</button>
+        </div>
+        <div class="conflict-box" id="conflict-box" hidden aria-live="polite"></div>
+      </article>
+
+      <article class="ops-card" id="session-ops">
+        <header>
+          <div>
+            <p class="eyebrow">ATTEMPT GENERATION</p>
+            <h2>多面板环节</h2>
+          </div>
+          <span class="attempt-pill" id="attempt-pill">未打开</span>
+        </header>
+        <p class="ops-copy">失败步骤会关闭当前尝试。重新打开环节后，旧 attemptId
+          的迟到数据只记入拒收审计，不会进入当前面板。</p>
+        <div class="ops-actions">
+          <button class="primary-button" id="open-session" type="button">打开环节</button>
+          <button class="text-button" id="fail-session" type="button" disabled>使步骤失败</button>
+          <button class="text-button" id="reopen-session" type="button" disabled>重新打开</button>
+          <button class="text-button" id="simulate-late" type="button" disabled>模拟迟到数据</button>
+        </div>
+        <div class="session-log" id="session-log" aria-live="polite">
+          <span class="muted">打开环节后显示尝试代次与数据接收状态。</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
