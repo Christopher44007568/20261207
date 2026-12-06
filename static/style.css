@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+header { padding: 16px 24px 8px; }
+header h1 { margin: 0; font-size: 20px; }
+.hint { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
+
+.controls {
+  display: flex; gap: 12px; align-items: center;
+  padding: 12px 24px; flex-wrap: wrap;
+}
+#add-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input, select, button {
+  background: #1e293b; color: #e2e8f0;
+  border: 1px solid #334155; border-radius: 6px;
+  padding: 6px 10px; font-size: 13px;
+}
+button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
+button:hover { background: #1d4ed8; }
+button.ghost { background: transparent; border-color: #475569; }
+button.ghost:hover { background: #1e293b; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+main { display: grid; grid-template-columns: 1fr 320px; gap: 16px; padding: 0 24px 24px; }
+section h2 { font-size: 15px; margin: 8px 0; }
+#running-info { font-size: 12px; color: #94a3b8; font-weight: normal; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1e293b; }
+th { color: #94a3b8; font-weight: 600; }
+td.actions { white-space: nowrap; }
+td.actions button { margin-right: 4px; padding: 3px 8px; font-size: 12px; }
+td.actions select { padding: 2px 4px; font-size: 12px; }
+
+.stage { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.stage-queued  { background: #334155; }
+.stage-loading { background: #1d4ed8; }
+.stage-paused  { background: #a16207; }
+.stage-done    { background: #15803d; }
+.stage-failed  { background: #b91c1c; }
+
+.prio-high { color: #f87171; }
+.prio-mid  { color: #fbbf24; }
+.prio-low  { color: #94a3b8; }
+
+.previews { display: flex; flex-direction: column; gap: 12px; }
+.region {
+  border: 1px solid #334155; border-radius: 8px; padding: 10px;
+  min-height: 90px; background: #111c30;
+}
+.region h3 { margin: 0 0 8px; font-size: 13px; color: #94a3b8; }
+.region-body img { max-width: 100%; border-radius: 4px; display: block; }
+.region-body .err {
+  border: 1px dashed #b91c1c; border-radius: 6px;
+  padding: 8px; font-size: 12px; color: #fca5a5;
+}
+.region-body .ok { font-size: 12px; color: #86efac; word-break: break-all; }
+.region-body .empty { font-size: 12px; color: #475569; }

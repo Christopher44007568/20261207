@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资源加载优先级面板</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>资源加载优先级面板</h1>
+    <p class="hint">本地联调服务：Go :8080 /api/load（延迟响应，异常返回原因）</p>
+  </header>
+
+  <section class="controls">
+    <form id="add-form">
+      <select id="f-kind">
+        <option value="script">脚本</option>
+        <option value="image">图像</option>
+        <option value="font">字体</option>
+      </select>
+      <input id="f-name" placeholder="资源名" required>
+      <select id="f-priority">
+        <option value="3">高</option>
+        <option value="2" selected>中</option>
+        <option value="1">低</option>
+      </select>
+      <input id="f-latency" type="number" value="1500" min="0" max="30000" step="100" title="延迟 ms">
+      <label><input id="f-fail" type="checkbox"> 模拟失败</label>
+      <button type="submit">添加任务</button>
+    </form>
+    <button id="seed-btn" type="button">填充示例任务</button>
+  </section>
+
+  <main>
+    <section class="queue">
+      <h2>任务队列 <span id="running-info"></span></h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>类型</th><th>名称</th><th>优先级</th><th>阶段</th><th>信息</th><th>操作</th></tr>
+        </thead>
+        <tbody id="task-list"></tbody>
+      </table>
+    </section>
+
+    <section class="previews">
+      <h2>资源区域</h2>
+      <div class="region" id="region-script" data-kind="script">
+        <h3>脚本</h3><div class="region-body"></div>
+      </div>
+      <div class="region" id="region-image" data-kind="image">
+        <h3>图像</h3><div class="region-body"></div>
+      </div>
+      <div class="region" id="region-font" data-kind="font">
+        <h3>字体</h3><div class="region-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
