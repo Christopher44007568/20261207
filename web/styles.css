@@ -1,0 +1,203 @@
+:root {
+  --ink: #1f2430;
+  --muted: #5b6472;
+  --line: #d7dce4;
+  --accent: #1f6feb;
+  --control-h: 2.5rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: "Guide Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: #f4f6f9;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.page-header h1 { font-size: 1.1rem; margin: 0; }
+.width-lab { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+button {
+  min-height: var(--control-h);
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The sidebar is the query container: the guide reacts to the
+   sidebar width, not the viewport. */
+.sidebar {
+  container-type: inline-size;
+  container-name: guide;
+  width: 640px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.guide-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem; /* reserved so a late webfont never shifts controls */
+}
+.guide-head h2 { margin: 0; font-size: 1.05rem; }
+.progress { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+/* Media slot reserves its box up front (aspect-ratio + fixed height
+   fallback), so a late image cannot push or cover the buttons. */
+.guide-media {
+  margin: 0.75rem 0;
+  aspect-ratio: 16 / 9;
+  min-height: 120px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9edf3;
+  position: relative;
+}
+.guide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.media-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: repeating-linear-gradient(45deg, #eef1f6, #eef1f6 12px, #e6eaf1 12px, #e6eaf1 24px);
+}
+
+.guide-body { min-height: 3.5rem; }
+.guide-body p { margin: 0.25rem 0 0.75rem; line-height: 1.6; }
+
+.guide-controls {
+  display: flex;
+  gap: 0.5rem;
+  min-height: var(--control-h); /* buttons keep their hit area while assets load */
+}
+
+.guide-summary { margin-top: 0.75rem; color: var(--muted); }
+
+/* ---- Container-driven layouts ---- */
+
+/* Wide sidebar: horizontal layout, media beside the text. */
+@container guide (min-width: 560px) {
+  .guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "head head"
+      "media body"
+      "media controls"
+      "summary summary";
+    column-gap: 1rem;
+    align-items: start;
+  }
+  .guide-head { grid-area: head; }
+  .guide-media { grid-area: media; margin: 0; }
+  .guide-body { grid-area: body; }
+  .guide-controls { grid-area: controls; }
+  .guide-summary { grid-area: summary; }
+}
+
+/* Narrow sidebar: collapsed summary only; media and controls step
+   aside so the summary stays readable and nothing overlaps. */
+@container guide (max-width: 319px) {
+  .guide-media,
+  .guide-body,
+  .guide-controls { display: none; }
+  .guide-summary { margin-top: 0.5rem; }
+}
+
+/* ---- Container-check panel ---- */
+
+.check-panel {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.check-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2rem;
+}
+.check-head h2 { margin: 0; font-size: 1rem; }
+.version-tag { color: var(--muted); font-size: 0.8rem; }
+
+.check-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.check-status { min-height: 1.4rem; margin: 0.25rem 0; color: var(--muted); font-size: 0.9rem; }
+
+.check-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@container guide (max-width: 479px) {
+  .check-lists { grid-template-columns: 1fr; }
+}
+.check-lists h3 { margin: 0.25rem 0; font-size: 0.9rem; }
+.step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+.step-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 2rem;
+  font-size: 0.9rem;
+}
+.step-list li.running { border-color: var(--accent); }
+.step-list .badge { margin-left: auto; color: var(--muted); font-size: 0.75rem; }
+.step-list input[type="checkbox"] { width: 1rem; height: 1rem; }
+
+/* ---- Print: hide interactive controls, keep content order ---- */
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .sidebar { width: auto; max-width: none; border: none; padding: 0; }
+  /* Collapsed/窄布局被隐藏的正文在打印时恢复，保持 DOM 顺序输出 */
+  .guide-media,
+  .guide-body { display: block !important; }
+  .guide { display: block !important; }
+  .guide-summary { display: block; }
+  .guide-summary > p { display: block; }
+  details > summary { display: none; }
+  details[open] > p, details > p { display: block; }
+  .check-actions { display: none !important; }
+  .check-lists { grid-template-columns: 1fr 1fr; }
+}

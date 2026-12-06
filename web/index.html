@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>展项讲解 · 容器查询演示</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header no-print">
+    <h1>展项讲解组件</h1>
+    <label class="width-lab">
+      侧栏宽度
+      <input id="width-slider" type="range" min="220" max="720" step="10" value="640">
+      <output id="width-out" for="width-slider">640px</output>
+    </label>
+    <button id="print-btn" type="button">打印</button>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <section id="exhibit-guide" class="guide" aria-label="展项讲解">
+      <header class="guide-head">
+        <h2 id="step-title">展项讲解</h2>
+        <span id="step-progress" class="progress" aria-live="polite"></span>
+      </header>
+
+      <figure class="guide-media" id="media-slot">
+        <img id="step-img" alt="" width="640" height="360">
+        <figcaption id="media-fallback" class="media-fallback" hidden></figcaption>
+      </figure>
+
+      <div class="guide-body">
+        <p id="step-text"></p>
+      </div>
+
+      <nav class="guide-controls no-print" aria-label="讲解步骤">
+        <button id="prev-btn" type="button">上一步</button>
+        <button id="next-btn" type="button">下一步</button>
+      </nav>
+
+      <details class="guide-summary">
+        <summary>讲解摘要</summary>
+        <p id="summary-text"></p>
+      </details>
+    </section>
+
+    <section id="check-panel" class="check-panel" aria-label="容器查环节">
+      <header class="check-head">
+        <h2>容器查环节</h2>
+        <span class="version-tag">响应版本 <code id="api-version">–</code></span>
+      </header>
+
+      <div class="check-actions no-print">
+        <button id="run-btn" type="button" data-focus-key="run">执行</button>
+        <button id="cancel-btn" type="button" data-focus-key="cancel" disabled>取消任务</button>
+        <button id="retry-btn" type="button" data-focus-key="retry">重试未执行</button>
+        <button id="reset-btn" type="button" data-focus-key="reset">重置</button>
+      </div>
+
+      <p id="check-status" class="check-status" role="status"></p>
+
+      <div class="check-lists">
+        <section aria-label="已完成清单">
+          <h3>已完成</h3>
+          <ul id="done-list" class="step-list"></ul>
+        </section>
+        <section aria-label="待处理清单">
+          <h3>待处理</h3>
+          <ul id="pending-list" class="step-list"></ul>
+        </section>
+      </div>
+    </section>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
