@@ -1,0 +1,14 @@
+{
+	"name": "snapreader-editor",
+	"version": "1.0.0",
+	"private": true,
+	"description": "CSS scroll snap editor with a Go boundary stub",
+	"type": "module",
+	"scripts": {
+		"test": "node --test \"web-tests/**/*.test.js\"",
+		"serve": "go run ./cmd/snapreader"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}

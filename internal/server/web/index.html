@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 滚动捕捉编辑器 · 横向章节阅读器</title>
+	<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+	<header class="app-header">
+		<h1>CSS 滚动捕捉编辑器</h1>
+		<p class="subtitle">横向章节阅读器 · 本地 Go 接口桩按版本提供边界数据</p>
+	</header>
+
+	<main class="layout">
+		<section class="panel reader-panel" aria-label="阅读器">
+			<div class="reader-toolbar">
+				<label>边界版本
+					<select id="version-select"></select>
+				</label>
+				<button type="button" id="toggle-snap">临时关闭捕捉</button>
+				<button type="button" id="undo-btn" disabled>撤销</button>
+				<button type="button" id="reload-btn">重新加载</button>
+			</div>
+			<div id="reader" class="reader" tabindex="0"
+				aria-label="横向章节滚动区，方向键跳转章节"></div>
+			<div class="marker-bar">
+				<span>当前目标：<strong id="current-target">—</strong></span>
+				<span>下一目标：<strong id="next-target">—</strong></span>
+				<span>状态：<strong id="snap-status" data-status="empty">—</strong></span>
+				<span>边界修订：<strong id="revision">0</strong></span>
+			</div>
+			<p id="status-line" class="status-line" data-level="info"></p>
+		</section>
+
+		<section class="panel" aria-label="捕捉设置">
+			<h2>捕捉设置</h2>
+			<form id="settings-form">
+				<label>吸附对齐
+					<select name="align">
+						<option value="start">start（起点对齐）</option>
+						<option value="center">center（居中对齐）</option>
+					</select>
+				</label>
+				<label>容器 scroll-padding（px）
+					<input name="scrollPadding" type="number" min="0" value="24">
+				</label>
+				<label>章节 scroll-margin（px）
+					<input name="scrollMargin" type="number" min="0" value="8">
+				</label>
+				<label>键盘跳转范围（每次章节数）
+					<input name="keyboardStep" type="number" min="1" value="1">
+				</label>
+				<label>起始章节（从 0 开始）
+					<input name="startChapter" type="number" min="0" value="0">
+				</label>
+				<button type="submit">应用设置</button>
+			</form>
+		</section>
+
+		<section class="panel" aria-label="章节管理">
+			<h2>章节管理</h2>
+			<div id="chapter-list" class="chapter-list"></div>
+		</section>
+
+		<section class="panel" aria-label="遥测">
+			<h2>吸附遥测</h2>
+			<div class="telemetry-summary">
+				<span>总计 <strong id="telemetry-count">0</strong></span>
+				<span>手势 <strong id="gesture-count">0</strong></span>
+				<span>程序化 <strong id="programmatic-count">0</strong></span>
+			</div>
+			<table class="telemetry-table">
+				<thead>
+					<tr><th>#</th><th>来源</th><th>输入</th><th>目标</th><th>惯性</th></tr>
+				</thead>
+				<tbody id="telemetry-body"></tbody>
+			</table>
+		</section>
+	</main>
+
+	<script type="module" src="/js/app.js"></script>
+</body>
+</html>
