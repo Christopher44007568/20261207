@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>自定义元素生命周期清理器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>自定义元素生命周期清理器</h1>
+      <p>
+        反复挂载、移动、收养与断开 <code>&lt;lifecycle-widget&gt;</code>，
+        监听器、定时器与观察器按实例归属清理；所有阶段写入
+        <code>performance.mark/measure</code>，可在 Performance 面板检查。
+      </p>
+    </header>
+
+    <nav role="tablist">
+      <button role="tab" data-tab="alpha">页面 Alpha</button>
+      <button role="tab" data-tab="beta">页面 Beta</button>
+      <button role="tab" data-tab="gamma">页面 Gamma</button>
+    </nav>
+
+    <main>
+      <section data-page="alpha" hidden>
+        <h2>页面 Alpha <span data-page-status></span></h2>
+        <div data-widget-host></div>
+        <div data-widget-host-alt class="alt-host">备用挂载点（移动演示）</div>
+      </section>
+      <section data-page="beta" hidden>
+        <h2>页面 Beta <span data-page-status></span></h2>
+        <div data-widget-host></div>
+        <div data-widget-host-alt class="alt-host">备用挂载点（移动演示）</div>
+      </section>
+      <section data-page="gamma" hidden>
+        <h2>页面 Gamma <span data-page-status></span></h2>
+        <div data-widget-host></div>
+        <div data-widget-host-alt class="alt-host">备用挂载点（移动演示）</div>
+      </section>
+    </main>
+
+    <section class="controls">
+      <button id="stress-switch">快速切页 ×30</button>
+      <button id="move-widget">同文档移动元素</button>
+      <button id="adopt-widget">收养到 iframe 文档</button>
+      <button id="replay-timeout">重放一次超时调用（Go 服务）</button>
+      <button id="leak-check">泄漏检查</button>
+      <button id="reset-diag">重置诊断</button>
+    </section>
+
+    <iframe id="adopt-frame" title="收养目标文档" src="about:blank"></iframe>
+
+    <section class="diag">
+      <h2>实例资源诊断</h2>
+      <table>
+        <thead>
+          <tr><th>实例</th><th>状态</th><th>已获取</th><th>已释放</th><th>未释放</th></tr>
+        </thead>
+        <tbody id="diag-rows"></tbody>
+      </table>
+      <h3>未释放资源</h3>
+      <ul id="leak-list"></ul>
+    </section>
+
+    <section class="log">
+      <h2>事件日志</h2>
+      <div id="event-log"></div>
+    </section>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

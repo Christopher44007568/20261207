@@ -1,0 +1,49 @@
+body {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 24px;
+  font: 14px/1.6 system-ui, sans-serif;
+  background: #0b0e16;
+  color: #c8d3f5;
+}
+h1 { font-size: 20px; }
+h2 { font-size: 15px; }
+code { color: #9ece6a; }
+nav { display: flex; gap: 8px; margin: 12px 0; }
+button {
+  background: #1c2333;
+  color: #c8d3f5;
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button[aria-selected="true"] { border-color: #7aa2f7; color: #7aa2f7; }
+section { margin: 16px 0; }
+[data-page-status] { color: #e0af68; font-size: 12px; margin-left: 8px; }
+.alt-host {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px dashed #3b4261;
+  border-radius: 6px;
+  color: #565f89;
+  font-size: 12px;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+#adopt-frame {
+  width: 100%;
+  height: 120px;
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  background: #10141f;
+}
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border: 1px solid #3b4261; padding: 4px 8px; text-align: left; }
+#leak-list li { color: #f7768e; }
+#leak-list li:only-child { color: #9ece6a; }
+#event-log {
+  font: 12px/1.5 ui-monospace, monospace;
+  max-height: 200px;
+  overflow: auto;
+  color: #565f89;
+}
