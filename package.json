@@ -1,0 +1,11 @@
+{
+  "name": "exhibit-control-orientation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exhibit control page with portrait/landscape adaptation",
+  "scripts": {
+    "test": "node --test test/js/*.test.js",
+    "serve": "go run ./cmd/mockserver"
+  }
+}

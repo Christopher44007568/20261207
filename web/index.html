@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-orientation="portrait">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>展项控制 · 横竖屏适配</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="rotation-guard" hidden>
+      <div class="guard-card">
+        <div class="guard-spinner" aria-hidden="true"></div>
+        <p>屏幕旋转中，操作已临时锁定</p>
+        <small>误触不会改变当前步骤或说明</small>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <h1>展项控制台</h1>
+      <div class="topbar-meta">
+        <label class="field">
+          版本通道
+          <select id="filter-select">
+            <option value="stable">稳定版 stable</option>
+            <option value="beta">测试版 beta</option>
+          </select>
+        </label>
+        <span class="badge" id="version-badge">未加载</span>
+        <span class="badge badge-muted" id="lock-badge">旋转检测中…</span>
+      </div>
+      <div class="rotation-buttons" role="group" aria-label="方向控制">
+        <button type="button" id="btn-portrait" class="btn">竖屏</button>
+        <button type="button" id="btn-landscape" class="btn">横屏</button>
+        <button type="button" id="btn-follow" class="btn btn-ghost">跟随设备</button>
+      </div>
+    </header>
+
+    <main class="layout" id="layout">
+      <section class="panel panel-preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">预览区</h2>
+        <div class="preview-stage" id="preview-stage">
+          <div class="preview-frame" id="preview-frame">
+            <div class="preview-screen">
+              <span id="preview-phase">portrait</span>
+              <strong>展项画面占位</strong>
+              <small>旋转后按新方向重排</small>
+            </div>
+          </div>
+        </div>
+        <dl class="source-list">
+          <dt>数据出处</dt>
+          <dd id="data-source">—</dd>
+          <dt>可操作区域</dt>
+          <dd id="metrics">尚未测量</dd>
+        </dl>
+      </section>
+
+      <section class="panel panel-steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">步骤区</h2>
+        <ol class="step-list" id="step-list"></ol>
+        <div class="step-nav">
+          <button type="button" id="btn-prev" class="btn">上一步</button>
+          <button type="button" id="btn-next" class="btn">下一步</button>
+        </div>
+        <div class="note-box">
+          <label for="note-input">当前步骤说明（未提交草稿自动保留）</label>
+          <textarea id="note-input" rows="4" placeholder="填写本步骤说明，旋转或切换后草稿仍在"></textarea>
+          <div class="note-actions">
+            <span class="draft-flag" id="draft-flag" hidden>草稿未提交</span>
+            <button type="button" id="btn-confirm" class="btn btn-primary">提交确认结果</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">操作区</h2>
+        <div class="control-group">
+          <button type="button" id="btn-version-event" class="btn">模拟后台新版本推送</button>
+          <label class="field">
+            模拟出错环节
+            <select id="fail-step-select">
+              <option value="">不注入错误</option>
+              <option value="fetch-sample">拉取样例失败</option>
+              <option value="apply-layout">应用布局失败</option>
+              <option value="confirm-result">确认结果失败</option>
+            </select>
+          </label>
+          <button type="button" id="btn-stale-demo" class="btn btn-ghost">模拟旧请求晚到</button>
+        </div>
+        <h3>处理记录（含数据出处与出错步骤）</h3>
+        <ul class="audit-list" id="audit-list"></ul>
+        <h3>归档结果</h3>
+        <ul class="archive-list" id="archive-list"></ul>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
