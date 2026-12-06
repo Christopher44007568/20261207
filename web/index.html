@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨标签页草稿协调器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>跨标签页草稿协调器</h1>
+    <p class="hint">
+      在多个标签页打开本页可观察编辑锁协调。接口由 Go 模拟器提供延迟响应。
+    </p>
+
+    <div class="toolbar">
+      <span id="status" class="status">初始化…</span>
+      <span id="holder" class="holder"></span>
+      <button id="save-btn" disabled>保存</button>
+      <button id="reload-btn">重新进入模块</button>
+    </div>
+
+    <div id="readonly-banner" class="banner" hidden>
+      <span id="readonly-reason"></span>
+      <button id="takeover-btn" hidden>申请接管（旧页面已失联）</button>
+    </div>
+
+    <textarea id="editor" rows="14" readonly placeholder="草稿内容加载中…"></textarea>
+
+    <div id="conflict-panel" class="conflict" hidden>
+      <p id="conflict-info"></p>
+      <div id="diff-view" class="diff"></div>
+      <div class="conflict-actions">
+        <button id="use-server-btn">采用服务器版本</button>
+        <button id="keep-mine-btn">保留我的内容（基于新版本重存）</button>
+      </div>
+    </div>
+
+    <h2>协调日志</h2>
+    <div id="log" class="log"></div>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
