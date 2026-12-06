@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选区范围批注工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>选区范围批注工具</h1>
+    <div class="controls">
+      <label>客户端 <input id="clientId" value="web-A"></label>
+      <label>场景
+        <select id="scenario">
+          <option value="default">default</option>
+          <option value="conflict">conflict</option>
+          <option value="split-merge">split-merge</option>
+          <option value="delete-restore">delete-restore</option>
+        </select>
+      </label>
+      <button id="editBtn">编辑文档</button>
+      <button id="saveBtn" disabled>保存新版本</button>
+      <label>恢复版本 <select id="versionSelect"></select></label>
+      <button id="restoreBtn">恢复</button>
+      <span id="versionBadge"></span>
+    </div>
+  </header>
+  <main>
+    <section id="docPanel">
+      <div id="document" class="doc"></div>
+      <div id="selToolbar" class="sel-toolbar hidden">
+        <input id="commentInput" placeholder="批注内容…">
+        <button id="addAnnoBtn">添加批注</button>
+      </div>
+    </section>
+    <aside id="sidePanel">
+      <h2>批注</h2>
+      <div id="annoList"></div>
+      <h2>待确认</h2>
+      <div id="pendingList"></div>
+      <h2>操作日志</h2>
+      <div id="opLog"></div>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
