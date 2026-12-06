@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自定义元素注册与加载面板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>自定义元素注册与加载面板</h1>
+    <p class="sub">重复标签 · 不合法命名 · 版本冲突 分类诊断；注册环节支持取消续跑与迟到结果去重</p>
+  </header>
+
+  <main>
+    <section class="card" id="register-card">
+      <h2>注册新元素</h2>
+      <div class="form-grid">
+        <label>标签名
+          <input id="f-name" placeholder="my-widget" autocomplete="off">
+        </label>
+        <label>版本
+          <input id="f-version" placeholder="1.0.0" autocomplete="off">
+        </label>
+        <label>业务记录 ID（幂等键）
+          <input id="f-record" placeholder="留空自动生成" autocomplete="off">
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="f-force"> 强制替换（仅当无实例引用）
+        </label>
+      </div>
+      <label class="src-label">定义源码
+        <textarea id="f-source" rows="4" placeholder="class MyWidget extends HTMLElement { ... }"></textarea>
+      </label>
+      <div class="btn-row">
+        <button id="btn-validate">本地 + 接口诊断</button>
+        <button id="btn-register" class="primary">提交注册</button>
+        <button id="btn-cleanup" class="warn">清理错误定义</button>
+      </div>
+      <div id="diag" class="diag"></div>
+    </section>
+
+    <section class="card">
+      <h2>注册表</h2>
+      <table id="registry">
+        <thead>
+          <tr><th>标签</th><th>版本</th><th>Hash</th><th>状态</th><th>实例</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">卸载前会确认没有实例；已挂载（实例 &gt; 0）的定义不能强制替换，重新注册会生成新版本。</p>
+    </section>
+
+    <section class="card">
+      <h2>注册环节任务</h2>
+      <table id="tasks">
+        <thead>
+          <tr><th>任务</th><th>记录</th><th>目标</th><th>进度</th><th>状态</th><th>检查点 / 操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">取消任务会保留差异来源与未处理位置；同一业务记录的迟到结果只会保留一份。</p>
+    </section>
+
+    <section class="card">
+      <h2>事件日志</h2>
+      <ul id="events" class="events"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
