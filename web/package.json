@@ -1,0 +1,10 @@
+{
+  "name": "shadow-dom-theme-part-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/validate.test.js test/session.test.js",
+    "test:e2e": "bash test/run-browser-e2e.sh"
+  }
+}
