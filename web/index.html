@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>流体字号比例实验台 · Fluid Typography Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>流体字号比例实验台</h1>
+    <p class="subtitle">标题 / 正文 / 注释的流体字号 · 多视口预览 · 200% 文本缩放校验</p>
+    <div class="meta">
+      <span>响应版本：<code id="api-version">加载中…</code></span>
+      <label>实验
+        <select id="experiment-select">
+          <option value="exp-demo">exp-demo</option>
+          <option value="exp-a">exp-a</option>
+          <option value="exp-b">exp-b</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">比例与区间</h2>
+
+      <fieldset class="global-range">
+        <legend>视口与行宽（rem）</legend>
+        <label>最小视口 <input type="number" id="vp-min" step="0.5" /></label>
+        <label>最大视口 <input type="number" id="vp-max" step="0.5" /></label>
+        <label>最大行宽 <input type="number" id="max-content" step="0.5" /></label>
+      </fieldset>
+
+      <fieldset class="role-controls" data-role="heading">
+        <legend>标题 heading</legend>
+        <label>最小字号 <input type="number" data-field="minRem" step="0.05" /></label>
+        <label>最大字号 <input type="number" data-field="maxRem" step="0.05" /></label>
+      </fieldset>
+
+      <fieldset class="role-controls" data-role="body">
+        <legend>正文 body</legend>
+        <label>最小字号 <input type="number" data-field="minRem" step="0.05" /></label>
+        <label>最大字号 <input type="number" data-field="maxRem" step="0.05" /></label>
+      </fieldset>
+
+      <fieldset class="role-controls" data-role="caption">
+        <legend>注释 caption</legend>
+        <label>最小字号 <input type="number" data-field="minRem" step="0.05" /></label>
+        <label>最大字号 <input type="number" data-field="maxRem" step="0.05" /></label>
+      </fieldset>
+
+      <div class="toolbar">
+        <button id="save-btn" type="button">保存配置</button>
+        <button id="reset-btn" type="button" class="secondary">恢复默认（仅本实验）</button>
+        <label class="zoom-toggle">
+          <input type="checkbox" id="zoom-200" />
+          200% 文本缩放预览
+        </label>
+      </div>
+
+      <div id="save-status" class="save-status" role="status" aria-live="polite"></div>
+
+      <h3>校验结果（含 200% 缩放行宽/溢出）</h3>
+      <ul id="violation-list" class="violation-list"></ul>
+    </section>
+
+    <section class="panel preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">多视口预览</h2>
+      <div class="viewport-switch" role="group" aria-label="选择预览视口">
+        <button type="button" data-vp="360">360px</button>
+        <button type="button" data-vp="768">768px</button>
+        <button type="button" data-vp="1280">1280px</button>
+      </div>
+      <div id="viewport-frame" class="viewport-frame">
+        <article id="sample-doc" class="sample-doc" tabindex="0">
+          <h2 class="role-heading">流体字号比例实验 Fluid Typography Lab</h2>
+          <p class="role-body">The quick brown fox jumps over the lazy dog while the
+            responsiveness token keeps flowing across the viewport.
+            流体字号会随视口平滑缩放，并在 200% 文本缩放下保持稳定的阅读顺序与可读行宽。</p>
+          <p class="role-caption">注释文字用于说明比例来源与测量口径。Caption note describing
+            the scale source and the measurement method.</p>
+        </article>
+      </div>
+      <div id="measure-readout" class="measure-readout" aria-live="polite"></div>
+    </section>
+
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">流体字环节</h2>
+      <div class="stage-toolbar">
+        <button id="create-record" type="button">新建记录</button>
+        <button id="batch-btn" type="button" class="secondary">批量处理全部记录</button>
+      </div>
+      <ul id="record-list" class="record-list"></ul>
+      <h3>冲突依据</h3>
+      <ul id="conflict-list" class="conflict-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
