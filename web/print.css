@@ -1,0 +1,25 @@
+/* 真实打印（window.print）时的分页规则 */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+body { background: #fff; }
+#toolbar, #draft-panel, .banner { display: none !important; }
+
+.sheet {
+  box-shadow: none;
+  margin: 0;
+  width: auto;
+}
+
+/* 表格跨页时重复表头 */
+table.detail thead { display: table-header-group; }
+table.detail tr { break-inside: avoid; }
+
+/* 签名区避分页 */
+.signature-section { break-inside: avoid; page-break-inside: avoid; }
+
+/* 缺失字段与跨页关键区域在纸质输出中仍可见 */
+.field.missing { outline: 2px solid #b45309; }
+.signature-section.cross-page { outline: 3px dashed #b91c1c; }

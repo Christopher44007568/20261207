@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审批单预览 · 屏幕/打印双模式</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <header id="toolbar">
+    <h1>打印审环节</h1>
+    <label>批量记录
+      <select id="record-select"></select>
+    </label>
+    <span id="version-badge" class="badge"></span>
+    <button id="btn-mode">切换到打印预览</button>
+    <button id="btn-print" class="hidden">打印</button>
+    <label class="retry-demo">注入失败
+      <input id="fail-times" type="number" min="0" max="5" value="0">
+    </label>
+    <select id="checkpoint-select"></select>
+    <button id="btn-rollback">回退到检查点</button>
+    <span id="status"></span>
+  </header>
+
+  <div id="rollback-banner" class="banner hidden">
+    模块已回退到旧检查点：其后的历史版本只读，当前操作在新版本线上继续。
+  </div>
+  <div id="missing-banner" class="banner warn hidden"></div>
+  <div id="crosspage-banner" class="banner danger hidden">
+    关键签名区发生跨页，请调整内容或分页设置。
+  </div>
+
+  <main id="preview-root">
+    <div id="screen-view"></div>
+    <div id="print-view" class="hidden"></div>
+  </main>
+
+  <aside id="draft-panel">
+    <h2>草稿（按记录隔离）</h2>
+    <textarea id="draft-remark" rows="3" placeholder="打印审备注…"></textarea>
+    <button id="btn-save-draft">保存草稿</button>
+    <span id="draft-status"></span>
+  </aside>
+
+  <script src="pagination.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+:root {
+  --page-width: 794px;   /* A4 @96dpi */
+  --page-height: 1123px;
+  --page-padding: 48px;
+  --ink: #1f2933;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: #e5e7eb;
+}
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #111827;
+  color: #f9fafb;
+}
+#toolbar h1 { font-size: 16px; margin: 0 8px 0 0; }
+#toolbar button { cursor: pointer; }
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #2563eb;
+  font-size: 12px;
+}
+#status { font-size: 12px; color: #a5b4fc; }
+.retry-demo input { width: 44px; }
+
+.banner {
+  margin: 8px auto 0;
+  max-width: var(--page-width);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.banner.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+.banner.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+.banner:not(.warn):not(.danger) { background: #dbeafe; color: #1e40af; border: 1px solid #1e40af; }
+
+.hidden { display: none !important; }
+
+/* 审批单纸张（屏幕模式单页流式，打印模式分页） */
+.sheet {
+  width: var(--page-width);
+  margin: 16px auto;
+  padding: var(--page-padding);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+.sheet h2 { text-align: center; margin: 0 0 16px; }
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+}
+.field { display: flex; gap: 8px; padding: 4px 6px; border-radius: 4px; }
+.field .label { color: #6b7280; white-space: nowrap; }
+.field .value { flex: 1; border-bottom: 1px solid #d1d5db; min-height: 1.2em; }
+
+/* 缺失字段：屏幕与打印两种模式均突出显示 */
+.field.missing {
+  background: var(--warn-bg);
+  outline: 2px solid var(--warn);
+}
+.field.missing .value::after {
+  content: "（缺失）";
+  color: var(--warn);
+  font-weight: 600;
+}
+
+table.detail {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+table.detail th, table.detail td {
+  border: 1px solid #9ca3af;
+  padding: 6px 8px;
+  text-align: left;
+}
+table.detail thead th { background: #f3f4f6; }
+
+/* 签名区：避免被分页拆开 */
+.signature-section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border: 1px solid #9ca3af;
+  padding: 12px;
+}
+.signature-section h3 { margin: 0 0 8px; font-size: 15px; }
+.signature-row { display: flex; gap: 24px; flex-wrap: wrap; }
+.signature-item { min-width: 150px; }
+.signature-item .who { border-bottom: 1px solid #6b7280; min-height: 1.4em; }
+.signature-item.unsigned .who { color: var(--warn); }
+
+/* 关键签名区跨页：突出提示 */
+.signature-section.cross-page {
+  outline: 3px dashed var(--danger);
+  background: var(--danger-bg);
+}
+.signature-section.cross-page::before {
+  content: "⚠ 签名区跨页";
+  display: block;
+  color: var(--danger);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* 打印模式：分页视图 */
+#print-view .sheet {
+  position: relative;
+  overflow: hidden;
+  height: var(--page-height);
+  page-break-after: always;
+}
+#print-view .page-number {
+  position: absolute;
+  bottom: 16px;
+  right: var(--page-padding);
+  font-size: 12px;
+  color: #6b7280;
+}
+
+#draft-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 260px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+}
+#draft-panel h2 { font-size: 14px; margin: 0 0 8px; }
+#draft-panel textarea { width: 100%; }
+#draft-status { font-size: 12px; color: #059669; }
