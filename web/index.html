@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>长列表切片调度器</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LL</span>
+          <div>
+            <p class="eyebrow">百万行级数据工作台</p>
+            <h1>长列表切片调度器</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="connection-dot" id="connection-dot"></span>
+          <span class="connection-text" id="connection-text">正在连接 Go 服务</span>
+          <label class="inject-switch" title="下一次切片请求会返回可恢复的异常">
+            <input type="checkbox" id="inject-failure">
+            <span>注入一次异常</span>
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="list-panel" aria-labelledby="list-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">虚拟化视图</p>
+              <h2 id="list-title">切片记录流</h2>
+            </div>
+            <div class="identity-chip" id="identity-chip">epoch 0</div>
+          </div>
+
+          <div class="page-tabs" id="page-tabs" role="tablist" aria-label="数据页"></div>
+
+          <div class="command-bar">
+            <label class="jump-control">
+              <span>定位行</span>
+              <input id="jump-input" type="number" min="1" placeholder="例如 125000" autocomplete="off">
+              <button class="button compact" id="jump-button">跳转</button>
+            </label>
+            <button class="button compact secondary" id="top-button">回到顶部</button>
+            <button class="button compact secondary" id="stress-button">快速滚动演练</button>
+            <span class="input-note" id="input-note">输入事件优先</span>
+          </div>
+
+          <div class="list-frame">
+            <div class="list-viewport" id="list-viewport" tabindex="0" aria-label="长列表，使用滚动浏览">
+              <div class="list-spacer" id="list-spacer">
+                <div class="rows-layer" id="rows-layer"></div>
+              </div>
+            </div>
+            <div class="viewport-ruler" aria-hidden="true">
+              <span id="range-start">0</span>
+              <span id="range-end">0</span>
+            </div>
+          </div>
+
+          <div class="error-banner" id="error-banner" hidden>
+            <div>
+              <strong>切片载入失败</strong>
+              <span id="error-reason"></span>
+            </div>
+            <button class="button compact" id="retry-button">重试该切片</button>
+          </div>
+
+          <div class="list-footer">
+            <span id="visible-summary">等待视口测量</span>
+            <span id="scheduling-summary">空闲调度待命</span>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="调度诊断">
+          <section class="metric-grid" aria-label="实时指标">
+            <article class="metric">
+              <span>调度身份</span>
+              <strong id="metric-identity">-</strong>
+              <small id="metric-epoch">等待切页</small>
+            </article>
+            <article class="metric">
+              <span>已保留切片</span>
+              <strong id="metric-ready">0</strong>
+              <small>完成内容不随取消丢失</small>
+            </article>
+            <article class="metric">
+              <span>待办 / 在途</span>
+              <strong id="metric-pending">0 / 0</strong>
+              <small id="metric-idle">requestIdleCallback</small>
+            </article>
+            <article class="metric">
+              <span>输入代际</span>
+              <strong id="metric-input">0</strong>
+              <small>输入优先于后台填充</small>
+            </article>
+          </section>
+
+          <section class="diagnostics-card">
+            <div class="diagnostics-heading">
+              <div>
+                <p class="eyebrow">恢复过程</p>
+                <h2>调度差异与待办坐标</h2>
+              </div>
+              <span class="count-pill" id="diff-count">0</span>
+            </div>
+            <div class="diff-list" id="diff-list">
+              <p class="empty-state">暂无差异。视口切片与空闲填充均已完成。</p>
+            </div>
+          </section>
+
+          <section class="diagnostics-card">
+            <div class="diagnostics-heading">
+              <div>
+                <p class="eyebrow">Go 进程</p>
+                <h2>调用先后记录</h2>
+              </div>
+              <button class="text-button" id="refresh-calls">刷新</button>
+            </div>
+            <div class="call-list" id="call-list">
+              <p class="empty-state">尚无调度调用。</p>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
