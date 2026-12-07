@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="集中管理剪贴板、通知、全屏和设备方向权限，拒绝后提供清晰替代路径。"
+    />
+    <title>Still · 浏览器能力中心</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Still 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path d="M7 12.5 16 7l9 5.5v7L16 25l-9-5.5z" />
+            <path d="M16 7v18" />
+          </svg>
+        </span>
+        <span class="brand-word">still<span>.</span></span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a class="active" href="#capabilities">能力中心</a>
+        <a href="#activity">申请记录</a>
+      </nav>
+      <div class="context-pill" title="本次申请与该页面身份绑定">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>页面身份</span>
+        <code id="pageIdentity">正在建立</code>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>权限控制台</span> / Browser capabilities</p>
+          <h1 id="pageTitle">把浏览器能力，<br /><em>交还给你。</em></h1>
+          <p class="hero-lede">
+            四项能力分别申请、分别更新。拒绝不会触发二次弹窗，关闭引导也不会被状态变化重新打开。
+          </p>
+          <div class="hero-actions">
+            <button class="button primary" id="reviewGuideButton" type="button">
+              查看申请步骤
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </button>
+            <span class="hero-note">所有授权均可随时撤销</span>
+          </div>
+        </div>
+        <div class="overview-card" aria-label="能力状态概览">
+          <div class="overview-ring">
+            <div class="ring-content">
+              <strong id="availableCount">0</strong>
+              <span>/ 4 可用</span>
+            </div>
+          </div>
+          <div class="overview-legend">
+            <span><i class="dot success"></i>可用 <b id="legendAvailable">0</b></span>
+            <span><i class="dot warning"></i>待申请 <b id="legendPending">4</b></span>
+            <span><i class="dot danger"></i>已拒绝 <b id="legendDenied">0</b></span>
+          </div>
+          <p class="overview-caption" id="overviewCaption">先检测当前浏览器环境</p>
+        </div>
+      </section>
+
+      <section class="guide-panel" id="guidePanel" aria-labelledby="guideTitle">
+        <div class="guide-rail" aria-hidden="true">
+          <span class="guide-step active">01</span>
+          <span class="guide-line"></span>
+          <span class="guide-step">02</span>
+          <span class="guide-line"></span>
+          <span class="guide-step">03</span>
+        </div>
+        <div class="guide-copy">
+          <p class="section-kicker">首次引导</p>
+          <h2 id="guideTitle">一次只处理一项能力</h2>
+          <p>
+            点击申请后，当前页面身份会写入本次事务。浏览器确认前可以撤销；事务结束后相关监听器立即回收。
+          </p>
+          <div class="guide-rules">
+            <span>拒绝即给替代入口</span>
+            <span>状态变化只更新本项</span>
+            <span>手动关闭后不再自动打开</span>
+          </div>
+        </div>
+        <button class="icon-button guide-close" id="closeGuideButton" type="button" aria-label="关闭引导">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" />
+          </svg>
+        </button>
+      </section>
+
+      <section class="capabilities" id="capabilities" aria-labelledby="capabilitiesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Capability map</p>
+            <h2 id="capabilitiesTitle">浏览器能力</h2>
+          </div>
+          <div class="section-tools">
+            <span class="environment-tag" id="environmentTag">真实浏览器检测</span>
+            <button class="text-button" id="refreshButton" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M16 7a6 6 0 1 0 .5 5.5M16 3v4h-4" />
+              </svg>
+              重新检测
+            </button>
+          </div>
+        </div>
+        <div class="capability-grid" id="capabilityGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="activity" id="activity" aria-labelledby="activityTitle">
+        <div class="activity-heading">
+          <div>
+            <p class="section-kicker">Transaction log</p>
+            <h2 id="activityTitle">申请与撤销</h2>
+          </div>
+          <span class="live-chip"><i></i>本地实时</span>
+        </div>
+        <div class="activity-grid">
+          <div class="undo-panel panel">
+            <div class="panel-heading">
+              <h3>可撤销操作</h3>
+              <span id="undoCount">0 项</span>
+            </div>
+            <div id="undoList" class="undo-list">
+              <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">↺</span>
+                <p>尚无待确认操作</p>
+                <small>申请进入等待后，即使继续操作也会保留在这里。</small>
+              </div>
+            </div>
+          </div>
+          <div class="diagnostic-panel panel" id="diagnosticPanel">
+            <div class="panel-heading">
+              <h3>失败分支候选</h3>
+              <span id="diagnosticBadge">待命中</span>
+            </div>
+            <div id="diagnosticBody">
+              <div class="diagnostic-empty">
+                <div class="code-lines" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <p>超时后会列出最可能的失败分支，方便对照监听器、页面身份与用户手势。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="simulator-bar" id="simulatorPanel" aria-labelledby="simulatorTitle">
+        <div class="simulator-copy">
+          <p class="section-kicker">Local integration</p>
+          <h2 id="simulatorTitle">Go 数据模拟器</h2>
+          <p>切换场景后发起申请，可稳定复现授权、拒绝、错误与超时分支。</p>
+        </div>
+        <div class="simulator-controls">
+          <label>
+            <span>模拟结果</span>
+            <select id="simulationOutcome">
+              <option value="">真实浏览器</option>
+            </select>
+          </label>
+          <label>
+            <span>延迟</span>
+            <select id="simulationDelay">
+              <option value="800">0.8 秒</option>
+              <option value="1400" selected>1.4 秒</option>
+              <option value="3200">3.2 秒</option>
+              <option value="8000">8 秒</option>
+            </select>
+          </label>
+          <div class="simulator-status" id="simulatorStatus">
+            <i></i>
+            <span>正在探测</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Still capability guide</span>
+        <span>页面身份隔离 · 监听器事务回收 · 拒绝不重复提示</span>
+      </footer>
+    </main>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
