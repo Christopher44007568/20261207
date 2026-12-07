@@ -1,0 +1,11 @@
+{
+  "name": "intersection-reading-budget",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IntersectionObserver-based reading content budgeter with Go boundary-test API.",
+  "scripts": {
+    "test": "node --test web/test/*.test.js",
+    "start": "go run ./cmd/server -addr :8080 -web web"
+  }
+}

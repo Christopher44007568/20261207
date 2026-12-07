@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>交叉观察阅读预算器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>交叉观察阅读预算器</h1>
+      <div class="version" id="version-banner">正在检查版本…</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h2>对象与过滤条件</h2>
+        <form id="filter-form">
+          <label>所选对象
+            <input name="objectId" value="doc-reading-1" required />
+          </label>
+          <label>过滤条件
+            <select name="condition">
+              <option value="all">全部段落</option>
+              <option value="unread">未读段落</option>
+              <option value="starred">星标段落</option>
+            </select>
+          </label>
+          <label>阅读预算
+            <input name="budget" type="number" min="0.5" step="0.5" value="3" />
+          </label>
+          <label>预警比例
+            <input name="warningThreshold" type="number" min="0.1" max="1" step="0.05" value="0.8" />
+          </label>
+          <button type="submit">按当前条件开启任务</button>
+        </form>
+
+        <div class="task-meta" id="task-meta">尚未开启任务</div>
+
+        <h2>临时稿（随原任务恢复）</h2>
+        <textarea id="draft-body" rows="5" placeholder="临时内容会与当前任务绑定保存…"></textarea>
+        <div class="row">
+          <button id="save-draft" type="button">保存临时稿</button>
+          <button id="recover-draft" type="button">恢复临时稿</button>
+          <button id="complete-task" type="button" class="danger">完成任务（历史只读）</button>
+        </div>
+        <p class="hint" id="draft-hint"></p>
+      </section>
+
+      <section class="panel reader">
+        <h2>阅读内容</h2>
+        <div class="budget-card" id="budget-card" data-status="ok">
+          <div class="budget-line">
+            <span>状态：<strong id="budget-status">未开始</strong></span>
+            <span id="paused-badge" class="badge hidden">已暂停（页面隐藏）</span>
+          </div>
+          <div class="meter"><div id="meter-fill"></div></div>
+          <div class="budget-line">
+            <span>已用 <strong id="budget-used">0</strong> / 预算 <span id="budget-total">3</span></span>
+            <span id="budget-remaining">剩余 3</span>
+          </div>
+          <p class="hint" id="budget-warning"></p>
+        </div>
+        <article id="article" class="article"></article>
+      </section>
+
+      <section class="panel history">
+        <h2>历史（完成后只读）</h2>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
