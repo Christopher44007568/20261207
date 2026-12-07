@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>布局稳定性回归器 · Layout Stability Regressor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M7 22h18M7 16h12M7 10h18' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="lr-launch" class="lr-launch" hidden>
+    <div class="lr-launch-card">
+      <div class="lr-launch-mark">LR</div>
+      <h1>布局稳定性回归器</h1>
+      <p class="lr-launch-desc">对比<b>字体替换</b>、<b>图像插入</b>与<b>异步区块出现</b>前后的元素位置；
+        区分真实位移、隐藏元素与用户标出的可接受阈值，重跑同一场景获得稳定比较。</p>
+      <ul class="lr-launch-points">
+        <li>Go 请求处理器并发下发各场景结果，可随时切换场景</li>
+        <li>失败代次隔离，绝不展示新旧轮次混合结果</li>
+        <li>关闭界面即销毁本轮专属状态，历史证据只追加保留</li>
+      </ul>
+      <button type="button" class="lr-btn lr-btn-primary lr-btn-lg" data-action="open-app">打开布局稳定性回归器</button>
+    </div>
+  </div>
+
+  <div id="lr-shell" class="lr-shell">
+    <header class="lr-topbar">
+      <div class="lr-brand">
+        <span class="lr-brand-mark" aria-hidden="true">LR</span>
+        <div class="lr-brand-text">
+          <strong>布局稳定性回归器</strong>
+          <small>Layout Stability Regressor · Go 本地联调</small>
+        </div>
+      </div>
+      <div id="asset-chips" class="lr-asset-chips" aria-label="锁定的字体与素材版本"></div>
+      <div class="lr-top-actions">
+        <label class="lr-fault-toggle" title="勾选后下一次运行由 Go 处理器返回整体失败，用于验证失败隔离">
+          <input type="checkbox" id="fault-toggle">
+          <span>故障注入</span>
+        </label>
+        <button type="button" class="lr-btn" data-action="close-app">关闭界面</button>
+      </div>
+    </header>
+
+    <main class="lr-workspace">
+      <aside class="lr-sidebar lr-left">
+        <section class="lr-panel">
+          <h2 class="lr-panel-title">场景切换</h2>
+          <div id="scenario-list" class="lr-scenario-list" role="list"></div>
+          <button type="button" class="lr-btn lr-btn-primary lr-btn-block" data-action="run-all">
+            并发运行全部场景
+          </button>
+          <p class="lr-panel-note">三个场景的结果由 Go 端 goroutine 并发计算、逐条下发。</p>
+        </section>
+        <section class="lr-panel">
+          <h2 class="lr-panel-title">历史证据 <span id="evidence-count" class="lr-count">0</span></h2>
+          <div id="history-list" class="lr-history-list"></div>
+          <button type="button" class="lr-btn lr-btn-ghost lr-btn-block" data-action="refresh-history">刷新证据列表</button>
+        </section>
+      </aside>
+
+      <section class="lr-center">
+        <div class="lr-panel lr-stage-panel">
+          <div class="lr-stage-toolbar">
+            <div class="lr-stage-title-wrap">
+              <span id="active-scenario-title" class="lr-stage-title">加载场景中…</span>
+              <span id="active-scenario-cause" class="lr-cause-tag"></span>
+            </div>
+            <div class="lr-stage-actions">
+              <span id="phase-badge" class="lr-phase-badge lr-phase-idle">未运行</span>
+              <button type="button" class="lr-btn lr-btn-sm" data-action="reset-stage">重置舞台</button>
+              <button type="button" class="lr-btn lr-btn-sm lr-btn-warn" data-action="clean-scenario">清理场景</button>
+            </div>
+          </div>
+          <div id="stage-viewport" class="lr-stage-viewport">
+            <div id="lr-stage" class="lr-fixture lr-stage"></div>
+            <div id="stage-empty" class="lr-stage-empty">选择场景并点击「运行回归」，被测页面将在此渲染并采集前后快照</div>
+          </div>
+        </div>
+        <div id="conflict-card" class="lr-conflict-card" hidden>
+          <div class="lr-conflict-head">
+            <strong id="conflict-title">冲突定位</strong>
+            <button type="button" class="lr-icon-btn" data-action="close-conflict" aria-label="关闭冲突卡片">×</button>
+          </div>
+          <div id="conflict-body" class="lr-conflict-body"></div>
+        </div>
+      </section>
+
+      <aside class="lr-sidebar lr-right">
+        <section class="lr-panel lr-result-panel">
+          <div class="lr-result-head">
+            <h2 class="lr-panel-title">回归结果</h2>
+            <span id="run-id-badge" class="lr-run-id">未运行</span>
+          </div>
+          <div id="run-banner" class="lr-run-banner"></div>
+          <div class="lr-policy">
+            <label class="lr-threshold-label" for="threshold-input">
+              可接受阈值
+              <input id="threshold-input" type="number" min="0" max="200" step="0.5" value="2">
+              <span>px</span>
+            </label>
+            <p class="lr-policy-hint">位移不超过阈值记为「阈值内」；也可对单个元素标记可接受位移，然后重跑同一场景。</p>
+          </div>
+          <div class="lr-run-actions">
+            <button type="button" class="lr-btn lr-btn-primary" id="run-active-btn" data-action="run-active">运行回归</button>
+            <button type="button" class="lr-btn" id="rerun-btn" data-action="rerun-active" hidden>重跑同一场景</button>
+          </div>
+          <div id="summary-chips" class="lr-summary"></div>
+          <div id="stability-badge"></div>
+          <div id="result-tabs" class="lr-result-tabs" role="tablist"></div>
+          <div id="result-body" class="lr-result-body" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="lr-toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

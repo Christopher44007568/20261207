@@ -1,0 +1,18 @@
+{
+  "name": "layout-stability-regressor",
+  "version": "1.0.0",
+  "description": "页面布局稳定性回归器：对比字体替换、图像插入、异步区块出现前后的元素位置，区分真实位移、隐藏元素与可接受阈值。",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:go": "go test ./...",
+    "server": "go run ./cmd/layout-regressor -addr 127.0.0.1:8057 -web web -data .data/evidence",
+    "assets": "node scripts/gen-assets.mjs",
+    "e2e": "node scripts/e2e-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

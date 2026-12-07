@@ -1,0 +1,905 @@
+{
+  "version": 1,
+  "description": "布局稳定性回归判定共享向量：Go internal/layoutdiff 与 JS src/layout-diff.js 必须给出一致的元素状态与汇总。",
+  "cases": [
+    {
+      "name": "font-swap-real-move",
+      "meta": {
+        "scenarioId": "font-replacement",
+        "causeCode": "FONT_METRICS",
+        "source": "LR Alt Serif / DejaVuSerif.ttf v2.37 sha256:a52c2a69",
+        "triggerId": "page-title",
+        "message": "字体替换后文本度量与换行变化，推动下游元素位移"
+      },
+      "policy": {
+        "thresholdPx": 2,
+        "acceptances": []
+      },
+      "before": {
+        "scenarioId": "font-replacement",
+        "assetManifest": {
+          "font:lr-base": {
+            "kind": "font",
+            "name": "DejaVu Sans",
+            "version": "2.37",
+            "path": "/assets/fonts/DejaVuSans.ttf",
+            "sha256": "b4c632e3"
+          },
+          "font:lr-alt": {
+            "kind": "font",
+            "name": "DejaVu Serif",
+            "version": "2.37",
+            "path": "/assets/fonts/DejaVuSerif.ttf",
+            "sha256": "a52c2a69"
+          }
+        },
+        "elements": [
+          {
+            "id": "page-title",
+            "label": "页面标题",
+            "rect": {
+              "x": 24,
+              "y": 24,
+              "width": 520,
+              "height": 44
+            },
+            "rendered": true
+          },
+          {
+            "id": "lead",
+            "label": "导语",
+            "rect": {
+              "x": 24,
+              "y": 84,
+              "width": 672,
+              "height": 48
+            },
+            "rendered": true
+          },
+          {
+            "id": "article-title",
+            "label": "章节标题",
+            "rect": {
+              "x": 24,
+              "y": 180,
+              "width": 400,
+              "height": 32
+            },
+            "rendered": true
+          },
+          {
+            "id": "legacy-badge",
+            "label": "旧版徽标",
+            "rect": {
+              "x": 600,
+              "y": 30,
+              "width": 90,
+              "height": 28
+            },
+            "rendered": true
+          },
+          {
+            "id": "card-1",
+            "label": "卡片一",
+            "rect": {
+              "x": 24,
+              "y": 300,
+              "width": 216,
+              "height": 160
+            },
+            "rendered": true
+          },
+          {
+            "id": "card-2",
+            "label": "卡片二",
+            "rect": {
+              "x": 252,
+              "y": 300,
+              "width": 216,
+              "height": 160
+            },
+            "rendered": true
+          },
+          {
+            "id": "page-footer",
+            "label": "页脚",
+            "rect": {
+              "x": 24,
+              "y": 520,
+              "width": 672,
+              "height": 40
+            },
+            "rendered": true
+          },
+          {
+            "id": "hidden-debug",
+            "label": "隐藏调试面板",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hiddenReason": "hidden-attr"
+          }
+        ]
+      },
+      "after": {
+        "scenarioId": "font-replacement",
+        "assetManifest": {
+          "font:lr-base": {
+            "kind": "font",
+            "name": "DejaVu Sans",
+            "version": "2.37",
+            "path": "/assets/fonts/DejaVuSans.ttf",
+            "sha256": "b4c632e3"
+          },
+          "font:lr-alt": {
+            "kind": "font",
+            "name": "DejaVu Serif",
+            "version": "2.37",
+            "path": "/assets/fonts/DejaVuSerif.ttf",
+            "sha256": "a52c2a69"
+          }
+        },
+        "elements": [
+          {
+            "id": "page-title",
+            "label": "页面标题",
+            "rect": {
+              "x": 24,
+              "y": 24,
+              "width": 560,
+              "height": 48
+            },
+            "rendered": true
+          },
+          {
+            "id": "lead",
+            "label": "导语",
+            "rect": {
+              "x": 24,
+              "y": 84,
+              "width": 672,
+              "height": 72
+            },
+            "rendered": true
+          },
+          {
+            "id": "article-title",
+            "label": "章节标题",
+            "rect": {
+              "x": 24,
+              "y": 204,
+              "width": 420,
+              "height": 32
+            },
+            "rendered": true
+          },
+          {
+            "id": "legacy-badge",
+            "label": "旧版徽标",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hidden": true,
+            "hiddenReason": "hidden-attr"
+          },
+          {
+            "id": "card-1",
+            "label": "卡片一",
+            "rect": {
+              "x": 24,
+              "y": 348,
+              "width": 216,
+              "height": 160
+            },
+            "rendered": true
+          },
+          {
+            "id": "card-2",
+            "label": "卡片二",
+            "rect": {
+              "x": 252,
+              "y": 348,
+              "width": 216,
+              "height": 160
+            },
+            "rendered": true
+          },
+          {
+            "id": "page-footer",
+            "label": "页脚",
+            "rect": {
+              "x": 24,
+              "y": 568,
+              "width": 672,
+              "height": 40
+            },
+            "rendered": true
+          },
+          {
+            "id": "hidden-debug",
+            "label": "隐藏调试面板",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hiddenReason": "hidden-attr"
+          }
+        ]
+      },
+      "expected": {
+        "statuses": {
+          "page-title": "stable",
+          "lead": "stable",
+          "article-title": "moved",
+          "legacy-badge": "hidden",
+          "card-1": "moved",
+          "card-2": "moved",
+          "page-footer": "moved",
+          "hidden-debug": "hidden"
+        },
+        "conflictCodes": {
+          "article-title": "FONT_METRICS",
+          "card-1": "FONT_METRICS",
+          "card-2": "FONT_METRICS",
+          "page-footer": "FONT_METRICS"
+        },
+        "summary": {
+          "total": 8,
+          "stable": 2,
+          "withinThreshold": 0,
+          "accepted": 0,
+          "moved": 4,
+          "hidden": 2,
+          "added": 0,
+          "removed": 0
+        },
+        "verdict": "fail",
+        "assetVersionsOK": true
+      }
+    },
+    {
+      "name": "hidden-transition-excluded",
+      "meta": {
+        "scenarioId": "image-insertion",
+        "causeCode": "IMAGE_INSERTION",
+        "source": "hero-insert-v1.png v1.0.0",
+        "triggerId": "fig-insert"
+      },
+      "policy": {
+        "thresholdPx": 2,
+        "acceptances": []
+      },
+      "before": {
+        "scenarioId": "image-insertion",
+        "elements": [
+          {
+            "id": "visible-el",
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            },
+            "rendered": true
+          },
+          {
+            "id": "vanish-el",
+            "rect": {
+              "x": 10,
+              "y": 200,
+              "width": 100,
+              "height": 20
+            },
+            "rendered": true
+          },
+          {
+            "id": "ghost-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hiddenReason": "display-none"
+          }
+        ]
+      },
+      "after": {
+        "scenarioId": "image-insertion",
+        "elements": [
+          {
+            "id": "visible-el",
+            "rect": {
+              "x": 10,
+              "y": 10,
+              "width": 100,
+              "height": 20
+            },
+            "rendered": true
+          },
+          {
+            "id": "vanish-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hidden": true,
+            "hiddenReason": "display-none"
+          },
+          {
+            "id": "ghost-el",
+            "rect": {
+              "x": 10,
+              "y": 40,
+              "width": 100,
+              "height": 20
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "expected": {
+        "statuses": {
+          "visible-el": "stable",
+          "vanish-el": "hidden",
+          "ghost-el": "hidden"
+        },
+        "summary": {
+          "total": 3,
+          "stable": 1,
+          "withinThreshold": 0,
+          "accepted": 0,
+          "moved": 0,
+          "hidden": 2,
+          "added": 0,
+          "removed": 0
+        },
+        "verdict": "pass",
+        "assetVersionsOK": true
+      }
+    },
+    {
+      "name": "threshold-and-acceptance",
+      "meta": {
+        "scenarioId": "font-replacement",
+        "causeCode": "FONT_METRICS",
+        "source": "font-swap",
+        "triggerId": "page-title"
+      },
+      "policy": {
+        "thresholdPx": 2,
+        "acceptances": [
+          {
+            "elementId": "accepted-el",
+            "tolerancePx": 8,
+            "axis": "both"
+          },
+          {
+            "elementId": "axis-accept",
+            "tolerancePx": 5,
+            "axis": "x"
+          }
+        ]
+      },
+      "before": {
+        "scenarioId": "font-replacement",
+        "elements": [
+          {
+            "id": "stable-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "within-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "accepted-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "axis-accept",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "moved-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "after": {
+        "scenarioId": "font-replacement",
+        "elements": [
+          {
+            "id": "stable-el",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "within-el",
+            "rect": {
+              "x": 1.2,
+              "y": 0.5,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "accepted-el",
+            "rect": {
+              "x": 0,
+              "y": 6,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "axis-accept",
+            "rect": {
+              "x": 4,
+              "y": 9,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          },
+          {
+            "id": "moved-el",
+            "rect": {
+              "x": 0,
+              "y": 12,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "expected": {
+        "statuses": {
+          "stable-el": "stable",
+          "within-el": "within-threshold",
+          "accepted-el": "accepted",
+          "axis-accept": "accepted",
+          "moved-el": "moved"
+        },
+        "summary": {
+          "total": 5,
+          "stable": 1,
+          "withinThreshold": 1,
+          "accepted": 2,
+          "moved": 1,
+          "hidden": 0,
+          "added": 0,
+          "removed": 0
+        },
+        "verdict": "fail",
+        "assetVersionsOK": true
+      }
+    },
+    {
+      "name": "image-insertion-causal-shift",
+      "meta": {
+        "scenarioId": "image-insertion",
+        "causeCode": "IMAGE_INSERTION",
+        "source": "hero-insert-v1.png v1.0.0 sha256:119a1ef2",
+        "triggerId": "fig-insert",
+        "message": "图像插入文档流，其渲染高度推动后续元素下移"
+      },
+      "policy": {
+        "thresholdPx": 2,
+        "acceptances": []
+      },
+      "before": {
+        "scenarioId": "image-insertion",
+        "assetManifest": {
+          "image:hero": {
+            "kind": "image",
+            "name": "hero-insert-v1.png",
+            "version": "1.0.0",
+            "path": "/assets/img/hero-insert-v1.png",
+            "sha256": "119a1ef2"
+          }
+        },
+        "elements": [
+          {
+            "id": "article-body",
+            "rect": {
+              "x": 24,
+              "y": 140,
+              "width": 672,
+              "height": 60
+            },
+            "rendered": true
+          },
+          {
+            "id": "image-slot",
+            "rect": {
+              "x": 24,
+              "y": 200,
+              "width": 672,
+              "height": 120
+            },
+            "rendered": true
+          },
+          {
+            "id": "img-skeleton",
+            "rect": {
+              "x": 24,
+              "y": 200,
+              "width": 672,
+              "height": 120
+            },
+            "rendered": true
+          },
+          {
+            "id": "card-grid",
+            "rect": {
+              "x": 24,
+              "y": 340,
+              "width": 672,
+              "height": 160
+            },
+            "rendered": true
+          },
+          {
+            "id": "page-footer",
+            "rect": {
+              "x": 24,
+              "y": 560,
+              "width": 672,
+              "height": 40
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "after": {
+        "scenarioId": "image-insertion",
+        "assetManifest": {
+          "image:hero": {
+            "kind": "image",
+            "name": "hero-insert-v1.png",
+            "version": "1.0.0",
+            "path": "/assets/img/hero-insert-v1.png",
+            "sha256": "119a1ef2"
+          }
+        },
+        "elements": [
+          {
+            "id": "article-body",
+            "rect": {
+              "x": 24,
+              "y": 140,
+              "width": 672,
+              "height": 60
+            },
+            "rendered": true
+          },
+          {
+            "id": "image-slot",
+            "rect": {
+              "x": 24,
+              "y": 200,
+              "width": 672,
+              "height": 270
+            },
+            "rendered": true
+          },
+          {
+            "id": "fig-insert",
+            "label": "插入的主图",
+            "rect": {
+              "x": 24,
+              "y": 200,
+              "width": 672,
+              "height": 270
+            },
+            "rendered": true
+          },
+          {
+            "id": "img-skeleton",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hidden": true,
+            "hiddenReason": "hidden-attr"
+          },
+          {
+            "id": "card-grid",
+            "rect": {
+              "x": 24,
+              "y": 490,
+              "width": 672,
+              "height": 160
+            },
+            "rendered": true
+          },
+          {
+            "id": "page-footer",
+            "rect": {
+              "x": 24,
+              "y": 710,
+              "width": 672,
+              "height": 40
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "expected": {
+        "statuses": {
+          "article-body": "stable",
+          "image-slot": "stable",
+          "fig-insert": "added",
+          "img-skeleton": "hidden",
+          "card-grid": "moved",
+          "page-footer": "moved"
+        },
+        "conflictCodes": {
+          "card-grid": "IMAGE_INSERTION",
+          "page-footer": "IMAGE_INSERTION",
+          "fig-insert": "IMAGE_INSERTION"
+        },
+        "summary": {
+          "total": 6,
+          "stable": 2,
+          "withinThreshold": 0,
+          "accepted": 0,
+          "moved": 2,
+          "hidden": 1,
+          "added": 1,
+          "removed": 0
+        },
+        "verdict": "fail",
+        "assetVersionsOK": true
+      }
+    },
+    {
+      "name": "async-block-appear",
+      "meta": {
+        "scenarioId": "async-block",
+        "causeCode": "ASYNC_BLOCK_APPEAR",
+        "source": "GET /api/scenarios/async-block/block · async-block-v1",
+        "triggerId": "async-panel",
+        "message": "异步区块到达并插入文档流，骨架屏被隐藏"
+      },
+      "policy": {
+        "thresholdPx": 2,
+        "acceptances": []
+      },
+      "before": {
+        "scenarioId": "async-block",
+        "elements": [
+          {
+            "id": "async-skeleton",
+            "rect": {
+              "x": 24,
+              "y": 420,
+              "width": 672,
+              "height": 72
+            },
+            "rendered": true
+          },
+          {
+            "id": "page-footer",
+            "rect": {
+              "x": 24,
+              "y": 560,
+              "width": 672,
+              "height": 40
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "after": {
+        "scenarioId": "async-block",
+        "elements": [
+          {
+            "id": "async-skeleton",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0
+            },
+            "rendered": false,
+            "hidden": true,
+            "hiddenReason": "hidden-attr"
+          },
+          {
+            "id": "async-panel",
+            "label": "异步推荐面板",
+            "rect": {
+              "x": 24,
+              "y": 420,
+              "width": 672,
+              "height": 180
+            },
+            "rendered": true
+          },
+          {
+            "id": "async-title",
+            "label": "异步标题",
+            "rect": {
+              "x": 44,
+              "y": 444,
+              "width": 400,
+              "height": 28
+            },
+            "rendered": true
+          },
+          {
+            "id": "page-footer",
+            "rect": {
+              "x": 24,
+              "y": 740,
+              "width": 672,
+              "height": 40
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "expected": {
+        "statuses": {
+          "async-skeleton": "hidden",
+          "async-panel": "added",
+          "async-title": "added",
+          "page-footer": "moved"
+        },
+        "conflictCodes": {
+          "async-panel": "ASYNC_BLOCK_APPEAR",
+          "async-title": "ASYNC_BLOCK_APPEAR",
+          "page-footer": "ASYNC_BLOCK_APPEAR"
+        },
+        "summary": {
+          "total": 4,
+          "stable": 0,
+          "withinThreshold": 0,
+          "accepted": 0,
+          "moved": 1,
+          "hidden": 1,
+          "added": 2,
+          "removed": 0
+        },
+        "verdict": "fail",
+        "assetVersionsOK": true
+      }
+    },
+    {
+      "name": "asset-version-mismatch-blocks-verdict",
+      "meta": {
+        "scenarioId": "font-replacement",
+        "causeCode": "FONT_METRICS",
+        "source": "font",
+        "triggerId": "page-title"
+      },
+      "policy": {
+        "thresholdPx": 2,
+        "acceptances": []
+      },
+      "before": {
+        "scenarioId": "font-replacement",
+        "assetManifest": {
+          "font:lr-alt": {
+            "kind": "font",
+            "name": "DejaVu Serif",
+            "version": "2.37",
+            "path": "/assets/fonts/DejaVuSerif.ttf",
+            "sha256": "a52c2a69"
+          }
+        },
+        "elements": [
+          {
+            "id": "a",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "after": {
+        "scenarioId": "font-replacement",
+        "assetManifest": {
+          "font:lr-alt": {
+            "kind": "font",
+            "name": "DejaVu Serif",
+            "version": "2.38",
+            "path": "/assets/fonts/DejaVuSerif.ttf",
+            "sha256": "deadbeef"
+          }
+        },
+        "elements": [
+          {
+            "id": "a",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 10,
+              "height": 10
+            },
+            "rendered": true
+          }
+        ]
+      },
+      "expected": {
+        "statuses": {
+          "a": "stable"
+        },
+        "summary": {
+          "total": 1,
+          "stable": 1,
+          "withinThreshold": 0,
+          "accepted": 0,
+          "moved": 0,
+          "hidden": 0,
+          "added": 0,
+          "removed": 0
+        },
+        "verdict": "asset-conflict",
+        "assetVersionsOK": false
+      }
+    }
+  ]
+}

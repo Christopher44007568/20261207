@@ -1,0 +1,5 @@
+.data/
+*.log
+/lr-server
+*.test-tmp
+node_modules/
