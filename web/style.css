@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #10141c;
+  color: #e8ecf3;
+}
+
+header { padding: 12px 16px; }
+header h1 { font-size: 18px; margin: 0 0 8px; }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.toolbar button, .file-label, .toolbar select {
+  background: #1f2735;
+  color: #e8ecf3;
+  border: 1px solid #3a465c;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.toolbar button:hover, .file-label:hover { background: #2a3548; }
+.file-label input { display: none; }
+
+.status { font-size: 13px; color: #9fb0c8; margin: 8px 0 0; }
+.status.error { color: #ff8a8a; }
+
+main { display: flex; gap: 16px; padding: 0 16px 16px; }
+
+.stage {
+  position: relative;
+  flex: 1;
+  height: 62vh;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #2b3547;
+  background: #000;
+  perspective: 640px;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.cylinder {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.cylinder .seg {
+  position: absolute;
+  bottom: -50vh;
+  height: 100vh;
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+}
+
+.lock-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.hidden { display: none; }
+
+.side { width: 300px; flex-shrink: 0; }
+.side h2 { font-size: 14px; margin: 12px 0 6px; color: #9fb0c8; }
+
+.mini {
+  height: 180px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #2b3547;
+  background: #000;
+  perspective: 320px;
+  cursor: grab;
+}
+.mini:active { cursor: grabbing; }
+
+.hint { font-size: 12px; color: #7d8ba1; line-height: 1.5; }
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: #8fa0bb;
+}
+.log li { padding: 2px 0; border-bottom: 1px dashed #232c3c; }

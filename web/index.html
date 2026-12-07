@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>指针锁定全景查看器</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>指针锁定全景查看器</h1>
+    <div class="toolbar">
+      <button id="lockBtn" type="button">进入环视（Pointer Lock）</button>
+      <label class="file-label">
+        替换全景图（本地）
+        <input id="fileInput" type="file" accept="image/*">
+      </label>
+      <select id="failMode" title="数据服务失败模式">
+        <option value="">数据服务：正常</option>
+        <option value="http">数据服务：HTTP 失败</option>
+        <option value="biz">数据服务：业务失败</option>
+        <option value="garbage">数据服务：非法响应</option>
+      </select>
+      <button id="reloadCfg" type="button">重新拉取配置</button>
+    </div>
+    <p id="status" class="status">初始化中…</p>
+  </header>
+
+  <main>
+    <section id="stage" class="stage" aria-label="主全景视图">
+      <div id="camera" class="camera">
+        <div id="cylinder" class="cylinder"></div>
+      </div>
+      <div id="lockHint" class="lock-hint hidden">已退出锁定：视角已保存，点击“进入环视”恢复</div>
+    </section>
+
+    <section class="side">
+      <h2>同步视图</h2>
+      <div id="mini" class="mini" aria-label="同步全景视图（可拖动）">
+        <div id="miniCamera" class="camera">
+          <div id="miniCylinder" class="cylinder"></div>
+        </div>
+      </div>
+      <p class="hint">拖动同步视图只做局部同步：主视图其余角度保持不变。</p>
+      <h2>按键</h2>
+      <p class="hint">W/S 或 ↑/↓ 俯仰，A/D 或 ←/→ 环视。Esc 退出锁定。键盘替代在锁内外均可用。</p>
+      <h2>日志</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+  </main>
+
+  <script src="/viewer.js"></script>
+</body>
+</html>
