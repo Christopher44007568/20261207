@@ -1,0 +1,15 @@
+{
+  "name": "multi-density-schedule-grid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compact/standard/loose scheduling grid with a fixed-field Go request proxy",
+  "scripts": {
+    "test": "node --test web-tests/*.test.js",
+    "serve": "go run ./cmd/schedproxy -addr 127.0.0.1:18013 -web web",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

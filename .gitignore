@@ -1,0 +1,14 @@
+# Build artifacts
+/schedproxy
+/tmp-*
+*.test
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Keep local harness artifacts out of commits
+artifacts/trace.jsonl

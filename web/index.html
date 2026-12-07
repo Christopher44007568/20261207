@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>多密度排期网格 · Multi-Density Schedule Grid</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322345c'/%3E%3Crect x='6' y='7' width='9' height='5' rx='1.5' fill='%2393c5fd'/%3E%3Crect x='17' y='7' width='9' height='5' rx='1.5' fill='%2386efac'/%3E%3Crect x='6' y='14' width='14' height='5' rx='1.5' fill='%23d8b4fe'/%3E%3Crect x='6' y='21' width='11' height='5' rx='1.5' fill='%23fdba74'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>多密度排期网格</h1>
+        <p class="subtitle">紧凑 / 标准 / 宽松三档密度：只调行高、时间刻度与块密度，事件真实起止时间不变</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="healthBadge" class="health-badge" data-state="unknown">Go 代理健康检查…</span>
+        <button id="enterStageBtn" type="button" class="btn primary">进入 / 重新进入环节</button>
+        <button id="closeStageBtn" type="button" class="btn">关闭环节</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="密度切换与筛选条件">
+      <div id="densityGroup" class="density-group" role="group" aria-label="排期密度档位">
+        <button type="button" class="density-btn" data-density="compact" aria-pressed="false">
+          <span class="density-name">紧凑</span>
+          <span class="density-hint">行高 44 · 2 小时刻度</span>
+        </button>
+        <button type="button" class="density-btn active" data-density="standard" aria-pressed="true">
+          <span class="density-name">标准</span>
+          <span class="density-hint">行高 72 · 1 小时刻度</span>
+        </button>
+        <button type="button" class="density-btn" data-density="loose" aria-pressed="false">
+          <span class="density-name">宽松</span>
+          <span class="density-hint">行高 104 · 30 分钟刻度</span>
+        </button>
+      </div>
+      <div class="filters">
+        <label class="filter-field">分类
+          <select id="filterCategory"><option value="all">全部分类</option></select>
+        </label>
+        <label class="filter-field">资源
+          <select id="filterResource"><option value="all">全部资源</option></select>
+        </label>
+        <label class="filter-field">状态
+          <select id="filterStatus">
+            <option value="all">全部状态</option>
+            <option value="confirmed">已确认</option>
+            <option value="pending">待确认</option>
+            <option value="completed">已完成</option>
+          </select>
+        </label>
+        <label class="filter-field search-field">搜索
+          <input id="filterQuery" type="search" placeholder="标题 / 标识 / 资源" autocomplete="off" />
+        </label>
+        <button id="resetFiltersBtn" type="button" class="btn ghost">重置筛选</button>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="grid-panel card" aria-labelledby="gridPanelTitle">
+        <h2 id="gridPanelTitle" class="visually-hidden">排期网格</h2>
+        <div class="grid-toolbar">
+          <div class="button-row">
+            <button id="confirmBtn" type="button" class="btn primary">确认选中事件</button>
+            <button id="clearConfirmBtn" type="button" class="btn ghost">撤销确认</button>
+            <button id="lateBtn" type="button" class="btn warn">模拟迟到响应</button>
+            <button id="removeSourceBtn" type="button" class="btn danger">移除来源对象</button>
+            <button id="resetProxyBtn" type="button" class="btn ghost">重置代理数据</button>
+          </div>
+          <div class="button-row fault-row">
+            <label class="filter-field">失败节点
+              <select id="failNodeSelect">
+                <option value="resolve-source">resolve-source</option>
+                <option value="normalize-fields">normalize-fields</option>
+                <option value="build-layout" selected>build-layout</option>
+                <option value="confirm-schedule">confirm-schedule</option>
+              </select>
+            </label>
+            <button id="injectFailBtn" type="button" class="btn danger">注入失败并加载</button>
+            <label class="filter-field">残缺环节描述
+              <select id="descFaultSelect">
+                <option value="">完整描述（来源/版本/失败节点）</option>
+                <option value="source">缺少来源</option>
+                <option value="version">缺少版本</option>
+                <option value="failureNode">缺少失败节点</option>
+              </select>
+            </label>
+            <button id="reenterFaultBtn" type="button" class="btn ghost">按所选描述重新进入</button>
+          </div>
+        </div>
+
+        <div id="sourceBanner" class="source-banner" hidden>
+          来源对象已移除：移除前的固定字段响应已归入右侧「多密度环节历史区」，当前网格保留为历史快照；之后迟到的环节响应不能覆盖已完成确认。
+        </div>
+        <div id="errorPanel" class="error-panel" hidden role="alert">
+          <div class="error-title">多密度环节处理失败</div>
+          <p id="errorMessage" class="error-message"></p>
+          <p class="error-node">失败节点 <code id="errorNode">—</code></p>
+          <button id="dismissErrorBtn" type="button" class="btn ghost">关闭错误</button>
+        </div>
+        <div id="noticeBar" class="notice" hidden role="status" aria-live="polite"></div>
+
+        <div id="gridScroll" class="grid-scroll" tabindex="0" aria-label="排期时间网格，可横向和纵向滚动">
+          <div id="gridCanvas" class="grid-canvas" data-density="standard"></div>
+        </div>
+        <p id="gridStatus" class="grid-status">正在准备…</p>
+      </section>
+
+      <aside class="side-panel">
+        <section class="card stage-card" aria-labelledby="stageCardTitle">
+          <div class="card-head">
+            <h2 id="stageCardTitle">多密度环节身份</h2>
+            <span id="stageStateBadge" class="state-badge" data-state="closed">未进入</span>
+          </div>
+          <dl class="stage-triple">
+            <dt>来源</dt><dd id="stageSourceValue">—</dd>
+            <dt>版本</dt><dd id="stageVersionValue">—</dd>
+            <dt>失败节点</dt><dd id="stageFailureNodeValue">—</dd>
+          </dl>
+        </section>
+
+        <section class="card detail-card" aria-labelledby="detailTitle">
+          <div class="card-head"><h2 id="detailTitle">选中事件</h2></div>
+          <div id="eventDetail" class="event-detail"></div>
+        </section>
+
+        <section class="card history-card" aria-labelledby="historyTitle">
+          <div class="card-head"><h2 id="historyTitle">多密度环节历史区</h2></div>
+          <ul id="historyList" class="history-list"></ul>
+        </section>
+      </aside>
+    </main>
+    <footer class="footer">Go 请求代理 <code>schedproxy</code> · 固定字段集合 · 原生 ES Module 前端 · <code>go test ./...</code> 与 <code>npm test</code></footer>
+  </div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
