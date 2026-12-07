@@ -1,0 +1,11 @@
+{
+  "name": "dsd-switch-sample",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Declarative Shadow DOM / script-mounted content component with consistent events, isolation and focus.",
+  "scripts": {
+    "test": "node --test test/web/mode-engine.test.js test/web/draft-store.test.js test/web/content-component.test.js test/web/fragment-validation.test.js",
+    "test:live": "RUN_LIVE=1 node --test test/web/live-smoke.test.js"
+  }
+}

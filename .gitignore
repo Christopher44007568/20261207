@@ -1,0 +1,11 @@
+# Binaries
+/*.exe
+/*.test
+/server
+
+# Node (no runtime deps, ignore accidental installs)
+node_modules/
+
+# Editor/OS
+.DS_Store
+*.swp

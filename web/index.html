@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>声明式 Shadow DOM / 脚本挂载切换组件</title>
+    <link rel="stylesheet" href="/styles/demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <h1>内容组件双模式样例</h1>
+        <p data-part="mode-status">当前模式：启动中…</p>
+        <p data-part="recovery-status">声明式降级恢复：未发生跳过</p>
+      </header>
+
+      <section class="toolbar" aria-label="模式控制">
+        <div class="toolbar__group">
+          <h2>初始挂载</h2>
+          <button type="button" data-action="boot-auto">自动</button>
+          <button type="button" data-action="boot-declarative">声明式</button>
+          <button type="button" data-action="boot-script">脚本</button>
+          <button type="button" data-action="boot-fragment">Go 声明式片段</button>
+        </div>
+        <div class="toolbar__group">
+          <h2>运行时切换</h2>
+          <button type="button" data-action="switch-declarative">切到声明式</button>
+          <button type="button" data-action="switch-script">切到脚本</button>
+        </div>
+        <label class="toolbar__toggle">
+          <input type="checkbox" data-part="force-unsupported" />
+          模拟浏览器不支持声明式 Shadow DOM
+        </label>
+      </section>
+
+      <section class="stage" data-part="mount" aria-live="polite"></section>
+
+      <section class="log-panel">
+        <h2>事件日志（两种模式事件一致）</h2>
+        <ul data-part="event-log"></ul>
+      </section>
+    </main>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

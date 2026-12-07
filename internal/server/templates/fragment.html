@@ -1,0 +1,26 @@
+{{define "fragment.html"}}<content-card data-mode="declarative" data-request-id="{{.Identity.RequestID}}">
+  <template shadowrootmode="open">
+    <link rel="stylesheet" href="/styles/card.css" />
+    <div class="card" data-part="card">
+      <div class="card__meta">
+        <span class="badge" data-part="mode-badge">声明式 Shadow DOM</span>
+        <span class="badge badge--ghost" data-part="request-id">{{.Identity.RequestID}}</span>
+      </div>
+      <h2 class="card__title" data-part="title"></h2>
+      <p class="card__body" data-part="body"></p>
+      <form class="card__form" data-part="form">
+        <label class="field">
+          <span class="field__label">选择</span>
+          <select data-part="choice"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">草稿</span>
+          <textarea data-part="draft" rows="3" placeholder="输入会在模式切换后保留"></textarea>
+        </label>
+        <button type="submit" class="button" data-part="submit">提交</button>
+        <p class="card__status" data-part="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </template>
+  <script type="application/json" data-part="recoverable-payload">{{.PayloadJSON}}</script>
+</content-card>{{end}}
