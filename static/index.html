@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渲染帧预算分析器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>渲染帧预算分析器</h1>
+      <p class="subtitle">拖拽 / 滚动 / 弹层动画 · 按渲染阶段拆分耗时并标记超预算帧</p>
+    </div>
+    <div class="health">
+      <span id="health-dot" class="dot unknown"></span>
+      <span id="health-text">模拟器检测中…</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label>交互场景
+      <select id="scenario">
+        <option value="drag">拖拽 drag</option>
+        <option value="scroll">滚动 scroll</option>
+        <option value="overlay">弹层动画 overlay</option>
+      </select>
+    </label>
+    <button id="btn-start" type="button">开始分析</button>
+    <button id="btn-pause" type="button" disabled>暂停</button>
+    <button id="btn-resume" type="button" disabled>继续</button>
+    <button id="btn-switch" type="button" disabled>切换页面</button>
+    <button id="btn-destroy" type="button" class="danger">结束并清理</button>
+  </section>
+
+  <section class="status-grid">
+    <div class="card"><span class="label">会话状态</span><strong id="stat-status">idle</strong></div>
+    <div class="card"><span class="label">会话 ID</span><strong id="stat-session">—</strong></div>
+    <div class="card"><span class="label">已采帧数</span><strong id="stat-frames">0</strong></div>
+    <div class="card"><span class="label">超预算帧</span><strong id="stat-over">0</strong></div>
+    <div class="card"><span class="label">平均帧耗时</span><strong id="stat-avg">—</strong></div>
+    <div class="card"><span class="label">未释放临时句柄</span><strong id="stat-handles">0</strong></div>
+  </section>
+
+  <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+  <section class="panel">
+    <h2>渲染阶段耗时（缺失样本不计入均值）</h2>
+    <table id="phase-table">
+      <thead>
+        <tr><th>阶段</th><th>有效样本</th><th>缺失</th><th>平均耗时 (ms)</th><th>最大耗时 (ms)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>超预算场景</h2>
+    <table id="over-table">
+      <thead>
+        <tr><th>帧序号</th><th>场景</th><th>总耗时 (ms)</th><th>预算 (ms)</th><th>主导阶段</th><th>缺失阶段数</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="over-empty" class="empty">暂无超预算帧</p>
+  </section>
+
+  <section class="panel">
+    <h2>最近帧明细</h2>
+    <div id="frame-list" class="frame-list"></div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
