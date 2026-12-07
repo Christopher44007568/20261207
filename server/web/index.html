@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>浏览器图像解码任务台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>浏览器图像解码任务台</h1>
+      <p class="subtitle">
+        WebCodecs 优先、原生 ImageBitmap 兜底；支持尺寸选择、取消、失败重试与结果对比
+      </p>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="批次控制">
+        <label class="batch-picker">
+          批次
+          <select id="batch-select">
+            <option value="alpha">alpha</option>
+            <option value="beta">beta</option>
+          </select>
+        </label>
+        <button id="reload-manifest" type="button">重新拉取清单</button>
+        <span id="batch-meta" class="batch-meta"></span>
+      </section>
+
+      <section id="manifest-error" class="manifest-error" hidden>
+        <strong>清单加载失败</strong>
+        <p id="manifest-error-text"></p>
+        <button id="manifest-retry" type="button">重试拉取</button>
+      </section>
+
+      <section class="table-card" aria-label="解码任务列表">
+        <table>
+          <thead>
+            <tr>
+              <th>来源</th>
+              <th>尺寸</th>
+              <th>阶段</th>
+              <th>引擎 / 输出</th>
+              <th>预览</th>
+              <th>操作</th>
+              <th>对比</th>
+            </tr>
+          </thead>
+          <tbody id="task-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="compare-card" aria-label="结果对比">
+        <h2>结果对比</h2>
+        <p class="compare-hint">在表格中勾选两个「解码完成」的任务进行对比。</p>
+        <div id="compare-empty" class="compare-empty">尚未选择可对比的任务。</div>
+        <div id="compare-panel" hidden></div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
