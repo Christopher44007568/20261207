@@ -1,0 +1,19 @@
+{
+  "name": "versioned-event-contract-loop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned, cancelable, source-aware nested component event system with isolated legacy events, rebind/dedupe guarantees, self-loop gap ledger and Go reconciliation simulator.",
+  "scripts": {
+    "test": "node --test web/test/event-contract.test.mjs web/test/event-bus.test.mjs web/test/relay-rebind.test.mjs web/test/self-loop.test.mjs web/test/checkpoint-store.test.mjs",
+    "test:live": "node --test web/test/live-api.test.mjs",
+    "test:go": "go test -race -count=1 ./...",
+    "test:all": "npm test && npm run test:go && npm run test:live",
+    "build:go": "go build -o bin/eventcontract-server ./cmd/eventcontract-server",
+    "serve": "go run ./cmd/eventcontract-server -addr 127.0.0.1:18025 -web web",
+    "check:js": "find web/js -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
