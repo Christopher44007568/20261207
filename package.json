@@ -1,0 +1,15 @@
+{
+  "name": "phase-coordinator",
+  "version": "1.0.0",
+  "description": "Multi-element enter/wait/exit animation phase coordinator with interruptible checkpoints.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "server": "go run ./cmd/phase-server -addr :8080 -web web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

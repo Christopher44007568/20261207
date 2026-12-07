@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多元素动画相位协调器演示</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>多元素动画相位协调器</h1>
+        <p class="subtitle">入场 / 等待 / 退出三阶段，用户操作可在任意阶段中断并回退到一致检查点。</p>
+      </header>
+
+      <section class="controls" aria-label="协调器控制">
+        <button id="btn-start" type="button">开始协调动画</button>
+        <button id="btn-interrupt" type="button" class="warn">中断当前阶段</button>
+        <button id="btn-cancel" type="button" class="danger">取消并释放资源</button>
+        <button id="btn-replay" type="button">只重放卡片 A</button>
+        <label class="switch">
+          <input id="reduced-motion" type="checkbox" />
+          <span>减少动效（直接进入最终可操作态）</span>
+        </label>
+      </section>
+
+      <section class="stage" aria-live="polite">
+        <div id="card-a" class="card" data-id="card-a"><span>卡片 A</span></div>
+        <div id="card-b" class="card" data-id="card-b"><span>卡片 B</span></div>
+      </section>
+
+      <section class="panels">
+        <article>
+          <h2>阶段与检查点</h2>
+          <ol id="checkpoint-list" class="checkpoints"></ol>
+          <p id="status-line" class="status">就绪。</p>
+        </article>
+        <article>
+          <h2>Go 端样例（只读，不存草稿）</h2>
+          <div id="sample-list" class="samples">正在加载样例…</div>
+        </article>
+      </section>
+
+      <section class="panels">
+        <article>
+          <h2>复杂协调器：迟到与矛盾结果</h2>
+          <div class="controls compact">
+            <button id="btn-context" type="button">切换对象 / 条件</button>
+            <button id="btn-late" type="button">注入迟到结果</button>
+            <button id="btn-conflict" type="button">注入矛盾结果</button>
+          </div>
+          <pre id="complex-output" class="output">{}</pre>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>
