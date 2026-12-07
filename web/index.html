@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='2' y='3' width='30' height='28' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M8 11h18M8 17h18M8 23h11' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>大表格滚动性能守卫</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="2" y="3" width="30" height="28" rx="6" fill="#1d4ed8"/>
+          <path d="M8 11h18M8 17h18M8 23h11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25" cy="23" r="3.4" fill="#34d399"/>
+        </svg>
+        <div class="brand-text">
+          <h1>大表格滚动性能守卫</h1>
+          <p class="subtitle">虚拟化万行表格 · 监测滚动渲染次数、可见节点与输入延迟 · 严格模式超预算只降级非关键绘制</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="strict-switch" for="strictToggle">
+          <input type="checkbox" id="strictToggle">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="strict-label">严格模式</span>
+        </label>
+        <button type="button" class="btn" id="remeasureBtn">退出后重新测量</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel table-panel" aria-label="虚拟化大表格">
+        <div class="panel-head">
+          <div class="panel-title">
+            <h2>虚拟化大表格</h2>
+            <span class="tag" id="dataCountTag">10000 行数据</span>
+          </div>
+          <div class="table-tools">
+            <span class="mode-badge mode-full" id="modeBadge">完整交互</span>
+            <span class="version-chip" id="versionChip">run-1</span>
+          </div>
+        </div>
+
+        <div class="table-frame" id="tableFrame" data-degraded="false">
+          <div class="table-head" role="row">
+            <div class="cell cell-check" role="columnheader"><input type="checkbox" id="selectAll" aria-label="选择当前窗口全部行"></div>
+            <div class="cell cell-index" role="columnheader">#</div>
+            <div class="cell cell-id" role="columnheader">工号</div>
+            <div class="cell cell-name" role="columnheader">姓名</div>
+            <div class="cell cell-dept" role="columnheader">部门</div>
+            <div class="cell cell-score" role="columnheader">评分</div>
+            <div class="cell cell-status" role="columnheader">状态</div>
+            <div class="cell cell-rich" role="columnheader">负载趋势</div>
+          </div>
+          <div class="table-scroll" id="tableScroll" tabindex="0" role="grid" aria-label="万行虚拟表格，可使用方向键移动">
+            <div class="table-spacer" id="tableSpacer">
+              <div class="table-window" id="tableWindow"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-foot">
+          <span id="windowInfo">窗口初始化中…</span>
+          <span id="selectionInfo">已选 0 行</span>
+          <span class="hint">点击行选择 · ↑↓/PageUp/PageDown 移动键盘光标 · 空格选择 · Home/End 跳转</span>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>滚动指标</h2>
+            <span class="live-dot" title="实时采样"></span>
+          </div>
+          <div class="metrics">
+            <div class="metric" id="metricRender">
+              <span class="metric-label">渲染次数</span>
+              <span class="metric-value" id="renderValue">0</span>
+              <span class="metric-budget">预算 ≤ <b id="budgetRender">120</b></span>
+            </div>
+            <div class="metric" id="metricNodes">
+              <span class="metric-label">可见节点</span>
+              <span class="metric-value" id="nodesValue">0</span>
+              <span class="metric-budget">预算 ≤ <b id="budgetNodes">48</b></span>
+            </div>
+            <div class="metric" id="metricLatency">
+              <span class="metric-label">输入延迟 ms</span>
+              <span class="metric-value" id="latencyValue">0</span>
+              <span class="metric-budget">预算 ≤ <b id="budgetLatency">24</b></span>
+            </div>
+          </div>
+          <p class="settle-line" id="settleLine">等待滚动：一次滚动只在结束时结算最终指标。</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>守卫决策</h2></div>
+          <div class="plan-box" id="planBox">守卫初始化中…</div>
+          <div class="draw-list" id="drawList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>测试场景 · Go 端点</h2></div>
+          <div class="scenario-buttons" id="scenarioButtons"></div>
+          <p class="scenario-desc" id="scenarioDesc">选择场景后，Go 测试端点按调用先后返回该场景记录，可随时切换。</p>
+          <div class="endpoint-actions">
+            <button type="button" class="btn btn-sm" id="nextRecordBtn">取下一条记录</button>
+            <button type="button" class="btn btn-sm" id="lateBtn">模拟迟到结果</button>
+          </div>
+          <pre class="script-record" id="scriptRecord">尚未读取场景记录。</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>性能流程任务</h2></div>
+          <div class="task-controls">
+            <button type="button" class="btn btn-sm" id="taskCreateBtn">新建任务</button>
+            <button type="button" class="btn btn-sm" id="taskAdvanceBtn">推进</button>
+            <button type="button" class="btn btn-sm btn-warn" id="taskCancelBtn">取消</button>
+            <button type="button" class="btn btn-sm btn-ok" id="taskResumeBtn">续作</button>
+          </div>
+          <div class="task-box" id="taskBox">暂无任务。取消后暂存记录会带任务身份并可续作。</div>
+        </section>
+
+        <section class="panel records-panel">
+          <div class="panel-head"><h2>端点调用记录（按顺序）</h2></div>
+          <ol class="record-log" id="recordLog" aria-live="off"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      Go 测试端点 <code>GET /api/records</code> · <code>POST /api/scenario</code> · 一键验证 <code>bash scripts/verify.sh</code>
+    </footer>
+  </div>
+  <script src="guard-core.js"></script>
+  <script src="table.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

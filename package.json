@@ -1,0 +1,12 @@
+{
+  "name": "tableguard-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "大表格滚动性能守卫 - browser core tests (zero dependencies)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

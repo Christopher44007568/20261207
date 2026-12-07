@@ -1,0 +1,14 @@
+# build artifacts
+/tableguard
+/bin/
+*.test
+
+# local runtime state (task staging store)
+/.tableguard-state/
+
+# node
+node_modules/
+
+# os/editor
+.DS_Store
+*.swp
