@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>离线模式切换器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>离线模式切换器</h1>
+    <label class="switch">
+      <input type="checkbox" id="offlineToggle">
+      <span class="slider"></span>
+      <span class="switch-label" id="toggleLabel">在线模式</span>
+    </label>
+  </header>
+
+  <!-- 唯一的提示横幅元素：复用更新，绝不重复叠加 -->
+  <div id="banner" class="banner hidden" role="status"></div>
+
+  <main>
+    <section>
+      <h2>模块状态 <span class="hint">（降级范围已标出）</span></h2>
+      <ul id="moduleList" class="modules"></ul>
+    </section>
+
+    <section>
+      <h2>本地草稿 <span class="hint">（离线期间可继续编辑）</span></h2>
+      <form id="draftForm">
+        <input id="draftTitle" placeholder="草稿标题" required>
+        <textarea id="draftBody" placeholder="草稿内容"></textarea>
+        <button type="submit">保存草稿</button>
+      </form>
+      <label class="simfail">
+        <input type="checkbox" id="failRestore"> 模拟恢复失败（验证保留本地版本）
+      </label>
+      <ul id="draftList" class="cards"></ul>
+    </section>
+
+    <section>
+      <h2>历史记录 <span class="hint">（导入/重放的旧数据，只读）</span></h2>
+      <button id="importBtn">导入旧数据（重放）</button>
+      <ul id="historyList" class="cards readonly"></ul>
+    </section>
+
+    <section>
+      <h2>双视图同步 <span class="hint">（已有对象更新而非复制）</span></h2>
+      <button id="syncBtn">同步列表视图 → 看板视图</button>
+      <div class="views">
+        <div><h3>列表视图</h3><ul id="viewA" class="cards"></ul></div>
+        <div><h3>看板视图</h3><ul id="viewB" class="cards"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
