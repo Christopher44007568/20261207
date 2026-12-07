@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>内容哈希校验工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>内容哈希校验工作台</h1>
+    <p class="subtitle">Web Crypto + Web Worker · 分段计算 · 顺序拼接 · 可取消</p>
+  </header>
+
+  <main>
+    <section class="panel" id="source-panel">
+      <h2>来源对象</h2>
+      <div class="row">
+        <label for="algorithm">算法</label>
+        <select id="algorithm">
+          <option value="SHA-256" selected>SHA-256</option>
+          <option value="SHA-384">SHA-384</option>
+          <option value="SHA-512">SHA-512</option>
+          <option value="SHA-1">SHA-1</option>
+        </select>
+        <label for="sample-size">样例大小</label>
+        <select id="sample-size">
+          <option value="0">空内容（0 B）</option>
+          <option value="1024">1 KB</option>
+          <option value="1048576">1 MB</option>
+          <option value="16777216" selected>16 MB</option>
+          <option value="67108864">64 MB</option>
+        </select>
+        <button id="btn-generate">浏览器生成样例</button>
+        <button id="btn-delete-source" disabled>删除来源对象</button>
+      </div>
+      <div class="row">
+        <span id="source-status" class="muted">尚未生成样例对象</span>
+      </div>
+      <div class="row">
+        <button id="btn-start" disabled>开始校验</button>
+        <button id="btn-cancel" disabled>取消</button>
+        <progress id="progress" value="0" max="100"></progress>
+        <span id="progress-text" class="muted">0%</span>
+      </div>
+      <div id="digest-box" class="digest empty">（无摘要）</div>
+      <div id="digest-meta" class="muted"></div>
+    </section>
+
+    <section class="panel" id="stash-panel">
+      <h2>暂存区（删除来源后保留当前选择）</h2>
+      <ul id="stash-list"></ul>
+    </section>
+
+    <section class="panel" id="batch-panel">
+      <h2>批量校验记录</h2>
+      <div class="row">
+        <button id="btn-load-batch">从接口桩加载记录</button>
+        <button id="btn-run-batch" disabled>批量校验</button>
+      </div>
+      <table id="batch-table">
+        <thead>
+          <tr><th>ID</th><th>依赖</th><th>状态</th><th>摘要</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="log-panel">
+      <h2>日志</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
