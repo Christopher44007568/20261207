@@ -1,0 +1,5 @@
+/offline-data/
+/tmp-smoke/
+*.test
+/offline-pack
+coverage.out
