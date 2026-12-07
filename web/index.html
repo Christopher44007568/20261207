@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>键盘数据标注器 · keyannot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⌨</span>
+        <div>
+          <h1>键盘数据标注器</h1>
+          <p class="brand-sub">Keyboard Annotator · 纯键盘完成标注 · Go 接口桩本地联调</p>
+        </div>
+        <span class="version-badge" id="apiVersion" data-testid="api-version">keyannot.api.v1</span>
+      </div>
+      <div class="top-actions">
+        <label class="policy-field">
+          <span>桩故障策略</span>
+          <select id="stubPolicy" data-testid="stub-policy" aria-label="Go 接口桩故障策略">
+            <option value="mixed">混合故障（默认：部分失败 + 首次瞬时失败）</option>
+            <option value="fail-all">全部失败</option>
+            <option value="ok-all">全部成功</option>
+          </select>
+        </label>
+        <button type="button" id="helpBtn" data-testid="help-btn" class="btn btn-ghost">
+          快捷键说明 <kbd>?</kbd>
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="筛选、排序与选择范围">
+      <div class="search-field">
+        <label for="searchInput">搜索</label>
+        <input id="searchInput" data-testid="search-input" type="search"
+               placeholder="编号 / 文本 / 渠道 / 标签（输入时快捷键暂停）" autocomplete="off">
+      </div>
+      <div class="select-field">
+        <label for="filterSelect">筛选</label>
+        <select id="filterSelect" data-testid="filter-select"></select>
+      </div>
+      <div class="select-field">
+        <label for="sortSelect">排序</label>
+        <select id="sortSelect" data-testid="sort-select"></select>
+      </div>
+      <div class="selection-tools">
+        <button type="button" id="selectVisibleBtn" data-testid="select-visible-btn" class="btn btn-ghost">
+          全选当前视图 <kbd>Ctrl+A</kbd>
+        </button>
+        <button type="button" id="clearSelectionBtn" data-testid="clear-selection-btn" class="btn btn-ghost">
+          清除选择 <kbd>Esc</kbd>
+        </button>
+        <span id="selectionCount" data-testid="selection-count" class="selection-count" aria-live="polite">已选 0 条</span>
+      </div>
+    </section>
+
+    <main class="layout" id="workbench" data-testid="workbench" tabindex="-1">
+      <section class="queue-pane" aria-labelledby="queueTitle">
+        <div class="pane-head">
+          <h2 id="queueTitle">样本队列 <span id="queueCount" data-testid="queue-count" class="pane-count"></span></h2>
+          <p class="pane-hint">点击行或用 <kbd>→</kbd>/<kbd>←</kbd> 移动；<kbd>Shift</kbd>+方向键 扩展范围；<kbd>X</kbd> 勾选</p>
+        </div>
+        <ul id="queueList" data-testid="queue" class="queue-list" role="listbox"
+            aria-label="样本队列，使用上下方向键移动当前样本"></ul>
+      </section>
+
+      <section class="annotate-pane" aria-label="当前样本标注与批量结果">
+        <article id="currentCard" data-testid="current-card" class="current-card">
+          <div class="card-meta">
+            <span id="currentId" data-testid="current-id" class="current-id">—</span>
+            <span id="currentPos" data-testid="current-pos" class="current-pos"></span>
+            <span id="currentMeta" data-testid="current-meta" class="current-meta"></span>
+          </div>
+          <h2 id="currentText" data-testid="current-text" class="current-text">加载中…</h2>
+          <p id="currentBase" data-testid="current-base" class="current-base"></p>
+          <p id="filterNotice" data-testid="filter-notice" class="filter-notice" hidden>
+            当前样本不在筛选/排序视图中；它仍按稳定 ID 保持，草稿不会错位。
+          </p>
+          <p id="currentStatus" data-testid="current-status" class="current-status status-neutral" role="status"></p>
+
+          <fieldset class="palette" data-testid="label-palette">
+            <legend>标签快捷选择（按数字键，焦点在输入框外时生效）</legend>
+            <div id="labelButtons" class="label-buttons" role="group" aria-label="标签选择"></div>
+          </fieldset>
+
+          <div class="card-actions">
+            <button type="button" id="prevBtn" data-testid="prev-btn" class="btn btn-ghost">
+              <span aria-hidden="true">←</span> 上一条 <kbd>← / P</kbd>
+            </button>
+            <button type="button" id="undoBtn" data-testid="undo-btn" class="btn btn-ghost">
+              撤销 <kbd>Ctrl+Z</kbd>
+            </button>
+            <button type="button" id="nextBtn" data-testid="next-btn" class="btn btn-ghost">
+              下一条 <span aria-hidden="true">→</span> <kbd>→ / N</kbd>
+            </button>
+          </div>
+
+          <div class="batch-bar">
+            <button type="button" id="batchBtn" data-testid="batch-btn" class="btn btn-primary">
+              <span data-btn-label>批量确认所选范围</span> <kbd>Ctrl+Enter</kbd>
+            </button>
+            <button type="button" id="retryBtn" data-testid="retry-btn" class="btn btn-retry" hidden>
+              续跑失败项（复用成功结果） <kbd>R</kbd>
+            </button>
+            <span id="batchProgress" data-testid="batch-progress" class="batch-progress" aria-live="polite"></span>
+          </div>
+          <p id="workbenchStats" data-testid="workbench-stats" class="workbench-stats"></p>
+        </article>
+
+        <section id="batchPanel" data-testid="batch-panel" class="batch-panel" aria-labelledby="batchTitle">
+          <div class="batch-head">
+            <h2 id="batchTitle">批量确认结果</h2>
+            <p id="batchSummary" data-testid="batch-summary" class="batch-summary">尚未运行批量确认：勾选范围后按 Ctrl+Enter</p>
+            <p id="reuseInfo" data-testid="reuse-info" class="reuse-info"></p>
+          </div>
+          <div class="result-columns">
+            <div class="result-col result-col-success">
+              <h3>成功 <span id="successCount" data-testid="success-count" class="count-pill count-ok">0</span></h3>
+              <ul id="successList" data-testid="success-list" class="result-list" aria-label="成功项"></ul>
+            </div>
+            <div class="result-col result-col-failed">
+              <h3>失败 <span id="failedCount" data-testid="failed-count" class="count-pill count-fail">0</span></h3>
+              <ul id="failedList" data-testid="failed-list" class="result-list" aria-label="失败项"></ul>
+            </div>
+            <div class="result-col result-col-skipped">
+              <h3>跳过 <span id="skippedCount" data-testid="skipped-count" class="count-pill count-skip">0</span></h3>
+              <ul id="skippedList" data-testid="skipped-list" class="result-list" aria-label="跳过项"></ul>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="keybar" aria-label="常用快捷键">
+      <span><kbd>1</kbd>–<kbd>6</kbd> 选标签</span>
+      <span><kbd>→</kbd>/<kbd>N</kbd> 下一条</span>
+      <span><kbd>←</kbd>/<kbd>P</kbd> 上一条</span>
+      <span><kbd>Shift+方向键</kbd> 选范围</span>
+      <span><kbd>Ctrl+A</kbd> 全选视图</span>
+      <span><kbd>Ctrl+Enter</kbd> 批量确认</span>
+      <span><kbd>R</kbd> 续跑失败</span>
+      <span><kbd>Ctrl+Z</kbd> 撤销</span>
+      <span><kbd>?</kbd> 全部快捷键</span>
+    </footer>
+  </div>
+
+  <div id="announcer" data-testid="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" data-testid="toast" class="toast" role="status" hidden></div>
+
+  <div id="helpModal" data-testid="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal" data-testid="help-dialog">
+      <div class="modal-head">
+        <h2 id="helpTitle">键盘快捷键</h2>
+        <button type="button" id="helpClose" data-testid="help-close" class="btn btn-ghost">关闭 <kbd>Esc</kbd></button>
+      </div>
+      <ul id="helpList" data-testid="help-list" class="help-list"></ul>
+      <p class="modal-note">所有操作均可仅用键盘完成；鼠标点击与 Tab 焦点路径同样可用。</p>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

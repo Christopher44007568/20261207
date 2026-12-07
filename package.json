@@ -1,0 +1,15 @@
+{
+  "name": "keyannot-keyboard-annotator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "键盘数据标注器：Go 接口桩 + 零依赖原生 ES Module 工作台",
+  "scripts": {
+    "test": "node --test test/js/*.test.js",
+    "e2e": "node e2e/smoke.mjs",
+    "server": "go run ./cmd/keyannot"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
