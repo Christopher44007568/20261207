@@ -1,0 +1,104 @@
+:root {
+  --accent: #2563eb;
+  --legal: #16a34a;
+  --illegal: #9ca3af;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: #0f172a;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 { font-size: 1.1rem; margin: 0; }
+.controls { display: flex; gap: 0.5rem; align-items: center; }
+
+.hint { padding: 0 1rem; color: #475569; font-size: 0.85rem; }
+
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 0 1rem 2rem;
+}
+@media (max-width: 900px) { .views { grid-template-columns: 1fr; } }
+
+.board { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.group {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+.group h3 { margin: 0.25rem 0.5rem; font-size: 0.95rem; }
+.group ul { list-style: none; margin: 0; padding: 0; min-height: 2.2rem; }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.5rem;
+  margin: 0.25rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.item[aria-selected="true"] { outline: 2px solid var(--accent); }
+.item:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.item .handle { cursor: grab; touch-action: none; user-select: none; }
+.item.dragging { opacity: 0.5; }
+.item .meta { color: #64748b; font-size: 0.8rem; margin-left: auto; }
+
+.group.drop-legal { border-color: var(--legal); box-shadow: 0 0 0 2px var(--legal); }
+.group.drop-illegal { opacity: 0.6; }
+
+.drop-indicator {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--legal);
+  margin: 0.15rem 0;
+}
+
+.readonly .item { background: #f1f5f9; }
+
+.paused { color: #92400e; font-size: 0.85rem; }
+.paused li { margin: 0.2rem 0; }
+
+.dialog {
+  position: fixed;
+  inset: 20% auto auto 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  width: min(32rem, 90vw);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+}
+.dialog .diff { margin: 0.75rem 0; font-size: 0.85rem; white-space: pre-line; }
+.dialog-actions { display: flex; gap: 0.5rem; }
+
+button { padding: 0.3rem 0.7rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

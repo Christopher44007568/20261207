@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可访问拖拽排序 · 双视图同步</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>可访问拖拽排序</h1>
+    <div class="controls">
+      <label for="scenario">场景</label>
+      <select id="scenario"></select>
+      <button id="undo" type="button" disabled>撤销</button>
+      <button id="restore" type="button">恢复旧版本…</button>
+    </div>
+  </header>
+
+  <p class="hint" id="dnd-help">
+    鼠标或触摸拖动条目左侧手柄排序；键盘操作：Tab 聚焦条目，空格拾起，
+    方向键移动，回车放置，Esc 取消。跨分组拖动时仅高亮合法放置位置。
+  </p>
+
+  <main class="views">
+    <section aria-labelledby="view-a-title">
+      <h2 id="view-a-title">工作视图（可编辑）</h2>
+      <div id="view-a" class="board" role="list" aria-describedby="dnd-help"></div>
+    </section>
+    <section aria-labelledby="view-b-title">
+      <h2 id="view-b-title">同步视图（只读镜像）</h2>
+      <div id="view-b" class="board readonly"></div>
+      <h3>已暂停的同步项</h3>
+      <ul id="paused-list" class="paused"></ul>
+    </section>
+  </main>
+
+  <div id="restore-dialog" class="dialog" hidden
+       role="dialog" aria-modal="true" aria-labelledby="restore-title">
+    <h2 id="restore-title">恢复旧版本</h2>
+    <label for="commit-select">选择版本</label>
+    <select id="commit-select"></select>
+    <div id="restore-diff" class="diff" aria-live="polite"></div>
+    <div class="dialog-actions">
+      <button id="restore-compare" type="button">比对后续提交</button>
+      <button id="restore-apply" type="button" disabled>确认恢复</button>
+      <button id="restore-cancel" type="button">取消</button>
+    </div>
+  </div>
+
+  <div id="announcer" class="visually-hidden" aria-live="polite" role="status"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
