@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多标签设置冲突协调</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>偏好设置 <span id="version" class="tag">v0</span></h1>
+      <span id="readonly-flag" class="tag warn" hidden>历史已只读</span>
+      <button id="pending-badge" class="badge" hidden></button>
+    </header>
+    <p class="hint">多开本页（多个标签页）同时修改，可观察字段级合并与冲突裁决。</p>
+    <table class="fields">
+      <thead>
+        <tr><th>设置项</th><th>值</th><th>最后修改时间</th><th>来源</th></tr>
+      </thead>
+      <tbody id="fields-body"></tbody>
+    </table>
+  </main>
+
+  <div id="conflict-modal" class="modal" hidden>
+    <div class="dialog">
+      <div class="dialog-head">
+        <h2>设置冲突</h2>
+        <button id="conflict-close" title="关闭（保留双方值，稍后处理）">×</button>
+      </div>
+      <p class="hint">以下字段存在互斥修改，请逐项选择保留哪一方。关闭本窗口不会丢失任何一方的设置。</p>
+      <div id="conflict-list"></div>
+      <div class="dialog-foot">
+        <button id="conflict-resolve" class="primary">应用选择并广播</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/merge.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/conflict.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
