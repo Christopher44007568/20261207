@@ -1,0 +1,13 @@
+# Build artifacts
+/offline-queue
+/mock-offline-change
+*.test
+
+# Local runtime data
+/data/
+/offline-data/
+*.tmp
+
+# Local caches
+/.gocache/
+/.tmp/

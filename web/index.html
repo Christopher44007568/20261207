@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>离线变更队列 · Offline Change Queue</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>离线记录变更队列</h1>
+        <p class="subtitle">新增 / 编辑 / 删除按依赖重放 · 操作身份去重 · 刷新恢复失败原因与确认位置</p>
+      </div>
+      <div class="disk-pill" id="diskPill" title="最近一次原子快照落盘回执">
+        <span class="dot" id="diskDot"></span>
+        <span id="diskText">正在读取落盘状态…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel queue-panel" aria-labelledby="queueTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="queueTitle">依赖分支队列</h2>
+            <p id="checkpointText" class="muted">尚未读取检查点</p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="replayBtn" type="button">重放队列</button>
+            <button id="refreshBtn" type="button">刷新状态</button>
+          </div>
+        </div>
+
+        <form id="addForm" class="add-form">
+          <label>操作身份
+            <input name="id" placeholder="留空自动生成" />
+          </label>
+          <label>分支 ID
+            <input name="groupId" placeholder="例如 g-customer" />
+          </label>
+          <label>记录 ID
+            <input name="recordId" value="rec-new-1" required />
+          </label>
+          <label>类型
+            <select name="kind">
+              <option value="create">新增 create</option>
+              <option value="update">编辑 update</option>
+              <option value="delete">删除 delete</option>
+            </select>
+          </label>
+          <label>基础版本
+            <input name="baseVersion" type="number" min="0" value="0" />
+          </label>
+          <label class="grow">字段 JSON
+            <input name="fields" value='{"name":"新记录"}' />
+          </label>
+          <button type="submit">加入队列</button>
+        </form>
+
+        <div id="completionBanner" class="completion hidden" role="status"></div>
+        <div id="groups" class="groups" aria-live="polite"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>最后确认位置</h2>
+          <div id="checkpointCard" class="kv"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head compact">
+            <h2>审计记录</h2>
+            <button class="small" id="auditRefreshBtn" type="button">刷新</button>
+          </div>
+          <ol id="auditList" class="audit-list"></ol>
+        </section>
+      </aside>
+
+      <section class="panel stage-lab" aria-labelledby="stageTitle">
+        <div class="panel-head">
+          <div>
+            <h2 id="stageTitle">不同入口并行处理离线变环节</h2>
+            <p class="muted">卸载阶段后才到达的结果不会写回界面，只追加到审计；完成徽章必须来自磁盘回执。</p>
+          </div>
+        </div>
+        <div class="stage-controls">
+          <button data-entry="entry-records" data-delay="0" type="button">入口 A：记录工作台并行重放</button>
+          <button data-entry="entry-import" data-delay="0" type="button">入口 B：批量导入并行重放</button>
+          <button data-entry="entry-mobile" data-delay="1200" type="button">入口 C：延迟结果（可先卸载）</button>
+          <button id="unmountAllStagesBtn" class="danger" type="button">卸载全部环节</button>
+        </div>
+        <div id="stageCards" class="stage-cards"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="alert"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
