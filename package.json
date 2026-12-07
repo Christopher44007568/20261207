@@ -1,0 +1,9 @@
+{
+  "name": "hcdiff-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "High-contrast text diff viewer frontend logic tests",
+  "scripts": {
+    "test": "node --test web/app.test.js"
+  }
+}

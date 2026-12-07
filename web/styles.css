@@ -1,0 +1,236 @@
+/* ---------- Theme tokens ---------- */
+:root,
+[data-theme="light"] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --muted: #5b6675;
+  --border: #c8d0db;
+  --focus-ring: #0b5cab;
+  --add-bg: #d9f2e0;
+  --add-text: #0b3d1e;
+  --add-border: #2e7d4f;
+  --del-bg: #fbe1e1;
+  --del-text: #5c1212;
+  --del-border: #a33737;
+  --selected-bg: #cfe2ff;
+  --selected-border: #0b5cab;
+  --row-line: #e3e8ef;
+}
+
+[data-theme="dark"] {
+  --bg: #14181f;
+  --surface: #1d232d;
+  --text: #e6ebf2;
+  --muted: #9aa7b6;
+  --border: #38424f;
+  --focus-ring: #7cb6ff;
+  --add-bg: #163826;
+  --add-text: #c9f5d8;
+  --add-border: #4caf78;
+  --del-bg: #3b1d20;
+  --del-text: #ffc9c9;
+  --del-border: #d97373;
+  --selected-bg: #1e3a5f;
+  --selected-border: #7cb6ff;
+  --row-line: #2a333f;
+}
+
+/* High-contrast theme: color is never the only signal. Add/del/selected
+   states additionally carry bold borders, text markers (+/-/▸) and weight. */
+[data-theme="hc"] {
+  --bg: #000000;
+  --surface: #000000;
+  --text: #ffffff;
+  --muted: #ffff00;
+  --border: #ffffff;
+  --focus-ring: #ffff00;
+  --add-bg: #000000;
+  --add-text: #00ff66;
+  --add-border: #00ff66;
+  --del-bg: #000000;
+  --del-text: #ff6b6b;
+  --del-border: #ff6b6b;
+  --selected-bg: #1a1a00;
+  --selected-border: #ffff00;
+  --row-line: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 120ms, color 120ms;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+}
+.toolbar h1 { font-size: 18px; margin: 0; flex: 1 1 auto; }
+.toolbar-group { display: flex; gap: 8px; align-items: center; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--focus-ring); }
+button:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.toolbar button[aria-pressed="true"] {
+  border-color: var(--focus-ring);
+  font-weight: 700;
+}
+.inline-check { display: flex; gap: 6px; align-items: center; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  height: calc(100vh - 64px);
+}
+
+/* ---------- Hunk list ---------- */
+.hunk-panel {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  overflow: auto;
+  min-height: 0;
+}
+.hunk-panel h2 { font-size: 14px; margin: 0; padding: 10px; border-bottom: 1px solid var(--border); }
+#hunk-summary { color: var(--muted); font-weight: 400; }
+#hunk-list { list-style: none; margin: 0; padding: 0; }
+#hunk-list li {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--row-line);
+  cursor: pointer;
+}
+#hunk-list li:hover { border-left: 4px solid var(--focus-ring); }
+#hunk-list li[aria-current="true"] {
+  background: var(--selected-bg);
+  border-left: 4px solid var(--selected-border);
+  font-weight: 700;
+}
+.hunk-meta { font-size: 12px; color: var(--muted); }
+.hunk-badges { display: flex; gap: 6px; margin-top: 4px; }
+.badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+}
+.badge.handled { text-decoration: line-through; opacity: 0.75; }
+
+/* ---------- Diff panes ---------- */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+.pane-header, .panes { display: grid; grid-template-columns: 1fr 1fr; }
+.pane-header span {
+  padding: 8px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+.pane-header span + span { border-left: 1px solid var(--border); }
+.panes { flex: 1; min-height: 0; }
+.pane {
+  overflow: auto;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pane + .pane { border-left: 2px solid var(--border); }
+
+.row {
+  display: grid;
+  grid-template-columns: 52px 26px 1fr;
+  min-height: 1.6em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-left: 3px solid transparent;
+}
+.row .lineno {
+  user-select: none;
+  color: var(--muted);
+  text-align: right;
+  padding-right: 8px;
+  border-right: 1px solid var(--row-line);
+}
+.row .marker { user-select: none; text-align: center; font-weight: 700; }
+.row .content { padding-left: 8px; }
+
+.row.op-add { background: var(--add-bg); color: var(--add-text); border-left-color: var(--add-border); }
+.row.op-del { background: var(--del-bg); color: var(--del-text); border-left-color: var(--del-border); }
+.row.op-add .marker::before { content: "+"; }
+.row.op-del .marker::before { content: "-"; }
+
+/* Selected state must stay distinguishable from add/del colors. */
+.row.selected {
+  outline: 3px solid var(--selected-border);
+  outline-offset: -3px;
+  background: var(--selected-bg);
+  color: var(--text);
+}
+.row.selected .marker::after { content: " \25B8"; }
+.row[hidden] { display: none; }
+
+/* HC-only reinforcement: doubled thick borders, bold text, marker words. */
+[data-theme="hc"] .row { border-left-width: 5px; font-weight: 700; }
+[data-theme="hc"] .row.op-add { border-bottom: 2px solid var(--add-border); }
+[data-theme="hc"] .row.op-del {
+  border-bottom: 2px solid var(--del-border);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+[data-theme="hc"] .row.selected { outline-width: 4px; outline-style: double; }
+
+.sync-status, .position-bar {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+.sync-status[data-level="error"] { color: var(--del-text); font-weight: 700; }
+.sync-status[data-level="ok"] { color: var(--add-text); }
+
+/* ---------- Dialog ---------- */
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 3px solid var(--border);
+  width: min(720px, 92vw);
+  padding: 0;
+}
+dialog form { display: grid; gap: 10px; padding: 16px; }
+dialog label { display: grid; gap: 4px; font-size: 13px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+dialog input, dialog textarea {
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  padding: 6px;
+}
+dialog menu { display: flex; justify-content: flex-end; gap: 10px; padding: 0; margin: 6px 0 0; }
+.replay-note { color: var(--muted); font-weight: 700; }
