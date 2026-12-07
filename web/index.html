@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>触控交互实验室 · 滑动 / 长按 / 拖拽</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>触控交互实验室</h1>
+    <p class="subtitle">滑动、长按、拖拽 —— 嵌套滚动协商、取消抑制、键盘与鼠标等价路径</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="feed-title">
+      <h2 id="feed-title">一、列表手势（Go 样例接口数据）</h2>
+
+      <div class="controls" role="group" aria-label="接口联调控制">
+        <label>延迟(ms)
+          <input id="latency" type="number" min="0" max="5000" step="100" value="600">
+        </label>
+        <label>归属
+          <select id="owner-select">
+            <option value="child" selected>child（子区域）</option>
+            <option value="parent">parent（父区域）</option>
+          </select>
+        </label>
+        <button id="reload-btn" type="button">重新加载</button>
+        <button id="fail-btn" type="button" class="warn">模拟失败</button>
+        <button id="late-btn" type="button">迟到结果演练</button>
+      </div>
+
+      <div id="feed-status" class="feed-status" role="status" aria-live="polite"></div>
+
+      <ul id="feed-list" class="feed-list" aria-label="可操作数据列表"></ul>
+
+      <details class="help">
+        <summary>等价操作路径（键盘 / 鼠标）</summary>
+        <ul>
+          <li>触摸：轻点=打开；长按=上下文动作；长按后移动=拖拽排序；横向滑动=归档。</li>
+          <li>鼠标：单击=打开；右键=上下文动作；按住左键拖动=拖拽排序；Shift+点击=归档。</li>
+          <li>键盘：Tab 聚焦卡片，Enter=打开，Shift+F10 或 Menu 键=上下文动作，Alt+↑/↓=排序，Delete=归档。</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="nested-title">
+      <h2 id="nested-title">二、嵌套滚动归属协商</h2>
+      <p class="hint">先在子区域内滚动；子区域到达边界后，父区域才接管。</p>
+      <div id="owner-banner" class="owner-banner" role="status" aria-live="polite">当前归属：无</div>
+
+      <div id="outer-scroll" class="outer-scroll" tabindex="0" aria-label="父滚动区域">
+        <div class="scroll-pad">父区域顶部留白</div>
+        <div id="inner-scroll" class="inner-scroll" tabindex="0" aria-label="子滚动区域">
+          <ul id="inner-list"></ul>
+        </div>
+        <div class="scroll-pad">父区域底部留白</div>
+      </div>
+      <p class="hint">键盘：区域聚焦后使用 ↑ ↓ PageUp PageDown Home End。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="log-title">
+      <h2 id="log-title">三、事件与归属日志</h2>
+      <button id="clear-log" type="button">清空日志</button>
+      <ol id="event-log" class="event-log" aria-live="polite"></ol>
+    </section>
+  </main>
+
+  <div id="context-menu" class="context-menu" role="menu" hidden>
+    <button role="menuitem" data-action="open">打开</button>
+    <button role="menuitem" data-action="mark">标记更新（长按动作）</button>
+    <button role="menuitem" data-action="archive">归档（滑动动作）</button>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
