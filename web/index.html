@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>复杂对话框焦点栈</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">栈</div>
+      <div class="brand-copy">
+        <p class="eyebrow">WORKSPACE · FOCUS SAFETY</p>
+        <h1>复杂对话框焦点栈</h1>
+      </div>
+      <div class="topbar-status">
+        <span class="status-dot" id="api-dot" aria-hidden="true"></span>
+        <span id="api-status">Go 服务连接中</span>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <section class="intro" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">可验证的焦点安全</p>
+          <h2 id="intro-title">嵌套操作不丢失上下文</h2>
+          <p class="lede">
+            确认、帮助和危险操作可以同时叠放。每次关闭只把焦点交还给打开它的控件，
+            栈未清空前，背后的页面内容保持不可聚焦。
+          </p>
+        </div>
+        <div class="principle-grid" aria-label="焦点栈原则">
+          <div><strong>独立返回点</strong><span>每层保存触发控件</span></div>
+          <div><strong>背景冻结</strong><span>栈顶期间全局 inert</span></div>
+          <div><strong>显式确认</strong><span>浏览器返回不能绕过</span></div>
+        </div>
+      </section>
+
+      <section class="panel dialog-panel" aria-labelledby="dialog-section-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAMPLE · GO API</p>
+            <h2 id="dialog-section-title">复杂对话框焦点栈</h2>
+          </div>
+          <span class="badge badge-blue" id="dialog-stack-badge">焦点栈空闲</span>
+        </div>
+
+        <div class="dialog-grid">
+          <article class="card draft-card">
+            <div class="card-heading">
+              <h3>当前草稿</h3>
+              <span class="muted">样例请求不写入此草稿</span>
+            </div>
+            <label class="sr-only" for="focus-draft">当前草稿</label>
+            <textarea id="focus-draft" rows="5">核对供应商批次号：QY-2026-1207
+待确认：包装附件是否随首批交付。</textarea>
+            <div class="draft-actions">
+              <button class="button primary" id="sample-button" type="button">
+                请求 Go 延迟样例
+              </button>
+              <span class="inline-status" id="sample-status" role="status">
+                请求由 Go 接口延迟返回
+              </span>
+            </div>
+            <div class="sample-result" id="sample-result" hidden>
+              <span class="result-icon" aria-hidden="true">✓</span>
+              <p id="sample-result-text"></p>
+            </div>
+          </article>
+
+          <article class="card entry-card">
+            <div class="card-heading">
+              <h3>嵌套入口</h3>
+              <span class="muted">确认 → 帮助 → 危险</span>
+            </div>
+            <div class="entry-visual" aria-hidden="true">
+              <span class="layer-chip">确认</span>
+              <span class="layer-line"></span>
+              <span class="layer-chip">帮助</span>
+              <span class="layer-line"></span>
+              <span class="layer-chip danger-chip">危险</span>
+            </div>
+            <p class="entry-copy">
+              “打开确认对话框”是本页最初入口。逐层关闭时观察焦点如何回到每一层的触发项。
+            </p>
+            <button class="button primary wide" id="open-confirm" type="button">
+              打开确认对话框
+            </button>
+            <div class="focus-readout" id="focus-readout">
+              <span>当前返回点</span>
+              <strong id="focus-readout-value">尚未打开对话框</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel pair-panel" aria-labelledby="pair-section-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VERSIONED WORKFLOW</p>
+            <h2 id="pair-section-title">复杂对环节</h2>
+          </div>
+          <span class="badge badge-sand" id="pair-sync-badge">独立暂存</span>
+        </div>
+
+        <div class="pair-layout">
+          <aside class="object-rail" aria-label="复杂对环节对象">
+            <div class="rail-heading">
+              <span>对象</span>
+              <span class="muted">切换不会合并草稿</span>
+            </div>
+            <div class="object-list" id="pair-object-list"></div>
+          </aside>
+
+          <article class="pair-workspace">
+            <div class="pair-heading">
+              <div>
+                <p class="counterparty" id="pair-counterparty">—</p>
+                <h3 id="pair-name">载入复杂对环节…</h3>
+              </div>
+              <div class="version-cluster">
+                <span class="version-badge" id="pair-version">v—</span>
+                <span class="task-state" id="pair-task-state">无当前任务</span>
+              </div>
+            </div>
+
+            <label class="field-label" for="pair-draft">
+              本对象暂存内容
+              <span id="draft-scope">当前草稿按对象隔离</span>
+            </label>
+            <textarea id="pair-draft" rows="5" placeholder="仅编辑当前对象的暂存内容"></textarea>
+
+            <div class="pair-actions">
+              <button class="button secondary" id="save-draft" type="button">保存暂存</button>
+              <button class="button primary" id="run-pair" type="button">创建版本任务</button>
+              <button class="button ghost" id="retry-pair" type="button">按当前版本重试</button>
+              <button class="button warning-outline" id="concurrent-pair" type="button">
+                模拟并发修改
+              </button>
+            </div>
+
+            <div class="task-strip" id="task-strip">
+              <span>当前任务</span>
+              <strong id="task-id">—</strong>
+              <span id="task-version-note">重试用新任务绑定当前版本</span>
+            </div>
+            <p class="pair-notice" id="pair-notice" role="status">
+              每个对象拥有独立暂存区；并发修改只追加只读历史，不打断当前操作。
+            </p>
+          </article>
+        </div>
+
+        <section class="history-section" aria-labelledby="history-title">
+          <div class="history-heading">
+            <h3 id="history-title">版本历史</h3>
+            <span class="readonly-badge">只读</span>
+          </div>
+          <ol class="history-list" id="pair-history"></ol>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>焦点栈：每层独立触发控件</span>
+      <span>草稿按对象隔离 · 历史不可修改</span>
+    </footer>
+  </div>
+
+  <div class="dialog-layer" id="dialog-layer"></div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
