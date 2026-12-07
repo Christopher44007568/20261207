@@ -1,0 +1,7 @@
+# Runtime arbitration journal
+/data/*.jsonl
+/data/*.jsonl.old
+
+# Build output
+/mediaserver
+*.test.binary

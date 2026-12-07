@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>本地音轨媒体会话仲裁</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>本地音轨 · 媒体会话命令仲裁</h1>
+      <p id="capability" class="capability">检测 Media Session 能力中…</p>
+    </header>
+
+    <section class="card">
+      <h2>音轨列表</h2>
+      <ul id="tracks" class="tracks"></ul>
+    </section>
+
+    <section class="card">
+      <h2>播放控制</h2>
+      <p class="now-playing">当前：<span id="now-playing">未选择音轨</span></p>
+      <div class="controls">
+        <button id="btn-prev" type="button">上一首</button>
+        <button id="btn-play" type="button">播放</button>
+        <button id="btn-pause" type="button">暂停</button>
+        <button id="btn-next" type="button">下一首</button>
+        <button id="btn-mini" type="button">小窗</button>
+      </div>
+      <div class="seek-row">
+        <span id="current-time">0:00</span>
+        <input id="seek" type="range" min="0" max="0" step="0.1" value="0" />
+        <span id="duration-time">0:00</span>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <details id="arbitration-section" class="card" open>
+      <summary>媒体会话命令仲裁器</summary>
+      <p id="arbitration-status" class="status">尚未对账</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>命令</th>
+              <th>来源</th>
+              <th>音轨#版本</th>
+              <th>裁决</th>
+              <th>服务版本</th>
+              <th>响应时间</th>
+            </tr>
+          </thead>
+          <tbody id="arbitration-body"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <div id="mini-mount"></div>
+
+  <script src="/js/arbiter.js"></script>
+  <script src="/js/arbiter-sync.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/media-session-adapter.js"></script>
+  <script src="/js/mini-window.js"></script>
+  <script src="/js/arbitration-panel.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

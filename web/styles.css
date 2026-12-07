@@ -1,0 +1,159 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 16px;
+}
+
+h1 {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+}
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.capability {
+  margin: 0;
+  color: #93c5fd;
+  font-size: 0.9rem;
+}
+
+.tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.now-playing,
+.status {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.seek-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.seek-row input[type="range"] {
+  flex: 1;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #334155;
+  white-space: nowrap;
+}
+
+td.ok {
+  color: #4ade80;
+}
+
+td.bad {
+  color: #f87171;
+}
+
+.status.warn {
+  color: #fbbf24;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mini-panel {
+  background: #111827;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 14px;
+  width: 300px;
+  display: grid;
+  gap: 10px;
+}
+
+.mini-panel.floating {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.mini-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-row button {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.mini-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mini-time {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
