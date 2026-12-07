@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM 变化审计器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>DOM 变化审计器</h1>
+    <span id="auditStatus" class="status running"><span class="dot"></span><span id="auditStatusText">运行中</span></span>
+    <span class="sub">MutationObserver · 节点身份 / 属性快照 / 来源追踪 · 可离线运行</span>
+  </header>
+
+  <div class="layout">
+    <section class="panel" id="controlPanel">
+      <h2>审计控制</h2>
+      <div class="row">
+        <button id="btnPause">暂停</button>
+        <button id="btnResume" disabled>恢复</button>
+        <button id="btnClear" class="danger">清理页面</button>
+      </div>
+      <div class="row">
+        <button id="btnReplayAdded">回放新增</button>
+        <button id="btnReplayAttr">回放属性</button>
+        <button id="btnReplayRemoved">回放删除</button>
+      </div>
+
+      <h2>筛选（调整后另起运行）</h2>
+      <div class="row">
+        <label>类型
+          <select id="filterType">
+            <option value="">全部</option>
+            <option value="added">新增</option>
+            <option value="attribute">属性</option>
+            <option value="removed">删除</option>
+          </select>
+        </label>
+        <label>来源
+          <input id="filterSource" placeholder="如 demo:add" style="width: 130px">
+        </label>
+      </div>
+      <div class="row">
+        <button id="btnApplyFilter" class="primary">应用筛选并新建运行</button>
+        <button id="btnResetFilter">重置筛选</button>
+      </div>
+
+      <h2>校验运行</h2>
+      <div class="row">
+        <button id="btnNewRun">新建运行</button>
+        <button id="btnRetry">重试未执行步骤</button>
+      </div>
+      <p class="muted" style="font-size:12px">
+        本地 Go 服务的 <code>/api/audit/verify</code> 始终返回失败；
+        通过与失败记录分栏保存，重试只处理 pending 步骤。
+      </p>
+      <div id="runs"></div>
+    </section>
+
+    <section class="panel">
+      <h2>演示沙盒（审计目标）</h2>
+      <div class="row">
+        <button id="btnAdd">新增节点</button>
+        <button id="btnAttr">修改属性</button>
+        <button id="btnRemove">删除节点</button>
+        <button id="btnBurst">暂停期批量新增 ×5</button>
+      </div>
+      <div id="playground" aria-label="audited subtree"></div>
+
+      <h2 style="margin-top:16px">变化记录（最终顺序）</h2>
+      <div class="counts" id="recordCounts"></div>
+      <div class="records" id="recordList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>服务与回放反馈</h2>
+      <div class="row">
+        <button id="btnHealth">检查 Go 服务</button>
+      </div>
+      <div id="serviceStatus" class="muted" style="font-size:12.5px">尚未检查。</div>
+      <h2 style="margin-top:14px">事件时间线</h2>
+      <div class="records" id="eventLog"></div>
+    </section>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="auditor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
