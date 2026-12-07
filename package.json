@@ -1,0 +1,11 @@
+{
+  "name": "broadcast-channel-selection-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-tab selection synchronization over BroadcastChannel with a Go local sample-lookup service.",
+  "scripts": {
+    "test": "node --test tests/sync-engine.test.cjs tests/api-client.test.cjs tests/integration.test.cjs",
+    "serve": "go run ./cmd/server -addr :8080 -static web"
+  }
+}

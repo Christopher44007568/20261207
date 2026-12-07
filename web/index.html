@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>广播频道选择同步</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>广播频道选择同步</h1>
+    <div class="tab-meta">
+      <span>当前标签页：<code id="tab-id">…</code></span>
+      <span id="connection-pill" class="pill">BroadcastChannel 已连接</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="strategy-title">
+      <h2 id="strategy-title">同步策略</h2>
+      <div class="mode-switch" role="radiogroup" aria-label="同步策略">
+        <label><input type="radio" name="mode" value="full" /> <span>同步全部</span></label>
+        <label><input type="radio" name="mode" value="count" /> <span>仅同步计数</span></label>
+        <label><input type="radio" name="mode" value="isolated" /> <span>完全隔离</span></label>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+      <button id="reaudit-btn" class="secondary" type="button">重新核对当前状态</button>
+    </section>
+
+    <section class="panel" aria-labelledby="fields-title">
+      <h2 id="fields-title">选择字段</h2>
+      <div id="fields-root"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="lookup-title">
+      <h2 id="lookup-title">Go 本地服务 · 业务编号检索样例</h2>
+      <form id="lookup-form" class="lookup-form">
+        <label for="business-no">业务编号</label>
+        <input id="business-no" name="businessNo" value="BIZ-1001" required />
+        <label for="target-field">写入字段</label>
+        <select id="target-field"></select>
+        <button type="submit">提交检索任务</button>
+      </form>
+      <p class="hint">可用编号：BIZ-1001 / BIZ-1002 / BIZ-1003（未知编号会返回失败并记录失败位置）。</p>
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+    <section class="panel wide" aria-labelledby="trace-title">
+      <h2 id="trace-title">检索问题追踪（来源 / 版本 / 失败位置）</h2>
+      <table class="trace-table">
+        <thead>
+          <tr><th>时间</th><th>字段</th><th>任务</th><th>来源</th><th>版本</th><th>状态</th><th>失败位置</th></tr>
+        </thead>
+        <tbody id="trace-body"></tbody>
+      </table>
+    </section>
+
+    <section class="panel wide" aria-labelledby="history-title">
+      <h2 id="history-title">广播频道选择历史（旧消息只进入历史）</h2>
+      <div id="history-root" class="history-root"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
