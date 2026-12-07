@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>长文档阅读完成度标记器</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>长文档阅读完成度标记器</h1>
+      <p>段落身份保存 · 插入删除重新映射 · 章节汇总 · 并发差异定位</p>
+    </div>
+    <div class="top-meta">
+      <span id="apiVersion" class="api-badge">readingmarker.rm.v1</span>
+      <span id="serverStatus" class="status-dot">连接中</span>
+    </div>
+  </header>
+
+  <nav class="filter-bar" aria-label="标记筛选">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-filter="all">全部 <span class="tab-count" data-count-filter="all">0</span></button>
+      <button class="tab" data-filter="read">已读 <span class="tab-count" data-count-filter="read">0</span></button>
+      <button class="tab" data-filter="skipped">显式跳过 <span class="tab-count" data-count-filter="skipped">0</span></button>
+      <button class="tab" data-filter="review">待复核 <span class="tab-count" data-count-filter="review">0</span></button>
+      <button class="tab" data-filter="unmarked">未标记 <span class="tab-count" data-count-filter="unmarked">0</span></button>
+    </div>
+    <label class="chapter-select">章节
+      <select id="chapterFilter">
+        <option value="all">全部章节</option>
+      </select>
+    </label>
+    <div class="filter-hint">筛选只改变可见段落，不会清空未提交草稿。</div>
+  </nav>
+
+  <div id="draftBar" class="draft-bar" hidden>
+    <div class="draft-info">
+      <strong>未提交草稿</strong>
+      <span id="draftCount" class="draft-count">0</span>
+      <span id="draftPreview" class="draft-preview"></span>
+    </div>
+    <div class="draft-actions">
+      <button id="commitDraftsBtn" class="btn primary">提交全部草稿</button>
+      <button id="discardDraftsBtn" class="btn ghost">清空草稿</button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="document-column">
+      <section id="chapterSummary" class="chapter-summary" aria-label="按章节汇总"></section>
+      <section id="docView" data-testid="doc-view" class="doc-view"></section>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel">
+        <h2>并发数据模拟器</h2>
+        <p class="panel-note">四个分支在独立 goroutine 中下发结果；首轮两个分支按确定性计划失败。</p>
+        <div class="button-row">
+          <button id="runSimBtn" class="btn primary">运行并发模拟</button>
+          <button id="retrySimBtn" class="btn" hidden>只重试失败分支</button>
+        </div>
+        <div class="result-class" id="result-class-ok" data-testid="result-class-ok">
+          <h3>成功分支</h3>
+          <div id="okBranchList" class="branch-list"></div>
+        </div>
+        <div class="result-class fail" id="result-class-fail" data-testid="result-class-fail">
+          <h3>失败分支</h3>
+          <div id="failBranchList" class="branch-list"></div>
+          <div id="failEmpty" class="empty-note">无失败分支</div>
+        </div>
+        <div class="diff-wrap">
+          <h3>跨分支差异定位</h3>
+          <table class="diff-table">
+            <thead>
+              <tr><th>段落</th><th>章节</th><th>各分支取值</th></tr>
+            </thead>
+            <tbody id="diffBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>后台合并保护</h2>
+        <p class="panel-note">模拟编辑 p-ch1-02 时后台合并同时到达；三方比较会保留编辑草稿并记录冲突证据。</p>
+        <button id="mergeProbeBtn" class="btn">探测两处同时改动</button>
+        <div id="conflictList" class="conflict-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>检查点与回退</h2>
+        <div class="checkpoint-form">
+          <input id="checkpointLabel" type="text" placeholder="检查点名称，例如 E2E 检查点" maxlength="80">
+          <button id="createCheckpointBtn" class="btn primary">创建检查点</button>
+        </div>
+        <div id="checkpointList" class="checkpoint-list"></div>
+        <div id="rollbackList" class="rollback-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>旧版标记重映射</h2>
+        <button id="importLegacyBtn" class="btn">导入旧版标记</button>
+        <div id="remapReport" class="remap-report"></div>
+      </section>
+
+      <section class="panel pending-panel">
+        <h2>待确认区 <span id="pendingCount" class="pending-count">0</span></h2>
+        <p class="panel-note">无法按段落身份或内容指纹定位的标记集中在这里，等待附着或废弃。</p>
+        <div id="pendingList" class="pending-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/panel-actions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
