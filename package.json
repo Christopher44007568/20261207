@@ -1,0 +1,11 @@
+{
+  "name": "resize-observer-layout-guard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Resize Observer layout guard with a Go mock API.",
+  "scripts": {
+    "test": "node --test web/static/tests/*.test.js",
+    "start": "go run ."
+  }
+}

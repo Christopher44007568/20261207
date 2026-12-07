@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Resize Observer 布局守卫演示</title>
+	<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+	<header class="toolbar">
+		<h1>Resize Observer 布局守卫</h1>
+		<div class="controls">
+			<label>Mock 场景
+				<select id="scenario">
+					<option value="success">success（成功）</option>
+					<option value="empty">empty（空结果）</option>
+					<option value="error">error（500 失败）</option>
+					<option value="flaky">flaky（间歇 503）</option>
+					<option value="slow">slow（慢响应）</option>
+					<option value="bad-request">bad-request（400）</option>
+					<option value="unauthorized">unauthorized（401）</option>
+				</select>
+			</label>
+			<button id="reload" type="button">重新加载数据</button>
+			<button id="conflict" type="button">注入矛盾输入</button>
+			<button id="invalidate" type="button">外部变更后重算</button>
+		</div>
+	</header>
+
+	<main class="board">
+		<section class="panel-card" id="card-a">
+			<div class="card-head">
+				<h2>容器 A · 列表</h2>
+				<span class="size-readout" data-readout></span>
+			</div>
+			<div class="resizer" data-container data-min-width="320" data-min-height="240">
+				<div class="status" data-status>未加载</div>
+				<ul class="list" data-scrollable></ul>
+				<aside class="side-panel" data-hide-in-compact>
+					<h3>窄屏隐藏面板</h3>
+					<button type="button" data-focus-id="side-button-a" id="side-button-a">
+						面板按钮（窄屏不可聚焦）
+					</button>
+				</aside>
+				<input class="focus-fallback" type="text" value="焦点回退目标"
+					data-focus-fallback aria-label="焦点回退目标">
+			</div>
+		</section>
+
+		<section class="panel-card" id="card-b">
+			<div class="card-head">
+				<h2>容器 B · 卡片网格</h2>
+				<span class="size-readout" data-readout></span>
+			</div>
+			<div class="resizer resizer-b" data-container
+				data-min-width="260" data-min-height="200">
+				<div class="status" data-status>未加载</div>
+				<div class="grid" data-scrollable></div>
+				<aside class="side-panel" data-hide-in-compact>
+					<h3>辅助面板</h3>
+					<button type="button" data-focus-id="side-button-b" id="side-button-b">
+						面板按钮 B
+					</button>
+				</aside>
+				<input class="focus-fallback" type="text" value="焦点回退 B"
+					data-focus-fallback aria-label="焦点回退目标 B">
+			</div>
+		</section>
+
+		<section class="panel-card panel-card--wide" id="card-c">
+			<div class="card-head">
+				<h2>容器 C · 表格</h2>
+				<span class="size-readout" data-readout></span>
+			</div>
+			<div class="resizer resizer-c" data-container
+				data-min-width="300" data-min-height="220">
+				<div class="status" data-status>未加载</div>
+				<div class="table-scroll" data-scrollable>
+					<table>
+						<thead><tr><th>ID</th><th>名称</th><th>状态</th></tr></thead>
+						<tbody></tbody>
+					</table>
+				</div>
+				<aside class="side-panel" data-hide-in-compact>
+					<h3>详情面板</h3>
+					<button type="button" data-focus-id="side-button-c" id="side-button-c">
+						面板按钮 C
+					</button>
+				</aside>
+				<input class="focus-fallback" type="text" value="焦点回退 C"
+					data-focus-fallback aria-label="焦点回退目标 C">
+			</div>
+		</section>
+	</main>
+
+	<section class="event-log" aria-live="polite">
+		<h2>事件日志 <button id="clear-log" type="button">清空</button></h2>
+		<ul id="log-list"></ul>
+	</section>
+
+	<script type="module" src="/js/app.js"></script>
+</body>
+</html>
