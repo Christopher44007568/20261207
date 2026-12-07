@@ -1,0 +1,45 @@
+{
+  "format": "slot-bubble-debug",
+  "version": 1,
+  "exportedAt": "2026-11-20T08:30:00Z",
+  "taskId": "OLD-SBD-20261120-007",
+  "scenario": "full-bubble",
+  "note": "旧版插槽事件冒泡调试导出数据（v1 字段格式），用于导入与重跑版本核对。",
+  "event": {
+    "type": "click",
+    "isTrusted": true,
+    "bubbles": true,
+    "cancelable": true,
+    "composed": true,
+    "detail": { "source": "legacy-export" }
+  },
+  "nodes": [
+    { "id": "n-target", "type": "target", "selector": "button#legacy-trigger", "label": "button#legacy-trigger", "role": "目标节点（被分配的 Light DOM 节点）", "tree": "light" },
+    { "id": "n-slot", "type": "slot", "selector": "slot[name='default']", "label": "slot[name=default]", "role": "插槽分配节点", "tree": "shadow", "slotName": "default", "assigned": ["button#legacy-trigger"] },
+    { "id": "n-shell", "type": "shadow-inner", "selector": "div.slot-shell", "label": "div.slot-shell", "role": "Shadow 内部容器", "tree": "shadow" },
+    { "id": "n-wrap", "type": "shadow-inner", "selector": "div.shadow-wrap", "label": "div.shadow-wrap", "role": "Shadow 内部容器", "tree": "shadow" },
+    { "id": "n-root", "type": "shadow-root", "selector": "#shadow-root", "label": "#shadow-root(slot-debug-host)", "role": "Shadow Root", "tree": "shadow", "mode": "open" },
+    { "id": "n-host", "type": "host", "selector": "slot-debug-host#legacy-host", "label": "slot-debug-host#legacy-host", "role": "宿主元素", "tree": "light", "shadowMode": "open" },
+    { "id": "n-outer", "type": "light-ancestor", "selector": "div#outer-ancestor", "label": "div#outer-ancestor", "role": "宿主外层祖先", "tree": "light" },
+    { "id": "n-doc", "type": "document", "selector": "#document", "label": "#document", "role": "文档", "tree": "light" },
+    { "id": "n-win", "type": "window", "selector": "#window", "label": "#window", "role": "窗口", "tree": "light" }
+  ],
+  "listeners": [
+    { "id": "L-target", "name": "目标按钮监听 · onTrigger", "node": "n-target", "phase": "bubble", "order": 0, "replayAction": "pass" },
+    { "id": "L-slot", "name": "插槽分配节点监听 · onSlotBubble", "node": "n-slot", "phase": "bubble", "order": 1, "replayAction": "pass" },
+    { "id": "L-root", "name": "Shadow Root 监听 · onRootBubble", "node": "n-root", "phase": "bubble", "order": 2, "replayAction": "pass" },
+    { "id": "L-host", "name": "宿主监听 · onHostBubble", "node": "n-host", "phase": "bubble", "order": 3, "replayAction": "pass" },
+    { "id": "L-outer", "name": "外层祖先监听 · onOuterBubble", "node": "n-outer", "phase": "bubble", "order": 4, "replayAction": "pass" },
+    { "id": "L-doc", "name": "文档监听 · onDocumentBubble", "node": "n-doc", "phase": "bubble", "order": 5, "replayAction": "pass" },
+    { "id": "L-win", "name": "窗口监听 · onWindowBubble", "node": "n-win", "phase": "bubble", "order": 6, "replayAction": "pass" }
+  ],
+  "trace": [
+    { "seq": 1, "listener": "L-target", "phase": "bubble", "node": "n-target", "target": "button#legacy-trigger" },
+    { "seq": 2, "listener": "L-slot", "phase": "bubble", "node": "n-slot", "target": "button#legacy-trigger" },
+    { "seq": 3, "listener": "L-root", "phase": "bubble", "node": "n-root", "target": "button#legacy-trigger" },
+    { "seq": 4, "listener": "L-host", "phase": "bubble", "node": "n-host", "target": "button#legacy-trigger" },
+    { "seq": 5, "listener": "L-outer", "phase": "bubble", "node": "n-outer", "target": "button#legacy-trigger" },
+    { "seq": 6, "listener": "L-doc", "phase": "bubble", "node": "n-doc", "target": "button#legacy-trigger" },
+    { "seq": 7, "listener": "L-win", "phase": "bubble", "node": "n-win", "target": "button#legacy-trigger" }
+  ]
+}

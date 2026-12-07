@@ -1,0 +1,16 @@
+# Go build output
+/bin/
+/slot-debugger
+/slotdebug
+*.test
+
+# Local runtime data (tasks/imports store)
+/data/
+
+# Node / local validation
+node_modules/
+*.log
+
+# OS / editor
+.DS_Store
+.cache/

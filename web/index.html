@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>插槽事件冒泡调试器 · Slot Bubble Debugger</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#16233b" stroke="#5b8cff" stroke-width="2"/>
+          <path d="M9 22 V10 M9 10 h6 M9 16 h5" stroke="#7ee0c3" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="22" cy="12" r="3.2" fill="#ffd166"/>
+          <path d="M22 15.2 V24" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>插槽事件冒泡调试器</h1>
+        <p class="subtitle">事件经过 Shadow DOM、插槽分配节点与宿主监听器的完整路径 · 顺序可调 · 安全重放</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span id="serviceStatus" class="chip chip-status" data-state="connecting" role="status">数据服务连接中…</span>
+      <span id="schemaChip" class="chip">Schema v2</span>
+      <span id="taskNoChip" class="chip chip-task" title="当前会话对应的任务号">任务号：未分配</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-stage" aria-labelledby="stageTitle">
+      <div class="panel-head">
+        <h2 id="stageTitle">实验舞台</h2>
+        <span class="panel-hint">真实 Shadow DOM + 命名默认插槽</span>
+      </div>
+      <div id="stage" class="stage">
+        <div id="outerAncestor" class="outer-ancestor" data-path-hint="light-ancestor">
+          <div class="node-tag tag-outer">div#outer-ancestor · 宿主外层</div>
+          <slot-debug-host id="debugHost" data-dbg-host>
+            <button id="triggerBtn" type="button" class="trigger-btn" data-testid="slot-trigger">
+              <span class="btn-pulse" aria-hidden="true"></span>
+              点击插槽内按钮 · 触发 click
+            </button>
+          </slot-debug-host>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <label class="focus-probe" for="focusProbeInput">
+          <span>焦点探针输入框（先点这里，再操作调试器）</span>
+          <input id="focusProbeInput" type="text" value="focus-stays-here" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="focus-readout">当前焦点：<code id="focusIndicator">body</code></div>
+        <div class="stage-buttons">
+          <button id="dispatchSafeBtn" type="button" class="btn btn-secondary" data-testid="dispatch-safe">派发合成点击（焦点安全）</button>
+          <button id="clearCaptureBtn" type="button" class="btn btn-ghost">清空捕获</button>
+        </div>
+      </div>
+      <ul class="safety-list" aria-label="安全保证">
+        <li><span class="safety-dot ok" aria-hidden="true"></span>只读探针：不调用 <code>stopPropagation</code> / <code>preventDefault</code>，不篡改原始事件</li>
+        <li><span class="safety-dot ok" aria-hidden="true"></span>重放基于事件快照与沙箱克隆，不向真实 DOM 派发事件、不主动调用 <code>focus()</code></li>
+        <li><span class="safety-dot ok" aria-hidden="true"></span>调整监听器顺序只影响重放；重放结束自动恢复原始顺序</li>
+      </ul>
+    </section>
+
+    <section class="panel panel-path" aria-labelledby="pathTitle">
+      <div class="panel-head">
+        <h2 id="pathTitle">完整传播路径</h2>
+        <div class="path-legend" aria-hidden="true">
+          <span class="lg lg-light">Light DOM</span>
+          <span class="lg lg-shadow">Shadow DOM</span>
+          <span class="lg lg-landmark">关键节点</span>
+        </div>
+      </div>
+      <div id="pathEmpty" class="empty-hint">
+        尚未捕获事件。点击舞台中的插槽按钮，或点击「派发合成点击（焦点安全）」。
+      </div>
+      <ol id="pathChain" class="path-chain" aria-label="事件完整传播路径（目标 → 窗口）"></ol>
+      <div class="path-footnote">
+        路径顺序来自 <code>event.composedPath()</code> 实测：目标按钮 → <strong>插槽分配节点 &lt;slot&gt;</strong> →
+        Shadow 内部节点 → <strong>Shadow Root</strong> → <strong>宿主 &lt;slot-debug-host&gt;</strong> → 外层祖先 → document → window。
+      </div>
+    </section>
+
+    <section class="panel panel-order" aria-labelledby="orderTitle">
+      <div class="panel-head">
+        <h2 id="orderTitle">监听器顺序</h2>
+        <span id="orderModeBadge" class="badge badge-live">原始注册顺序</span>
+      </div>
+      <p class="panel-note">
+        上下移动或拖拽调整的是<strong>重放顺序</strong>。真实事件按浏览器规则与原始注册顺序执行，
+        调整不会改动真实监听器；重放结束后列表自动恢复。
+      </p>
+      <ol id="listenerOrderList" class="listener-order" aria-label="可调整的监听器顺序列表"></ol>
+      <label class="sim-toggle">
+        <input id="stopSimToggle" type="checkbox">
+        <span>重放沙箱模拟宿主监听 <code>stopPropagation</code>（仅影响重放）</span>
+      </label>
+      <div class="order-actions">
+        <button id="replayBtn" type="button" class="btn btn-primary" disabled>按当前顺序重放</button>
+        <button id="stopReplayBtn" type="button" class="btn btn-danger" disabled>停止重放</button>
+        <button id="resetOrderBtn" type="button" class="btn btn-ghost" disabled>恢复原始顺序</button>
+      </div>
+      <div class="replay-block">
+        <div class="panel-subhead">
+          <h3>重放时间线</h3>
+          <span id="replayStatus" class="replay-status" data-state="idle">空闲</span>
+        </div>
+        <ol id="replaySteps" class="replay-steps" aria-live="polite">
+          <li class="empty-hint">捕获事件后，调整顺序并点击「按当前顺序重放」。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel panel-trace" aria-labelledby="traceTitle">
+      <div class="panel-head">
+        <h2 id="traceTitle">实时轨迹 · 原始事件</h2>
+        <span id="traceSummary" class="panel-hint">0 次调用</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trace-table">
+          <thead>
+            <tr><th>#</th><th>阶段</th><th>节点</th><th>监听器</th><th>事件目标</th></tr>
+          </thead>
+          <tbody id="traceRows">
+            <tr class="table-empty"><td colspan="5">暂无轨迹记录</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel panel-data" aria-labelledby="dataTitle">
+      <div class="panel-head">
+        <h2 id="dataTitle">本地数据服务 · 版本比较与任务号</h2>
+        <span class="panel-hint">Go 服务 · 仅 127.0.0.1</span>
+      </div>
+      <div id="versionCompare" class="version-compare" aria-live="polite">
+        <div class="vc-row"><span class="vc-label">当前 Schema</span><code>v2</code></div>
+        <div class="vc-row"><span class="vc-label">可读取旧版本</span><code>v1</code></div>
+        <div class="vc-row"><span class="vc-label">版本比较</span><span id="vcResult" class="vc-result">等待导入旧数据…</span></div>
+      </div>
+      <div class="data-actions">
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <button id="importBtn" type="button" class="btn btn-secondary">导入旧数据 JSON</button>
+        <button id="loadFixtureBtn" type="button" class="btn btn-secondary">载入 v1 示例旧数据</button>
+        <button id="exportBtn" type="button" class="btn btn-ghost" disabled>导出当前数据</button>
+        <button id="saveBtn" type="button" class="btn btn-ghost" disabled>保存捕获到服务</button>
+      </div>
+      <div id="gatePanel" class="gate-panel" data-state="idle">
+        <div class="gate-title">重跑闸门（旧数据）</div>
+        <p id="gateMessage" class="gate-message">导入或载入旧数据后，点击「核对版本并生成新任务号后重跑」。</p>
+        <div class="gate-task">新任务号：<code id="gateTaskNo">—</code></div>
+        <button id="gateRerunBtn" type="button" class="btn btn-primary" disabled>核对版本并生成新任务号后重跑</button>
+      </div>
+      <div class="history-block">
+        <div class="panel-subhead"><h3>服务端任务 / 导入记录</h3><button id="refreshHistoryBtn" class="btn btn-link" type="button">刷新</button></div>
+        <ul id="historyList" class="history-list"><li class="empty-hint">尚未从数据服务加载记录。</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="announce" class="sr-only" aria-live="assertive"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
