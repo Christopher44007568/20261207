@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地数据库读写仲裁面板</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='18'%3E%F0%9F%97%84%EF%B8%8F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>本地数据库读写仲裁面板</h1>
+            <p class="subtitle">IndexedDB 存储 · 任务优先级 × 锁版本仲裁 · 冲突双版本保留 · 幂等重试 · 版本化 Go 本地服务</p>
+          </div>
+        </div>
+        <div class="top-status">
+          <span id="delivery-badge" class="badge badge-delivery" title="写入请求交付流水线状态">
+            <span class="pulse-dot"></span>交付中 <em id="delivery-count">0/0</em>
+          </span>
+          <span id="svc-status" class="badge badge-svc unknown">本地服务检测中…</span>
+          <span id="identity-chip" class="badge badge-id" title="当前浏览器标签页的队列身份">身份初始化…</span>
+          <button id="btn-open-tab" class="btn btn-ghost" type="button">新开标签页</button>
+          <button id="btn-demo" class="btn btn-primary" type="button">▶ 一键演示</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <section class="card">
+            <h2 class="card-title">读写目标 <span class="title-hint">点击切换（代次守卫）</span></h2>
+            <ul id="target-list" class="target-list"></ul>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">读写操作台</h2>
+            <label class="field-label" for="composer-content">
+              目标 <strong id="composer-target">—</strong>
+              <span class="rev-chip" id="composer-rev">v?</span>
+            </label>
+            <textarea id="composer-content" class="composer" rows="5" placeholder="输入要写入本地数据库的内容…"></textarea>
+            <div class="priority-row" role="radiogroup" aria-label="任务优先级">
+              <label class="radio-chip">
+                <input type="radio" name="priority" value="high" checked />
+                <span class="pri-dot high"></span>高优先级保存
+              </label>
+              <label class="radio-chip">
+                <input type="radio" name="priority" value="low" />
+                <span class="pri-dot low"></span>低优先级草稿
+              </label>
+            </div>
+            <div class="btn-row">
+              <button id="btn-submit" class="btn btn-primary" type="button">提交写入</button>
+              <button id="btn-view-read" class="btn" type="button">读取目标</button>
+              <button id="btn-final-confirm" class="btn btn-accent" type="button">最终确认</button>
+            </div>
+            <p class="hint" id="composer-hint">提交时按当前锁版本仲裁；版本过期会保留双方版本并进入冲突合并，用户选择后才提交。</p>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">故障注入 <span class="title-hint">作用于 Go 服务</span></h2>
+            <div id="fault-controls"></div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">演示脚本</h2>
+            <div class="demo-grid">
+              <button class="btn btn-small" type="button" data-demo="race">高低竞速·冲突</button>
+              <button class="btn btn-small" type="button" data-demo="aging">草稿老化公平</button>
+              <button class="btn btn-small" type="button" data-demo="switch">快速切换目标</button>
+              <button class="btn btn-small" type="button" data-demo="retry">失败重试</button>
+              <button class="btn btn-small" type="button" data-demo="multitab">多标签身份</button>
+            </div>
+          </section>
+        </aside>
+
+        <main class="main">
+          <nav class="tabbar" id="tabbar" aria-label="面板标签页">
+            <button class="tab active" type="button" data-tab="requests">写入请求<span class="tab-badge" id="badge-requests">0</span></button>
+            <button class="tab" type="button" data-tab="locks">锁状态<span class="tab-badge" id="badge-locks">0</span></button>
+            <button class="tab" type="button" data-tab="retries">失败重试<span class="tab-badge" id="badge-retries">0</span></button>
+            <button class="tab" type="button" data-tab="conflicts">冲突合并<span class="tab-badge badge-warn" id="badge-conflicts">0</span></button>
+            <button class="tab" type="button" data-tab="readonly">只读记录<span class="tab-badge" id="badge-readonly">0</span></button>
+            <button class="tab" type="button" data-tab="service">服务载荷</button>
+            <button class="tab" type="button" data-tab="log">仲裁日志</button>
+          </nav>
+
+          <section class="tab-panel" id="panel-requests" aria-label="写入请求"></section>
+          <section class="tab-panel hidden" id="panel-locks" aria-label="锁状态"></section>
+          <section class="tab-panel hidden" id="panel-retries" aria-label="失败重试"></section>
+          <section class="tab-panel hidden" id="panel-conflicts" aria-label="冲突合并"></section>
+          <section class="tab-panel hidden" id="panel-readonly" aria-label="只读记录"></section>
+          <section class="tab-panel hidden" id="panel-service" aria-label="服务载荷"></section>
+          <section class="tab-panel hidden" id="panel-log" aria-label="仲裁日志"></section>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-root" class="modal-root hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h3 id="modal-title">详情</h3>
+          <button id="modal-close" class="icon-btn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

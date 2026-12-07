@@ -1,0 +1,18 @@
+{
+  "name": "local-db-arbiter-panel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地数据库读写仲裁面板：IndexedDB 优先级/锁版本仲裁、冲突双版本合并、幂等重试、目标代次守卫，Go 版本化读写服务。",
+  "scripts": {
+    "test": "npm run test:go && npm run test:js",
+    "test:js": "node --test web/test/engine.test.mjs web/test/race.test.mjs",
+    "test:go": "go test -race ./...",
+    "build:go": "go build ./cmd/arbserver",
+    "serve": "go run ./cmd/arbserver -addr 127.0.0.1:18047 -web ./web",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}
