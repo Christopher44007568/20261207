@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>多层插槽与回退内容管理器</title>
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>多层插槽 · 回退内容 · 同步视图</h1>
+      <p>空插槽显示回退内容；动态插入/移除后增量更新，焦点与选择保留。</p>
+    </header>
+
+    <main>
+      <section class="stack">
+        <div class="card">
+          <h2>插槽组件 <code>&lt;slot-host&gt;</code></h2>
+          <p class="controls">
+            当前渲染模式：<strong id="mode-label">script</strong>
+            <button id="toggle-mode" type="button">切换声明式 / 脚本模式</button>
+          </p>
+          <p id="render-status">等待渲染…</p>
+
+          <!--
+            When a browser supports declarative Shadow DOM it parses the
+            template itself. Otherwise slot-host.js adopts it via script so
+            the result is equivalent and content renders exactly once.
+          -->
+          <slot-host data-mode="script" data-slots="header,banner,content,footer">
+            <template shadowrootmode="open">
+              <style>
+                :host { display: block; border: 1px solid #88a; border-radius: 8px; padding: 8px; }
+                [data-slot-part] { margin: 4px 0; padding: 6px 8px; border-radius: 6px; }
+                [data-slot-part][data-mode="fallback"] {
+                  background: #f2f3f7; color: #667; font-style: italic;
+                }
+                .slot-label {
+                  font-size: 11px; text-transform: uppercase;
+                  letter-spacing: .08em; color: #789;
+                }
+              </style>
+              <div data-slot-part="header" data-mode="fallback">
+                <span class="slot-label">header</span><slot name="header">默认标题</slot>
+              </div>
+              <div data-slot-part="banner" data-mode="fallback">
+                <span class="slot-label">banner</span><slot name="banner">默认横幅</slot>
+              </div>
+              <div data-slot-part="content" data-mode="fallback">
+                <span class="slot-label">content</span><slot name="content">暂无内容，请稍后</slot>
+              </div>
+              <div data-slot-part="footer" data-mode="fallback">
+                <span class="slot-label">footer</span><slot name="footer">默认页脚</slot>
+              </div>
+            </template>
+            <span data-fallback="header" hidden>默认标题</span>
+            <span data-fallback="banner" hidden>默认横幅</span>
+            <span data-fallback="content" hidden>暂无内容，请稍后</span>
+            <span data-fallback="footer" hidden>默认页脚</span>
+          </slot-host>
+        </div>
+
+        <div class="card">
+          <h3>动态插入 / 移除</h3>
+          <div class="controls">
+            <label>插槽
+              <select id="slot-select">
+                <option>header</option>
+                <option>banner</option>
+                <option selected>content</option>
+                <option>footer</option>
+              </select>
+            </label>
+            <label>层
+              <select id="layer-select">
+                <option value="1">第 1 层</option>
+                <option value="2">第 2 层（优先）</option>
+              </select>
+            </label>
+            <input id="slot-text" placeholder="插槽内容（可留空走回退）" />
+            <button id="insert-content" type="button">插入内容</button>
+            <button id="remove-content" type="button">移除内容</button>
+            <button id="insert-unknown" type="button">插入未声明插槽</button>
+            <button id="clear-unknown" type="button">清除未声明插槽</button>
+          </div>
+          <div class="controls" style="margin-top: 10px">
+            <input id="editable-sample" placeholder="焦点演示文本" />
+            <button id="focus-demo" type="button">聚焦 content 插槽</button>
+            <label><input type="checkbox" id="auto-toggle" /> 定时增量更新（观察焦点保持）</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="stack">
+        <div class="card">
+          <h2>插槽回退内容管理器（Go 数据模拟器）</h2>
+          <p id="view-revision">加载中…</p>
+          <div class="controls">
+            <button id="simulate-btn" type="button">模拟一批数据</button>
+            <button id="replay-btn" type="button">重放/迟到一条结果</button>
+            <button id="import-btn" type="button">导入含空内容的旧数据</button>
+          </div>
+        </div>
+
+        <div class="card" id="queue-view"></div>
+        <div class="card" id="history-view"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

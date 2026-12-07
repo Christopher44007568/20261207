@@ -1,0 +1,11 @@
+{
+  "name": "slot-fallback-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-layer slot component with fallback content and a Go-backed slot fallback content manager.",
+  "scripts": {
+    "test": "node --import ./tests/setup-globals.js --test 'tests/**/*.test.js'",
+    "start": "go run ./cmd/server -web web"
+  }
+}
