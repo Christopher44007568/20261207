@@ -1,0 +1,10 @@
+{
+  "name": "screen-reader-table-summary",
+  "version": "1.0.0",
+  "description": "Accessible virtual-table browsing summaries for screen readers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+	"test": "node --test tests/*.test.js"
+  }
+}

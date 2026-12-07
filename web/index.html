@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>屏幕阅读器表格摘要演示</title>
+	<link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+	<main class="page">
+	  <h1>大数据表格可访问浏览摘要</h1>
+	  <p class="hint">
+		方向键移动、Home/End 跳转首尾、PageUp/PageDown 翻页、空格切换选择。
+		虚拟滚动回收单元格时，播报依据稳定的行列身份，不会重复朗读。
+	  </p>
+
+	  <section class="toolbar" aria-label="表格工具栏">
+		<label for="sortColumn">排序列</label>
+		<select id="sortColumn">
+		  <option value="id">编号</option>
+		  <option value="name">名称</option>
+		  <option value="region">区域</option>
+		  <option value="amount">金额</option>
+		  <option value="updated">更新时间</option>
+		</select>
+		<button type="button" id="sortAsc" data-sort-apply="asc">升序</button>
+		<button type="button" id="sortDesc" data-sort-apply="desc">降序</button>
+		<button type="button" id="leaveTable">离开表格</button>
+	  </section>
+
+	  <div
+		class="table-viewport"
+		id="tableViewport"
+		tabindex="0"
+		role="grid"
+		aria-rowcount="0"
+		aria-colcount="5"
+		aria-label="可访问数据表格"
+	  >
+		<table>
+		  <thead>
+			<tr data-table-head></tr>
+		  </thead>
+		  <tbody data-table-body></tbody>
+		</table>
+	  </div>
+
+	  <p class="status" id="summaryStatus" aria-live="off">
+		摘要将在此显示，播报内容写入隐藏的实时区域。
+	  </p>
+	</main>
+
+	<script type="module" src="./js/main.js"></script>
+  </body>
+</html>
