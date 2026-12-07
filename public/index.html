@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>组件状态序列化与恢复</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">component-state/v2</p>
+          <h1>组件状态序列化与恢复</h1>
+          <p class="muted">
+            展开项、选择、输入草稿与局部滚动均会保存；旧版快照迁移时保留未知属性。
+          </p>
+        </div>
+        <div class="status-box">
+          <span class="status-label">状态</span>
+          <strong data-role="status">就绪</strong>
+          <span class="muted" data-role="active-request">没有在途请求</span>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <button type="button" data-action="save">保存快照</button>
+        <button type="button" data-action="restore">恢复本地快照</button>
+        <label>
+          快照版本
+          <select data-role="version">
+            <option value="2">v2 当前</option>
+            <option value="1">v1 旧版（需迁移）</option>
+          </select>
+        </label>
+        <label>
+          延迟
+          <select data-role="delay">
+            <option value="0">立即</option>
+            <option value="900">900 ms</option>
+            <option value="1800">1800 ms</option>
+          </select>
+        </label>
+        <button type="button" data-action="load">从 Go 后端加载</button>
+        <button type="button" class="secondary" data-action="cancel">
+          取消最近请求
+        </button>
+        <button type="button" class="secondary" data-action="replace">
+          替换选中对象
+        </button>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel">
+          <div class="panel-heading">
+            <h2>组件条目</h2>
+            <select data-role="filter" aria-label="筛选组件条目">
+              <option value="all">全部</option>
+              <option value="selected">仅选择</option>
+              <option value="expanded">仅展开</option>
+              <option value="draft">仅有草稿</option>
+            </select>
+          </div>
+          <div class="scroll list-scroll" data-role="item-list"></div>
+        </aside>
+
+        <aside class="panel narrow">
+          <h2>当前选择</h2>
+          <div class="scroll text-scroll" data-role="detail-scroll"></div>
+        </aside>
+
+        <aside class="panel narrow">
+          <h2>局部草稿</h2>
+          <div class="scroll text-scroll" data-role="draft-scroll"></div>
+        </aside>
+      </section>
+
+      <section class="notes">
+        <label for="workspace-notes">工作区输入草稿</label>
+        <textarea
+          id="workspace-notes"
+          data-role="workspace-notes"
+          placeholder="输入后保存快照，再恢复时会原样带回"
+        ></textarea>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

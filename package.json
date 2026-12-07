@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"test":"node scripts/run-tests.mjs","start":"./scripts/run-server.sh"}}

@@ -1,0 +1,255 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  background: #eef2f6;
+  color: #17202a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, #dbeafe 0, transparent 35%),
+    radial-gradient(circle at 100% 20%, #fef3c7 0, transparent 30%),
+    #eef2f6;
+}
+
+.shell {
+  width: min(1240px, calc(100% - 40px));
+  margin: 28px auto 48px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  align-items: flex-start;
+  padding: 28px;
+  border: 1px solid #d4dde8;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 82%);
+  box-shadow: 0 20px 50px rgb(23 32 42 / 8%);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 4vw, 48px);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.muted {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+.status-box {
+  display: grid;
+  min-width: 240px;
+  gap: 5px;
+  padding: 16px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.status-label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #d4dde8;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 72%);
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid #1d4ed8;
+  border-radius: 11px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.secondary {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+select {
+  min-height: 40px;
+  padding: 6px 30px 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 2fr) minmax(180px, 1fr) minmax(180px, 1fr);
+  gap: 18px;
+}
+
+.panel {
+  display: grid;
+  min-height: 430px;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #d4dde8;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 86%);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scroll {
+  min-height: 0;
+  overflow: auto;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+}
+
+.list-scroll {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.text-scroll {
+  border-radius: 12px;
+  background: #f8fafc;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.card {
+  padding: 12px;
+  border: 1px solid #dbe4ee;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-header button {
+  min-width: 34px;
+  min-height: 30px;
+  padding: 2px 8px;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.card-body {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #dbe4ee;
+}
+
+.card-body p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.notes {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #d4dde8;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 86%);
+}
+
+.notes label {
+  color: #334155;
+  font-size: 14px;
+}
+
+.notes textarea {
+  min-height: 96px;
+}
+
+@media (max-width: 880px) {
+  header,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    display: grid;
+  }
+}
