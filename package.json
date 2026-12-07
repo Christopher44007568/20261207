@@ -1,0 +1,9 @@
+{
+  "name": "accessible-sort-announcement",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/js/*.test.js",
+    "serve": "go run ./cmd/server"
+  }
+}

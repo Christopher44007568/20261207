@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>可访问排序结果播报</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#item-list">跳到结果列表</a>
+  <header class="page-header">
+    <p class="eyebrow">Accessible result announcements</p>
+    <h1>可访问排序结果播报</h1>
+    <p>连续排序或筛选时只播报最后稳定结果；取消排序会恢复原顺序，并读出当前焦点位置。</p>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">排序与筛选</h2>
+      <div class="control-grid">
+        <label>排序
+          <select id="sort-select">
+            <option value="manual">原始顺序</option>
+            <option value="title">标题</option>
+            <option value="status">状态</option>
+            <option value="updated">更新时间</option>
+          </select>
+        </label>
+        <label>方向
+          <select id="direction-select">
+            <option value="asc">升序</option>
+            <option value="desc">降序</option>
+          </select>
+        </label>
+        <label>筛选
+          <select id="filter-select">
+            <option value="all">全部状态</option>
+            <option value="available">可用</option>
+            <option value="review">待复核</option>
+            <option value="archived">已归档</option>
+            <option value="selected">仅已选择</option>
+          </select>
+        </label>
+        <label class="search-field">搜索
+          <input id="search-input" type="search" placeholder="标题、状态或分组" autocomplete="off">
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="cancel-sort" type="button">取消排序</button>
+        <button id="restore-filter" type="button">恢复筛选</button>
+        <label class="inline-field">可访问目标
+          <select id="target-select">
+            <option value="list">列表结果</option>
+            <option value="selection">选择摘要</option>
+            <option value="groups">分组边界</option>
+          </select>
+        </label>
+        <label class="inline-field">样例延迟
+          <select id="delay-select">
+            <option value="0">0 ms</option>
+            <option value="120">120 ms</option>
+            <option value="400">400 ms</option>
+          </select>
+        </label>
+        <button id="verify-sample" type="button">重复核对样例</button>
+        <button id="simulate-background" type="button">模拟后台单行更新</button>
+      </div>
+    </section>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">当前摘要</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span id="result-count-label" class="summary-label">结果数量</span>
+          <output id="result-count" class="summary-card" aria-labelledby="result-count-label">结果 0 项</output>
+        </div>
+        <div class="summary-item">
+          <span id="selection-count-label" class="summary-label">选择数量</span>
+          <output id="selection-count" class="summary-card" aria-labelledby="selection-count-label">已选择 0 项</output>
+        </div>
+        <div class="summary-item">
+          <span id="group-boundaries-label" class="summary-label">分组边界</span>
+          <div id="group-boundaries" class="summary-card group-card" role="group"
+            aria-labelledby="group-boundaries-label" tabindex="0">无分组</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title" tabindex="-1">结果</h2>
+        <p id="focus-detail" class="focus-detail">当前没有可播报的焦点。</p>
+      </div>
+      <ul id="item-list" class="item-list" role="list" aria-labelledby="results-title"
+        aria-describedby="focus-detail group-boundaries"></ul>
+      <p id="empty-state" class="empty-state" hidden>当前筛选没有结果。可恢复筛选或清空搜索。</p>
+    </section>
+
+    <section class="panel live-panel" aria-labelledby="live-title">
+      <h2 id="live-title">播报与核对</h2>
+      <div id="result-live" class="live-output" role="status" aria-live="polite" aria-atomic="true"></div>
+      <p id="announcement-state" class="muted">尚未播报。</p>
+      <p id="sample-meta" class="sample-meta">样例尚未核对。</p>
+      <h3>最近播报</h3>
+      <ol id="announcement-log" class="announcement-log" aria-label="最近播报记录"></ol>
+      <p class="muted">页面隐藏时待播内容会被清空；返回后不会补播过期摘要。</p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
