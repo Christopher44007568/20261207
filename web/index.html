@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>离线缓存清理预览器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232457d6'/%3E%3Cpath d='M28 30h44v10H38v12h28v10H38v18H28z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>离线缓存清理预览器</h1>
+        <p class="subtitle">按文档、缩略图、日志和草稿计算重建成本、空间收益与离线影响</p>
+      </div>
+      <nav class="tabs" aria-label="页面视图">
+        <button type="button" class="tab active" data-view="preview">清理预览</button>
+        <button type="button" class="tab" data-view="import">导入/重放</button>
+        <button type="button" class="tab" data-view="about">接口状态</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-preview" class="view active" aria-labelledby="preview-title">
+        <div id="session-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+        <div class="toolbar">
+          <button id="btn-scan" type="button" class="primary">重新扫描预览</button>
+          <button id="btn-leave" type="button" class="secondary">离开预览（使旧响应失效）</button>
+          <span id="session-id" class="session-id">尚未生成预览</span>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 id="preview-title">分类与重建成本</h2>
+            <span class="hint">成本越高，清理后恢复越慢或越耗流量</span>
+          </div>
+          <div id="categories" class="categories"></div>
+        </section>
+
+        <div class="layout">
+          <section class="panel entries-panel">
+            <div class="panel-head">
+              <h2>清理项</h2>
+              <label class="select-all">
+                <input id="check-all" type="checkbox"> 全选可清理项
+              </label>
+            </div>
+            <ul id="entries" class="entries"></ul>
+          </section>
+
+          <aside class="panel summary-panel">
+            <h2>勾选收益与影响</h2>
+            <div id="summary" class="summary">
+              <p class="placeholder">勾选清理项后在此展示空间收益与受影响的离线功能。</p>
+            </div>
+            <div id="execute-result" class="execute-result" aria-live="polite"></div>
+            <div class="actions">
+              <button id="btn-execute" type="button" class="danger" disabled>确认清理</button>
+              <button id="btn-cancel-selection" type="button" class="secondary">取消勾选</button>
+            </div>
+            <p class="safety">执行采用索引快照与事务回滚；失败时原缓存索引完整恢复。使用中对象和共享对象的在用副本不会进入清理清单。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-import" class="view" aria-labelledby="import-title">
+        <section class="panel">
+          <h2 id="import-title">导入或重放旧版预览数据</h2>
+          <p class="hint">粘贴 v1 旧结构或当前 v2 预览 JSON；服务端会用实时扫描相同的规则重算状态。</p>
+          <textarea id="import-json" rows="16" spellcheck="false" placeholder='{"schemaVersion":1,...}'></textarea>
+          <div class="actions">
+            <button id="btn-import-sample" type="button" class="secondary">填入旧版示例</button>
+            <button id="btn-import" type="button" class="primary">导入并重建状态</button>
+          </div>
+          <div id="import-result" class="execute-result" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section id="view-about" class="view" aria-labelledby="about-title">
+        <section class="panel">
+          <h2 id="about-title">Go 数据服务接口</h2>
+          <ul class="api-list">
+            <li><code>POST /api/previews</code>：扫描并创建 <code>schemaVersion=2</code> 预览。</li>
+            <li><code>GET /api/previews/{id}</code>：读取预览与最近执行报告；stale 返回 410。</li>
+            <li><code>PUT /api/previews/{id}/selection</code>：提交勾选 ID，返回空间收益、影响功能和 blockedIds。</li>
+            <li><code>POST /api/previews/{id}/execute</code>：执行清理；失败返回 409 与 rolled_back 报告。</li>
+            <li><code>POST /api/previews/{id}/stale</code>：页面离开后使会话失效。</li>
+            <li><code>POST /api/imports</code>：请求体为 <code>{"payload":{...}}</code>。</li>
+            <li><code>GET /healthz</code>：健康检查。</li>
+          </ul>
+          <pre id="api-json" class="json-preview">点击“重新扫描预览”后查看完整 JSON。</pre>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">纯 Go 标准库服务 · 确定性内存索引 · 无第三方运行时依赖</footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

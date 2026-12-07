@@ -1,0 +1,13 @@
+# Go build artifacts
+/cachepreviewd
+/cachepreview
+*.test
+*.out
+
+# Local verification artifacts
+artifacts/e2e/
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
