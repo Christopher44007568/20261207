@@ -1,0 +1,3789 @@
+{
+  "id": "focus-relay-20261207",
+  "seed": 20261207,
+  "description": "动态区域焦点接力的可重放场景：保存、筛选、翻页、移除、批量更新与快速切换",
+  "initial": {
+    "focusId": "btn-filter",
+    "regions": [
+      {
+        "id": "nav",
+        "kind": "navigation",
+        "priority": 1,
+        "order": 1,
+        "fallbackId": "nav-container",
+        "controls": [
+          {
+            "id": "nav-container",
+            "kind": "region",
+            "label": "导航区域",
+            "focusable": true,
+            "regionId": "nav",
+            "isContainer": true
+          },
+          {
+            "id": "btn-filter",
+            "kind": "button",
+            "label": "筛选按钮",
+            "focusable": true,
+            "regionId": "nav",
+            "isTrigger": true
+          },
+          {
+            "id": "nav-page-1",
+            "kind": "link",
+            "label": "第 1 页",
+            "focusable": true,
+            "regionId": "nav"
+          },
+          {
+            "id": "nav-page-2",
+            "kind": "link",
+            "label": "第 2 页",
+            "focusable": true,
+            "regionId": "nav"
+          },
+          {
+            "id": "nav-page-next",
+            "kind": "link",
+            "label": "下一页",
+            "focusable": true,
+            "regionId": "nav"
+          }
+        ]
+      },
+      {
+        "id": "results",
+        "kind": "list",
+        "priority": 2,
+        "order": 2,
+        "fallbackId": "results-container",
+        "controls": [
+          {
+            "id": "results-container",
+            "kind": "region",
+            "label": "结果列表区域",
+            "focusable": true,
+            "regionId": "results",
+            "isContainer": true
+          },
+          {
+            "id": "result-item-1",
+            "kind": "listitem",
+            "label": "结果条目 1",
+            "focusable": true,
+            "regionId": "results"
+          },
+          {
+            "id": "result-item-2",
+            "kind": "listitem",
+            "label": "结果条目 2",
+            "focusable": true,
+            "regionId": "results"
+          },
+          {
+            "id": "result-item-3",
+            "kind": "listitem",
+            "label": "结果条目 3",
+            "focusable": true,
+            "regionId": "results"
+          },
+          {
+            "id": "result-save",
+            "kind": "button",
+            "label": "保存结果按钮",
+            "focusable": true,
+            "regionId": "results"
+          }
+        ]
+      },
+      {
+        "id": "side",
+        "kind": "panel",
+        "priority": 3,
+        "order": 3,
+        "fallbackId": "side-container",
+        "controls": [
+          {
+            "id": "side-container",
+            "kind": "region",
+            "label": "侧边筛选面板",
+            "focusable": true,
+            "regionId": "side",
+            "isContainer": true
+          },
+          {
+            "id": "side-option-a",
+            "kind": "option",
+            "label": "筛选项 A",
+            "focusable": true,
+            "regionId": "side"
+          },
+          {
+            "id": "side-option-b",
+            "kind": "option",
+            "label": "筛选项 B",
+            "focusable": true,
+            "regionId": "side"
+          },
+          {
+            "id": "side-option-c",
+            "kind": "option",
+            "label": "筛选项 C",
+            "focusable": true,
+            "regionId": "side"
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "kind": "form",
+        "priority": 4,
+        "order": 4,
+        "fallbackId": "form-container",
+        "controls": [
+          {
+            "id": "form-container",
+            "kind": "region",
+            "label": "编辑表单区域",
+            "focusable": true,
+            "regionId": "form",
+            "isContainer": true
+          },
+          {
+            "id": "form-save",
+            "kind": "button",
+            "label": "表单保存按钮",
+            "focusable": true,
+            "regionId": "form",
+            "isTrigger": true
+          },
+          {
+            "id": "form-filter",
+            "kind": "button",
+            "label": "表单筛选按钮",
+            "focusable": true,
+            "regionId": "form",
+            "isTrigger": true
+          },
+          {
+            "id": "form-input-name",
+            "kind": "textbox",
+            "label": "名称输入框",
+            "focusable": true,
+            "regionId": "form"
+          },
+          {
+            "id": "form-input-email",
+            "kind": "textbox",
+            "label": "邮箱输入框",
+            "focusable": true,
+            "regionId": "form"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "runId": "run-20261207-1",
+      "op": "filter",
+      "action": "filter",
+      "triggerId": "btn-filter",
+      "updatedRegions": [
+        "results",
+        "side"
+      ],
+      "previousFocusId": "btn-filter",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-1",
+              "kind": "link",
+              "label": "第 1 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-3",
+              "kind": "listitem",
+              "label": "结果条目 3",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-1",
+              "kind": "link",
+              "label": "第 1 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "priority_target",
+        "focusId": "result-save",
+        "regionId": "results",
+        "announce": "动态区域已按业务优先级更新，焦点切换到：保存结果按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 2,
+      "runId": "run-20261207-1",
+      "op": "save_failed",
+      "action": "save",
+      "triggerId": "result-save",
+      "updatedRegions": [
+        "results"
+      ],
+      "previousFocusId": "result-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-1",
+              "kind": "link",
+              "label": "第 1 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-1",
+              "kind": "link",
+              "label": "第 1 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "return_trigger",
+        "focusId": "result-save",
+        "announce": "保存失败，焦点已返回触发操作的控件：保存结果按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 3,
+      "runId": "run-20261207-1",
+      "op": "next_page",
+      "action": "paginate",
+      "triggerId": "nav-page-next",
+      "updatedRegions": [
+        "nav"
+      ],
+      "previousFocusId": "result-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-1",
+              "kind": "link",
+              "label": "第 1 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "priority_target",
+        "focusId": "btn-filter",
+        "regionId": "nav",
+        "announce": "动态区域已按业务优先级更新，焦点切换到：筛选按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 4,
+      "runId": "run-20261207-1",
+      "op": "remove_control",
+      "updatedRegions": [
+        "results"
+      ],
+      "previousFocusId": "btn-filter",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-1",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 1",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "nearest_same_kind",
+        "focusId": "result-save",
+        "regionId": "results",
+        "announce": "原控件已被移除，焦点进入最近的同类区域控件：保存结果按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 5,
+      "runId": "run-20261207-1",
+      "op": "batch_update",
+      "updatedRegions": [
+        "nav",
+        "results"
+      ],
+      "previousFocusId": "result-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "筛选后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "批量更新后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-4",
+              "kind": "listitem",
+              "label": "批量更新后的结果条目 4",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "retain_original",
+        "focusId": "result-save",
+        "regionId": "results",
+        "announce": "动态区域已更新，原控件仍可用，焦点保持在：保存结果按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 6,
+      "runId": "run-20261207-1",
+      "op": "remove_region",
+      "updatedRegions": [
+        "results"
+      ],
+      "previousFocusId": "result-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": [
+            {
+              "id": "results-container",
+              "kind": "region",
+              "label": "结果列表区域",
+              "focusable": true,
+              "regionId": "results",
+              "isContainer": true
+            },
+            {
+              "id": "result-item-2",
+              "kind": "listitem",
+              "label": "批量更新后的结果条目 2",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-item-4",
+              "kind": "listitem",
+              "label": "批量更新后的结果条目 4",
+              "focusable": true,
+              "regionId": "results"
+            },
+            {
+              "id": "result-save",
+              "kind": "button",
+              "label": "保存结果按钮",
+              "focusable": true,
+              "regionId": "results"
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "nearest_same_kind",
+        "focusId": "btn-filter",
+        "regionId": "nav",
+        "announce": "原控件已被移除，焦点进入最近的同类区域控件：筛选按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 7,
+      "runId": "run-51890-2",
+      "op": "switch_run",
+      "action": "retarget",
+      "updatedRegions": [
+        "form"
+      ],
+      "previousFocusId": "btn-filter",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框（已切换）",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框（已切换）",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-phone",
+              "kind": "textbox",
+              "label": "电话输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "priority_target",
+        "focusId": "form-save",
+        "regionId": "form",
+        "announce": "动态区域已按业务优先级更新，焦点切换到：表单保存按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 8,
+      "runId": "stale-run-from-previous-target",
+      "stale": true,
+      "op": "stale_update",
+      "updatedRegions": [
+        "form"
+      ],
+      "previousFocusId": "form-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框（已切换）",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框（已切换）",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-phone",
+              "kind": "textbox",
+              "label": "电话输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框（过期更新）",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框（过期更新）",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "stale_ignored",
+        "focusId": "form-save",
+        "announce": "",
+        "announced": false,
+        "stale": true,
+        "finalFocusCount": 0
+      }
+    },
+    {
+      "seq": 9,
+      "runId": "run-20261207-1",
+      "op": "filter",
+      "action": "filter",
+      "triggerId": "form-filter",
+      "updatedRegions": [
+        "form"
+      ],
+      "previousFocusId": "form-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "名称输入框（过期更新）",
+              "focusable": true,
+              "regionId": "form"
+            },
+            {
+              "id": "form-input-email",
+              "kind": "textbox",
+              "label": "邮箱输入框（过期更新）",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "筛选后的名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "retain_original",
+        "focusId": "form-save",
+        "regionId": "form",
+        "announce": "动态区域已更新，原控件仍可用，焦点保持在：表单保存按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 10,
+      "runId": "run-20261207-1",
+      "op": "filter_failed",
+      "action": "filter",
+      "triggerId": "form-filter",
+      "updatedRegions": [
+        "form"
+      ],
+      "previousFocusId": "form-save",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "筛选后的名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "筛选后的名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "return_trigger",
+        "focusId": "form-filter",
+        "announce": "筛选失败，焦点已返回触发操作的控件：表单筛选按钮",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    },
+    {
+      "seq": 11,
+      "runId": "run-20261207-1",
+      "op": "exhaust_region",
+      "updatedRegions": [
+        "side"
+      ],
+      "previousFocusId": "form-filter",
+      "regionsBefore": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-option-a",
+              "kind": "option",
+              "label": "筛选项 A",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-b",
+              "kind": "option",
+              "label": "筛选项 B",
+              "focusable": true,
+              "regionId": "side"
+            },
+            {
+              "id": "side-option-c",
+              "kind": "option",
+              "label": "筛选项 C",
+              "focusable": true,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "筛选后的名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "regionsAfter": [
+        {
+          "id": "nav",
+          "kind": "navigation",
+          "priority": 1,
+          "order": 1,
+          "fallbackId": "nav-container",
+          "controls": [
+            {
+              "id": "nav-container",
+              "kind": "region",
+              "label": "导航区域",
+              "focusable": true,
+              "regionId": "nav",
+              "isContainer": true
+            },
+            {
+              "id": "btn-filter",
+              "kind": "button",
+              "label": "筛选按钮",
+              "focusable": true,
+              "regionId": "nav",
+              "isTrigger": true
+            },
+            {
+              "id": "nav-page-2",
+              "kind": "link",
+              "label": "第 2 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-3",
+              "kind": "link",
+              "label": "第 3 页",
+              "focusable": true,
+              "regionId": "nav"
+            },
+            {
+              "id": "nav-page-next",
+              "kind": "link",
+              "label": "下一页",
+              "focusable": true,
+              "regionId": "nav"
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "kind": "list",
+          "priority": 2,
+          "order": 2,
+          "fallbackId": "results-container",
+          "controls": null,
+          "removed": true
+        },
+        {
+          "id": "side",
+          "kind": "panel",
+          "priority": 3,
+          "order": 3,
+          "fallbackId": "side-container",
+          "controls": [
+            {
+              "id": "side-container",
+              "kind": "region",
+              "label": "侧边筛选面板",
+              "focusable": true,
+              "regionId": "side",
+              "isContainer": true
+            },
+            {
+              "id": "side-status",
+              "kind": "status",
+              "label": "暂无可用筛选项",
+              "focusable": false,
+              "regionId": "side"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "kind": "form",
+          "priority": 4,
+          "order": 4,
+          "fallbackId": "form-container",
+          "controls": [
+            {
+              "id": "form-container",
+              "kind": "region",
+              "label": "编辑表单区域",
+              "focusable": true,
+              "regionId": "form",
+              "isContainer": true
+            },
+            {
+              "id": "form-save",
+              "kind": "button",
+              "label": "表单保存按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-filter",
+              "kind": "button",
+              "label": "表单筛选按钮",
+              "focusable": true,
+              "regionId": "form",
+              "isTrigger": true
+            },
+            {
+              "id": "form-input-name",
+              "kind": "textbox",
+              "label": "筛选后的名称输入框",
+              "focusable": true,
+              "regionId": "form"
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "behavior": "fallback_container",
+        "focusId": "side-container",
+        "regionId": "side",
+        "announce": "区域内暂无可聚焦控件，焦点落到区域容器：侧边筛选面板",
+        "announced": true,
+        "finalFocusCount": 1
+      }
+    }
+  ],
+  "checksum": "716b2d18e41727af4dea48d86494dc8ee700e82ea2d7a7a6a37bb57e562cdd54"
+}

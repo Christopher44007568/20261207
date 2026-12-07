@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-07T01:45:36Z",
+  "scenarios": [
+    {
+      "id": "focus-relay-20261207",
+      "file": "focus-relay-20261207.json",
+      "seed": 20261207,
+      "checksum": "716b2d18e41727af4dea48d86494dc8ee700e82ea2d7a7a6a37bb57e562cdd54",
+      "steps": 11
+    }
+  ]
+}
