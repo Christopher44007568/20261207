@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>表单关联自定义控件 TagInput 演示</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; color: #222; }
+      main { max-width: 760px; margin: 0 auto; }
+      section { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+      h1 { font-size: 22px; }
+      h2 { font-size: 16px; margin-top: 0; }
+      label { display: block; font-weight: 600; margin-bottom: 6px; }
+      .hint { color: #666; font-size: 13px; margin: 4px 0 10px; }
+      button { padding: 6px 14px; border-radius: 6px; border: 1px solid #888; background: #fff; cursor: pointer; }
+      button[type=submit] { background: #1a4fa0; color: #fff; border-color: #1a4fa0; }
+      pre { background: #f6f8fa; padding: 12px; border-radius: 8px; overflow: auto; font-size: 13px; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .log-error { color: #c0392b; }
+      .log-ok { color: #1e7d32; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>表单关联自定义控件 <code>&lt;tag-input&gt;</code></h1>
+      <p class="hint">
+        回车或逗号添加标签；标签仅允许 1-24 位字母、数字、下划线、连字符。
+        无效值不会进入 FormData；输入法组合中的未确认文本也不会进入完成列表。
+      </p>
+
+      <section>
+        <h2>原生表单提交（application/x-www-form-urlencoded）</h2>
+        <form id="demo-form" action="/api/submit" method="post">
+          <label for="title">标题</label>
+          <input id="title" name="title" value="示例文章" required />
+          <p class="hint">必填，至少 2 个字符。</p>
+
+          <label for="tags">标签</label>
+          <tag-input
+            id="tags"
+            name="tags"
+            value="前端,web-component"
+            required
+          ></tag-input>
+          <p class="hint">required；初始值来自 <code>value</code> 属性，表单 reset 时恢复。</p>
+
+          <label for="locked">禁用标签（历史已提交数据不受禁用影响）</label>
+          <tag-input id="locked" name="locked_tags" value="归档,历史" disabled></tag-input>
+
+          <div class="row" style="margin-top: 12px">
+            <button type="submit">提交</button>
+            <button type="reset">重置</button>
+            <button type="button" id="btn-disable">切换禁用</button>
+            <button type="button" id="btn-external">外部赋值</button>
+            <button type="button" id="btn-reload">模拟模块重载 (HMR)</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>事件与状态日志</h2>
+        <pre id="log">（等待操作…）</pre>
+      </section>
+
+      <section>
+        <h2>最近一次提交结果（来自 Go 测试端点）</h2>
+        <pre id="result">（尚无提交）</pre>
+      </section>
+    </main>
+
+    <script type="module">
+      import { reloadTagInput } from './js/hmr-client.js';
+
+      const form = document.querySelector('#demo-form');
+      const tags = document.querySelector('#tags');
+      const locked = document.querySelector('#locked');
+      const logEl = document.querySelector('#log');
+      const resultEl = document.querySelector('#result');
+      const lines = [];
+
+      function log(text, cls = '') {
+        const time = new Date().toLocaleTimeString();
+        lines.push(`[${time}]${cls ? ` <${cls}>` : ''} ${text}`);
+        logEl.innerHTML = lines.slice(-40).join('\n');
+      }
+
+      for (const type of ['change', 'tag:invalid', 'tag:compositionstart',
+                          'tag:compositionend', 'tag:reloaded']) {
+        tags.addEventListener(type, (event) => {
+          log(`${type} ${JSON.stringify(event.detail ?? {})} origin=${tags.lastOrigin}`);
+        });
+      }
+
+      document.querySelector('#btn-disable').addEventListener('click', () => {
+        tags.toggleAttribute('disabled');
+        log(`disabled = ${tags.hasAttribute('disabled')}`);
+      });
+
+      document.querySelector('#btn-external').addEventListener('click', () => {
+        tags.value = '外部赋值,go-test';
+        log(`外部赋值完成：value=${tags.value}，origin=${tags.lastOrigin}`);
+      });
+
+      document.querySelector('#btn-reload').addEventListener('click', async () => {
+        const version = await reloadTagInput();
+        log(`模块已重载，控制器版本 ${version}；旧监听器应已摘除`, 'log-ok');
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const payload = new FormData(form);
+        log(`提交前 FormData: ${JSON.stringify([...payload.entries()])}`);
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams([...payload.entries()]),
+          });
+          const data = await response.json();
+          resultEl.textContent = JSON.stringify(data, null, 2);
+          log(`服务端响应 ok=${data.ok}${data.ok ? '' : ` reason=${data.reason}`}`,
+              data.ok ? 'log-ok' : 'log-error');
+        } catch (error) {
+          resultEl.textContent = String(error);
+          log(`请求失败：${error.message}`, 'log-error');
+        }
+      });
+
+      log(`页面就绪，locked 控件禁用=${locked.hasAttribute('disabled')}，值=${locked.value}`);
+    </script>
+  </body>
+</html>
