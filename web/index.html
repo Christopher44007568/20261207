@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>嵌套插槽布局编排</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>页面布局组件 · 嵌套插槽编排</h1>
+    <div class="toolbar" role="toolbar" aria-label="布局操作">
+      <button id="btn-add-root" type="button">新增顶层插槽</button>
+      <button id="btn-undo" type="button" disabled>撤销</button>
+      <button id="btn-save" type="button">保存布局</button>
+      <button id="btn-run" type="button">运行嵌套插槽编排</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden role="alert"></div>
+
+  <main class="panels">
+    <section class="panel" aria-labelledby="tree-heading">
+      <h2 id="tree-heading">布局插槽（可拖拽排序 / 嵌套）</h2>
+      <p class="hint">拖拽插槽调整顺序或拖入子列表实现嵌套；也可用每项的上移/下移按钮。缺失内容的插槽显示回退内容。</p>
+      <ul id="slot-tree" class="slot-tree" role="tree" aria-label="页面布局插槽树"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="unassigned-heading">
+      <h2 id="unassigned-heading">待分配区</h2>
+      <p class="hint">被删除插槽的内容会进入这里，可放回布局。</p>
+      <ul id="unassigned-list" class="unassigned-list"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="runs-heading">
+      <h2 id="runs-heading">编排运行记录（可核对依据）</h2>
+      <div id="run-list" class="run-list"></div>
+      <div id="run-detail" class="run-detail" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
