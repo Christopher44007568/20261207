@@ -1,0 +1,87 @@
+{
+  "bizId": "order-page",
+  "title": "订单分页缓存样例",
+  "description": "按业务标识 order-page 回放分页缓存版本管理器：三版订单数据、状态筛选、跨页变更与旧检查点。",
+  "defaultPageSize": 5,
+  "currentVersion": 3,
+  "filters": [
+    {"key": "status", "label": "订单状态", "type": "enum", "options": ["", "pending", "paid", "shipped", "completed", "cancelled"]},
+    {"key": "keyword", "label": "关键词", "type": "text"}
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-12-01T09:00:00+08:00",
+      "note": "首版订单数据",
+      "changedPages": [1],
+      "records": [
+        {"id": "O-1001", "fields": {"orderNo": "SO-1001", "customer": "林晓", "status": "paid", "amount": 128.5, "city": "上海"}},
+        {"id": "O-1002", "fields": {"orderNo": "SO-1002", "customer": "陈默", "status": "pending", "amount": 59.0, "city": "杭州"}},
+        {"id": "O-1003", "fields": {"orderNo": "SO-1003", "customer": "苏晚", "status": "paid", "amount": 249.9, "city": "北京"}},
+        {"id": "O-1004", "fields": {"orderNo": "SO-1004", "customer": "周野", "status": "shipped", "amount": 899.0, "city": "深圳"}},
+        {"id": "O-1005", "fields": {"orderNo": "SO-1005", "customer": "何苗", "status": "cancelled", "amount": 32.0, "city": "广州"}},
+        {"id": "O-1006", "fields": {"orderNo": "SO-1006", "customer": "高翔", "status": "paid", "amount": 1560.0, "city": "成都"}},
+        {"id": "O-1007", "fields": {"orderNo": "SO-1007", "customer": "罗一", "status": "shipped", "amount": 76.4, "city": "武汉"}},
+        {"id": "O-1008", "fields": {"orderNo": "SO-1008", "customer": "唐糖", "status": "pending", "amount": 45.8, "city": "南京"}},
+        {"id": "O-1009", "fields": {"orderNo": "SO-1009", "customer": "韩冰", "status": "completed", "amount": 1299.0, "city": "西安"}},
+        {"id": "O-1010", "fields": {"orderNo": "SO-1010", "customer": "沈括", "status": "paid", "amount": 210.0, "city": "苏州"}},
+        {"id": "O-1011", "fields": {"orderNo": "SO-1011", "customer": "叶蓁", "status": "completed", "amount": 68.0, "city": "长沙"}},
+        {"id": "O-1012", "fields": {"orderNo": "SO-1012", "customer": "方圆", "status": "shipped", "amount": 430.75, "city": "重庆"}}
+      ]
+    },
+    {
+      "version": 2,
+      "at": "2026-12-03T10:30:00+08:00",
+      "note": "首屏订单状态流转与调价，新增 O-1013",
+      "changedPages": [1],
+      "records": [
+        {"id": "O-1001", "fields": {"orderNo": "SO-1001", "customer": "林晓", "status": "shipped", "amount": 138.5, "city": "上海"}},
+        {"id": "O-1002", "fields": {"orderNo": "SO-1002", "customer": "陈默", "status": "paid", "amount": 59.0, "city": "杭州"}},
+        {"id": "O-1003", "fields": {"orderNo": "SO-1003", "customer": "苏晚", "status": "paid", "amount": 249.9, "city": "北京"}},
+        {"id": "O-1004", "fields": {"orderNo": "SO-1004", "customer": "周野", "status": "shipped", "amount": 899.0, "city": "深圳"}},
+        {"id": "O-1005", "fields": {"orderNo": "SO-1005", "customer": "何苗", "status": "cancelled", "amount": 32.0, "city": "广州"}},
+        {"id": "O-1006", "fields": {"orderNo": "SO-1006", "customer": "高翔", "status": "paid", "amount": 1560.0, "city": "成都"}},
+        {"id": "O-1007", "fields": {"orderNo": "SO-1007", "customer": "罗一", "status": "shipped", "amount": 76.4, "city": "武汉"}},
+        {"id": "O-1008", "fields": {"orderNo": "SO-1008", "customer": "唐糖", "status": "pending", "amount": 45.8, "city": "南京"}},
+        {"id": "O-1009", "fields": {"orderNo": "SO-1009", "customer": "韩冰", "status": "completed", "amount": 1299.0, "city": "西安"}},
+        {"id": "O-1010", "fields": {"orderNo": "SO-1010", "customer": "沈括", "status": "paid", "amount": 210.0, "city": "苏州"}},
+        {"id": "O-1011", "fields": {"orderNo": "SO-1011", "customer": "叶蓁", "status": "completed", "amount": 68.0, "city": "长沙"}},
+        {"id": "O-1012", "fields": {"orderNo": "SO-1012", "customer": "方圆", "status": "shipped", "amount": 430.75, "city": "重庆"}},
+        {"id": "O-1013", "fields": {"orderNo": "SO-1013", "customer": "顾里", "status": "paid", "amount": 99.9, "city": "天津"}}
+      ]
+    },
+    {
+      "version": 3,
+      "at": "2026-12-06T15:20:00+08:00",
+      "note": "第二页状态完成流转，末页新增两单",
+      "changedPages": [2, 3],
+      "records": [
+        {"id": "O-1001", "fields": {"orderNo": "SO-1001", "customer": "林晓", "status": "shipped", "amount": 138.5, "city": "上海"}},
+        {"id": "O-1002", "fields": {"orderNo": "SO-1002", "customer": "陈默", "status": "paid", "amount": 59.0, "city": "杭州"}},
+        {"id": "O-1003", "fields": {"orderNo": "SO-1003", "customer": "苏晚", "status": "paid", "amount": 249.9, "city": "北京"}},
+        {"id": "O-1004", "fields": {"orderNo": "SO-1004", "customer": "周野", "status": "shipped", "amount": 899.0, "city": "深圳"}},
+        {"id": "O-1005", "fields": {"orderNo": "SO-1005", "customer": "何苗", "status": "cancelled", "amount": 32.0, "city": "广州"}},
+        {"id": "O-1006", "fields": {"orderNo": "SO-1006", "customer": "高翔", "status": "shipped", "amount": 1560.0, "city": "成都"}},
+        {"id": "O-1007", "fields": {"orderNo": "SO-1007", "customer": "罗一", "status": "shipped", "amount": 76.4, "city": "武汉"}},
+        {"id": "O-1008", "fields": {"orderNo": "SO-1008", "customer": "唐糖", "status": "pending", "amount": 45.8, "city": "南京"}},
+        {"id": "O-1009", "fields": {"orderNo": "SO-1009", "customer": "韩冰", "status": "completed", "amount": 1299.0, "city": "西安"}},
+        {"id": "O-1010", "fields": {"orderNo": "SO-1010", "customer": "沈括", "status": "completed", "amount": 210.0, "city": "苏州"}},
+        {"id": "O-1011", "fields": {"orderNo": "SO-1011", "customer": "叶蓁", "status": "completed", "amount": 68.0, "city": "长沙"}},
+        {"id": "O-1012", "fields": {"orderNo": "SO-1012", "customer": "方圆", "status": "shipped", "amount": 430.75, "city": "重庆"}},
+        {"id": "O-1013", "fields": {"orderNo": "SO-1013", "customer": "顾里", "status": "paid", "amount": 99.9, "city": "天津"}},
+        {"id": "O-1014", "fields": {"orderNo": "SO-1014", "customer": "孟卿", "status": "pending", "amount": 199.0, "city": "青岛"}},
+        {"id": "O-1015", "fields": {"orderNo": "SO-1015", "customer": "白露", "status": "paid", "amount": 356.2, "city": "厦门"}}
+      ]
+    }
+  ],
+  "batchRecords": [
+    {"id": "CV-ORD-01", "page": 1, "dataVersion": 3, "checksum": "sha256:order-p1-v3-9f2c1a"},
+    {"id": "CV-ORD-02", "page": 2, "dataVersion": 3, "checksum": "sha256:order-p2-v3-71be04"},
+    {"id": "CV-ORD-03", "page": 3, "dataVersion": 3, "checksum": "sha256:order-p3-v3-5d88b2"},
+    {"id": "CV-ORD-04", "page": 1, "dataVersion": 3, "checksum": "sha256:order-p1-paid-v3-c0ffee", "payload": {"filterKey": "{\"status\":\"paid\"}"}}
+  ],
+  "checkpoints": [
+    {"id": "cp-order-paid-v1", "name": "旧检查点 · 已支付 (v1)", "note": "回退到 v1 时只保留 status=paid 的记录", "conditions": {"status": "paid"}, "dataVersion": 1},
+    {"id": "cp-order-shipped-v3", "name": "检查点 · 已发货 (v3)", "conditions": {"status": "shipped"}, "dataVersion": 3}
+  ]
+}

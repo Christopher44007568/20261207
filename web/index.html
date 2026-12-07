@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分页缓存版本管理器 · 回放控制台</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --line:#334155; --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --bad:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  header .sub { color:var(--muted); font-size:12px; }
+  select,input,textarea,button { font:inherit; color:var(--txt); background:#0b1220; border:1px solid var(--line); border-radius:7px; padding:7px 9px; }
+  textarea { width:100%; min-height:64px; resize:vertical; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; }
+  button { cursor:pointer; background:#1d4ed8; border-color:#1d4ed8; padding:7px 12px; white-space:nowrap; }
+  button.secondary { background:#334155; border-color:var(--line); }
+  button.ghost { background:transparent; }
+  button.danger { background:#b91c1c; border-color:#b91c1c; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .wrap { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(340px,.9fr); gap:16px; padding:16px 20px; }
+  @media (max-width:1080px){ .wrap { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:16px; }
+  .panel h2 { font-size:14px; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .row label { color:var(--muted); font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; border:1px solid var(--line); }
+  .badge.fresh { color:var(--ok); border-color:#166534; background:#052e16; }
+  .badge.stale { color:var(--warn); border-color:#92400e; background:#451a03; }
+  .badge.pending { color:var(--warn); border-color:#92400e; background:#451a03; }
+  .badge.confirmed { color:var(--ok); border-color:#166534; background:#052e16; }
+  .badge.hit { color:var(--accent); border-color:#075985; background:#082f49; }
+  .hint { font-size:12px; color:var(--muted); }
+  .hint.warn { color:var(--warn); }
+  .hint.bad { color:var(--bad); }
+  pre.raw { background:#0b1220; border:1px solid var(--line); border-radius:8px; padding:10px; max-height:320px; overflow:auto; font-size:11.5px; white-space:pre-wrap; word-break:break-all; }
+  .item-list { max-height:260px; overflow:auto; }
+  .muted { color:var(--muted); }
+  .ok-dot { color:var(--ok); } .warn-dot{ color:var(--warn); } .bad-dot{ color:var(--bad); }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .cp-item,.batch-item { border:1px solid var(--line); border-radius:9px; padding:8px 10px; margin-bottom:8px; background:#0b1220; }
+  .tag { font-size:11px; color:var(--muted); }
+  code { background:#0b1220; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>分页缓存版本管理器</h1>
+  <span class="sub">Go 响应服务 · 按业务标识返回样例 · 回放语义验证控制台</span>
+  <span style="flex:1"></span>
+  <label class="hint">业务标识</label>
+  <select id="bizSelect" style="min-width:200px"></select>
+  <button class="secondary" id="btnReloadBiz">刷新样例</button>
+  <span id="health" class="badge">检查中…</span>
+</header>
+
+<div class="wrap">
+  <div>
+    <section class="panel">
+      <h2>① 分页访问（缓存优先 + 版本提示）</h2>
+      <div class="row">
+        <label>页码</label><input id="page" type="number" value="1" min="1" style="width:80px">
+        <label>每页</label><input id="pageSize" type="number" placeholder="样例默认" min="1" style="width:110px">
+        <label>检查点视图</label><select id="checkpointSelect" style="min-width:220px"><option value="">不应用检查点</option></select>
+      </div>
+      <div id="filterRows" class="grid2"></div>
+      <div class="actions">
+        <button id="btnVisit">访问页面（先显示缓存）</button>
+        <button class="secondary" id="btnRevalidate">重新校验（存新版本修订）</button>
+        <button class="secondary" id="btnAdvance">推进数据版本（只失效受影响页）</button>
+        <button class="ghost" id="btnInvalidateFilter">失效当前筛选</button>
+        <button class="danger" id="btnClearCache">清空缓存（保留草稿）</button>
+      </div>
+      <div id="cacheMeta" class="row" style="margin-top:10px"></div>
+      <div id="viewMeta"></div>
+      <div class="item-list" style="margin-top:8px">
+        <table><thead><tr><th>记录 ID</th><th>字段</th></tr></thead>
+        <tbody id="recordsBody"><tr><td colspan="2" class="muted">尚未访问</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>② 缓存检查</h2>
+      <div class="actions"><button class="secondary" id="btnRefreshCache">刷新缓存条目</button></div>
+      <div class="item-list" style="max-height:220px"><table>
+        <thead><tr><th>Key</th><th>Rev</th><th>DataVer</th><th>状态</th><th>过期</th><th>修订数</th></tr></thead>
+        <tbody id="cacheBody"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>③ 原始响应</h2>
+      <pre class="raw" id="rawOut">// 操作结果会显示在这里</pre>
+    </section>
+  </div>
+
+  <div>
+    <section class="panel">
+      <h2>④ 当前页草稿（清缓存不删除）</h2>
+      <textarea id="draftContent" placeholder="在此编辑当前页草稿，例如：备注、未提交的筛选调整…"></textarea>
+      <div class="actions">
+        <button id="btnSaveDraft">保存草稿</button>
+        <button class="secondary" id="btnGetDraft">读取草稿</button>
+        <button class="ghost" id="btnDeleteDraft">删除草稿</button>
+      </div>
+      <div id="draftMeta" class="hint" style="margin-top:6px"></div>
+    </section>
+
+    <section class="panel">
+      <h2>⑤ 批量缓存版本记录（回执前保持未确认）</h2>
+      <textarea id="batchRecords"></textarea>
+      <div class="actions">
+        <button id="btnCreateBatch">创建批次（pending）</button>
+        <button class="secondary" id="btnRefreshBatches">刷新批次</button>
+      </div>
+      <div id="batchList" style="margin-top:10px"></div>
+    </section>
+
+    <section class="panel">
+      <h2>⑥ 检查点回退（只隐藏不符合条件的记录）</h2>
+      <div class="row">
+        <input id="cpName" placeholder="检查点名称" style="flex:1;min-width:140px">
+        <input id="cpConditions" placeholder='条件 JSON，如 {"status":"paid"}' style="flex:1;min-width:180px">
+        <input id="cpVersion" type="number" placeholder="固定数据版本(可选)" style="width:130px">
+      </div>
+      <div class="actions"><button id="btnCreateCp">创建检查点</button><button class="secondary" id="btnRefreshCp">刷新</button><button class="ghost" id="btnClearCp">取消活动检查点</button></div>
+      <div id="cpList" style="margin-top:10px"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const state = { biz: "", sample: null, lastReq: null, lastResult: null, batches: [] };
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
+  const text = await res.text();
+  let data; try { data = text ? JSON.parse(text) : {}; } catch { data = { raw: text }; }
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+function showRaw(obj) { $("rawOut").textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2); }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function checkHealth() {
+  try { await api("/healthz"); $("health").textContent = "服务正常"; $("health").className = "badge confirmed"; }
+  catch { $("health").textContent = "服务不可用"; $("health").className = "badge stale"; }
+}
+
+async function loadBizList(selectBiz) {
+  const data = await api("/api/biz");
+  const sel = $("bizSelect");
+  sel.innerHTML = (data.biz || []).map(b => `<option value="${esc(b.bizId)}">${esc(b.title)} · ${esc(b.bizId)}</option>`).join("");
+  if (selectBiz) sel.value = selectBiz;
+  state.biz = sel.value;
+  await loadSample();
+}
+
+async function loadSample() {
+  state.biz = $("bizSelect").value;
+  state.sample = await api(`/api/samples/${encodeURIComponent(state.biz)}`);
+  const s = state.sample;
+  $("pageSize").placeholder = "样例默认 " + (s.defaultPageSize || 20);
+  $("batchRecords").value = JSON.stringify(s.batchRecords || [], null, 2);
+  const rows = (s.filters || []).map(f => {
+    if (f.type === "enum") {
+      const opts = (f.options || []).map(o => `<option value="${esc(o)}">${o === "" ? "全部" : esc(o)}</option>`).join("");
+      return `<div><label>${esc(f.label)}（${esc(f.key)}）</label><select data-filter="${esc(f.key)}"><option value="">全部</option>${opts}</select></div>`;
+    }
+    return `<div><label>${esc(f.label)}（${esc(f.key)}）</label><input data-filter="${esc(f.key)}" placeholder="输入关键词"></div>`;
+  }).join("");
+  $("filterRows").innerHTML = rows;
+  await refreshCheckpoints();
+  await refreshCache();
+}
+
+function currentFilter() {
+  const conditions = {};
+  document.querySelectorAll("[data-filter]").forEach(el => {
+    const v = el.value.trim();
+    if (v) conditions[el.dataset.filter] = v;
+  });
+  return { conditions };
+}
+function currentPageRequest() {
+  return {
+    bizId: state.biz,
+    filter: currentFilter(),
+    page: parseInt($("page").value || "1", 10),
+    pageSize: parseInt($("pageSize").value || "0", 10),
+  };
+}
+
+function renderVisit(result) {
+  state.lastResult = result;
+  const c = result.cache || {};
+  const meta = [];
+  meta.push(`<span class="badge hit">${c.hit ? "缓存命中" : "回源"} · ${esc(c.servedFrom || "")}</span>`);
+  meta.push(`<span class="badge ${c.state === "fresh" ? "fresh" : "stale"}">${c.state === "fresh" ? "新鲜" : "过期/失效"}</span>`);
+  meta.push(`<span class="tag">rev ${c.revision ?? "-"} · 缓存数据版本 v${c.cachedDataVersion ?? "-"} · 页级已知 v${c.scopeDataVersion ?? "-"}</span>`);
+  if (c.updateAvailable) meta.push(`<span class="badge stale">可能存在新版本</span>`);
+  if (c.maybeUpdate) meta.push(`<span class="badge stale">已过 TTL，建议校验</span>`);
+  (c.reasons || []).forEach(r => meta.push(`<span class="hint warn">原因: ${esc(r)}</span>`));
+  if (c.revalidateError) meta.push(`<span class="hint bad">重新校验失败，仍显示缓存：${esc(c.revalidateError)}</span>`);
+  $("cacheMeta").innerHTML = meta.join(" ");
+
+  const page = result.page || {};
+  const records = page.records || [];
+  $("recordsBody").innerHTML = records.length ? records.map(r =>
+    `<tr><td><code>${esc(r.id)}</code></td><td class="muted">${esc(JSON.stringify(r.fields || {}))}</td></tr>`).join("")
+    : `<tr><td colspan="2" class="muted">本页无记录</td></tr>`;
+
+  let viewHtml = "";
+  if (result.view) {
+    const v = result.view;
+    viewHtml = `<div class="cp-item">检查点 <b>${esc(v.name)}</b> 回退视图：本页 ${v.totalBeforeMask} 条，显示 ${v.visibleCount} 条，隐藏 ${v.hiddenCount} 条（缓存未删除）` +
+      (v.hidden.length ? `<div class="hint warn" style="margin-top:4px">隐藏：${v.hidden.map(h => esc(h.id)).join(", ")}</div>` : "") + `</div>`;
+  }
+  $("viewMeta").innerHTML = viewHtml;
+}
+
+async function visit(revalidate) {
+  try {
+    const req = currentPageRequest();
+    state.lastReq = req;
+    const params = new URLSearchParams({ biz: req.bizId, page: String(req.page) });
+    if (req.pageSize > 0) params.set("page_size", String(req.pageSize));
+    if (Object.keys(req.filter.conditions).length) params.set("filter", JSON.stringify(req.filter.conditions));
+    const cp = $("checkpointSelect").value;
+    if (cp) params.set("checkpoint", cp);
+    if (revalidate) params.set("revalidate", "1");
+    const result = await api("/api/pages?" + params.toString());
+    renderVisit(result);
+    showRaw(result);
+    await refreshCache();
+  } catch (e) { showRaw({ error: e.message }); }
+}
+
+async function refreshCache() {
+  try {
+    const data = await api("/api/cache");
+    $("cacheBody").innerHTML = (data.entries || []).map(e =>
+      `<tr><td><code>${esc(e.key)}</code></td><td>${e.revision}</td><td>v${e.dataVersion}</td>` +
+      `<td>${e.stale ? `<span class="badge stale">${esc(e.staleReason || "stale")}</span>` : `<span class="badge fresh">fresh</span>`}</td>` +
+      `<td class="tag">${new Date(e.expiresAt).toLocaleTimeString()}</td><td>${e.revisionCount}</td></tr>`).join("") ||
+      `<tr><td colspan="6" class="muted">缓存为空</td></tr>`;
+  } catch (e) { /* ignore */ }
+}
+
+async function advanceVersion() {
+  try {
+    const req = currentPageRequest();
+    const body = { bizId: state.biz, affected: [{ page: req.page, pageSize: req.pageSize || state.sample.defaultPageSize }], note: "控制台推进" };
+    const raw = prompt("推进到哪个数据版本？留空 = 当前版本 +1；如需只失效当前页可直接确认。", "");
+    if (raw === null) return;
+    if (raw.trim() !== "") body.version = parseInt(raw, 10);
+    const result = await api("/api/versions/advance", { method: "POST", body: JSON.stringify(body) });
+    showRaw(result); await refreshCache();
+  } catch (e) { showRaw({ error: e.message }); }
+}
+
+async function invalidateFilter() {
+  try {
+    const req = currentPageRequest();
+    const filterKey = canonicalFilterKey(req.filter.conditions);
+    const result = await api("/api/cache/invalidate", { method: "POST", body: JSON.stringify({
+      selector: { bizId: state.biz, filterKey }
+    }) });
+    showRaw(result); await refreshCache();
+  } catch (e) { showRaw({ error: e.message }); }
+}
+
+function canonicalFilterKey(conditions) {
+  const keys = Object.keys(conditions).sort();
+  const sorted = {};
+  keys.forEach(k => { sorted[k] = conditions[k]; });
+  return JSON.stringify(sorted);
+}
+
+async function clearCache() {
+  if (!confirm("清空该业务的分页缓存？当前页草稿会保留。")) return;
+  try {
+    const result = await api("/api/cache/clear", { method: "POST", body: JSON.stringify({ bizId: state.biz }) });
+    showRaw(result); await refreshCache();
+  } catch (e) { showRaw({ error: e.message }); }
+}
+
+async function saveDraft() {
+  const req = currentPageRequest();
+  const result = await api("/api/drafts", { method: "PUT", body: JSON.stringify({ bizId: state.biz, filter: req.filter, page: req.page, content: $("draftContent").value }) });
+  $("draftMeta").textContent = `已保存 ${result.draft.key} @ ${new Date(result.draft.updatedAt).toLocaleTimeString()}`;
+  showRaw(result);
+}
+async function getDraft() {
+  const req = currentPageRequest();
+  const q = new URLSearchParams({ biz: state.biz, page: String(req.page) });
+  Object.entries(req.filter.conditions).forEach(([k, v]) => q.set("filter." + k, v));
+  const result = await api("/api/drafts?" + q.toString());
+  if (result.draft) { $("draftContent").value = result.draft.content; $("draftMeta").textContent = `草稿存在 ${result.draft.key}`; }
+  else { $("draftMeta").textContent = "当前页暂无草稿"; }
+  showRaw(result);
+}
+async function deleteDraft() {
+  const req = currentPageRequest();
+  const q = new URLSearchParams({ biz: state.biz, page: String(req.page) });
+  Object.entries(req.filter.conditions).forEach(([k, v]) => q.set("filter." + k, v));
+  const result = await api("/api/drafts?" + q.toString(), { method: "DELETE" });
+  $("draftMeta").textContent = result.deleted ? "草稿已删除" : "草稿不存在";
+  showRaw(result);
+}
+
+async function createBatch() {
+  let records;
+  try { records = JSON.parse($("batchRecords").value); } catch (e) { showRaw({ error: "批次记录 JSON 解析失败: " + e.message }); return; }
+  try {
+    const result = await api("/api/batches", { method: "POST", body: JSON.stringify({ bizId: state.biz, records }) });
+    showRaw(result); await refreshBatches();
+  } catch (e) { showRaw({ error: e.message }); }
+}
+async function refreshBatches() {
+  const data = await api("/api/batches?biz=" + encodeURIComponent(state.biz));
+  state.batches = data.batches || [];
+  $("batchList").innerHTML = state.batches.map(b => {
+    const confirmed = b.items.filter(i => i.status === "confirmed").length;
+    const pending = b.items.length - confirmed;
+    return `
+    <div class="batch-item">
+      <div class="row" style="margin:0">
+        <code>${esc(b.id)}</code>
+        <span class="badge ${b.status === "confirmed" ? "confirmed" : "pending"}">${b.status === "confirmed" ? "已确认" : "未确认(pending)"}</span>
+        <span class="tag">${b.items.length} 条 · 已确认 ${confirmed} · 待确认 ${pending}</span>
+      </div>
+      ${b.status !== "confirmed" ? `<div class="row" style="margin-top:6px">
+        <input data-receipt-for="${esc(b.id)}" placeholder="提交回执 ID，如 receipt-20261207-1" style="flex:1">
+        <button class="secondary" onclick="deliverReceipt('${esc(b.id)}')">送达回执</button>
+      </div>` : `<div class="hint ok-dot" style="margin-top:4px">回执 ${esc(b.receiptId)} · ${new Date(b.confirmedAt).toLocaleTimeString()}</div>`}
+    </div>`;
+  }).join("") || `<span class="hint">暂无批次</span>`;
+}
+async function deliverReceipt(id) {
+  const input = document.querySelector(`[data-receipt-for="${id}"]`);
+  const receiptId = (input && input.value.trim()) || ("receipt-" + Date.now());
+  try { const r = await api(`/api/batches/${encodeURIComponent(id)}/receipt`, { method: "POST", body: JSON.stringify({ receiptId }) }); showRaw(r); await refreshBatches(); }
+  catch (e) { showRaw({ error: e.message }); }
+}
+
+async function refreshCheckpoints() {
+  const data = await api("/api/checkpoints?biz=" + encodeURIComponent(state.biz));
+  const cps = data.checkpoints || [];
+  $("checkpointSelect").innerHTML = `<option value="">不应用检查点</option>` + cps.map(c =>
+    `<option value="${esc(c.id)}">${esc(c.name)}${c.dataVersion ? " (v" + c.dataVersion + ")" : ""}</option>`).join("");
+  $("cpList").innerHTML = cps.map(c => `
+    <div class="cp-item">
+      <div class="row" style="margin:0">
+        <b>${esc(c.name)}</b> <code>${esc(c.id)}</code>
+        ${c.dataVersion ? `<span class="tag">固定 v${c.dataVersion}</span>` : ""}
+        <span style="flex:1"></span>
+        <button class="secondary" onclick="rollbackCp('${esc(c.id)}')">回退到此检查点</button>
+      </div>
+      <div class="tag" style="margin-top:4px">条件 ${esc(JSON.stringify(c.conditions))}${c.note ? " · " + esc(c.note) : ""}</div>
+    </div>`).join("") || `<span class="hint">暂无检查点</span>`;
+}
+async function createCheckpoint() {
+  let conditions;
+  try { conditions = JSON.parse($("cpConditions").value || "{}"); } catch (e) { showRaw({ error: "条件 JSON 解析失败: " + e.message }); return; }
+  const body = { bizId: state.biz, name: $("cpName").value, conditions };
+  const v = parseInt($("cpVersion").value || "0", 10);
+  if (v > 0) body.dataVersion = v;
+  try { const r = await api("/api/checkpoints", { method: "POST", body: JSON.stringify(body) }); showRaw(r); await refreshCheckpoints(); }
+  catch (e) { showRaw({ error: e.message }); }
+}
+async function rollbackCp(id) {
+  try { const r = await api(`/api/checkpoints/${encodeURIComponent(id)}/rollback`, { method: "POST" });
+    $("checkpointSelect").value = id; showRaw(r); await visit(false); }
+  catch (e) { showRaw({ error: e.message }); }
+}
+async function clearActiveCp() {
+  try { const r = await api("/api/checkpoints/clear", { method: "POST", body: JSON.stringify({ bizId: state.biz }) });
+    $("checkpointSelect").value = ""; showRaw(r); }
+  catch (e) { showRaw({ error: e.message }); }
+}
+
+$("btnReloadBiz").onclick = () => loadBizList();
+$("bizSelect").onchange = () => loadSample();
+$("btnVisit").onclick = () => visit(false);
+$("btnRevalidate").onclick = () => visit(true);
+$("btnAdvance").onclick = advanceVersion;
+$("btnInvalidateFilter").onclick = invalidateFilter;
+$("btnClearCache").onclick = clearCache;
+$("btnRefreshCache").onclick = refreshCache;
+$("btnSaveDraft").onclick = saveDraft;
+$("btnGetDraft").onclick = getDraft;
+$("btnDeleteDraft").onclick = deleteDraft;
+$("btnCreateBatch").onclick = createBatch;
+$("btnRefreshBatches").onclick = refreshBatches;
+$("btnCreateCp").onclick = createCheckpoint;
+$("btnRefreshCp").onclick = refreshCheckpoints;
+$("btnClearCp").onclick = clearActiveCp;
+
+checkHealth().then(loadBizList);
+refreshBatches();
+</script>
+</body>
+</html>

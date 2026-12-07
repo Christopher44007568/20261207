@@ -1,0 +1,58 @@
+{
+  "bizId": "invoice-page",
+  "title": "发票分页缓存样例",
+  "description": "业务标识 invoice-page：发票状态筛选与版本演进，用于验证筛选作用域失效。",
+  "defaultPageSize": 4,
+  "currentVersion": 2,
+  "filters": [
+    {"key": "state", "label": "发票状态", "type": "enum", "options": ["", "draft", "issued", "paid", "overdue"]},
+    {"key": "buyer", "label": "购方", "type": "text"}
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-11-20T08:00:00+08:00",
+      "note": "十月发票台账",
+      "changedPages": [1],
+      "records": [
+        {"id": "INV-2001", "fields": {"invoiceNo": "INV-2026-2001", "buyer": "蓝鲸科技", "state": "paid", "amount": 12000.0, "tax": 720.0}},
+        {"id": "INV-2002", "fields": {"invoiceNo": "INV-2026-2002", "buyer": "青禾传媒", "state": "issued", "amount": 3600.5, "tax": 216.0}},
+        {"id": "INV-2003", "fields": {"invoiceNo": "INV-2026-2003", "buyer": "远山制造", "state": "draft", "amount": 8800.0, "tax": 528.0}},
+        {"id": "INV-2004", "fields": {"invoiceNo": "INV-2026-2004", "buyer": "蓝鲸科技", "state": "overdue", "amount": 2450.0, "tax": 147.0}},
+        {"id": "INV-2005", "fields": {"invoiceNo": "INV-2026-2005", "buyer": "星野零售", "state": "paid", "amount": 1599.9, "tax": 96.0}},
+        {"id": "INV-2006", "fields": {"invoiceNo": "INV-2026-2006", "buyer": "青禾传媒", "state": "paid", "amount": 4200.0, "tax": 252.0}},
+        {"id": "INV-2007", "fields": {"invoiceNo": "INV-2026-2007", "buyer": "长河物流", "state": "issued", "amount": 6700.0, "tax": 402.0}},
+        {"id": "INV-2008", "fields": {"invoiceNo": "INV-2026-2008", "buyer": "星野零售", "state": "draft", "amount": 980.0, "tax": 58.8}},
+        {"id": "INV-2009", "fields": {"invoiceNo": "INV-2026-2009", "buyer": "远山制造", "state": "paid", "amount": 15300.0, "tax": 918.0}},
+        {"id": "INV-2010", "fields": {"invoiceNo": "INV-2026-2010", "buyer": "白鹭餐饮", "state": "overdue", "amount": 760.0, "tax": 45.6}}
+      ]
+    },
+    {
+      "version": 2,
+      "at": "2026-12-05T11:00:00+08:00",
+      "note": "催款后两张逾期发票转为已付，新增一张",
+      "changedPages": [1, 3],
+      "records": [
+        {"id": "INV-2001", "fields": {"invoiceNo": "INV-2026-2001", "buyer": "蓝鲸科技", "state": "paid", "amount": 12000.0, "tax": 720.0}},
+        {"id": "INV-2002", "fields": {"invoiceNo": "INV-2026-2002", "buyer": "青禾传媒", "state": "issued", "amount": 3600.5, "tax": 216.0}},
+        {"id": "INV-2003", "fields": {"invoiceNo": "INV-2026-2003", "buyer": "远山制造", "state": "issued", "amount": 8800.0, "tax": 528.0}},
+        {"id": "INV-2004", "fields": {"invoiceNo": "INV-2026-2004", "buyer": "蓝鲸科技", "state": "paid", "amount": 2450.0, "tax": 147.0}},
+        {"id": "INV-2005", "fields": {"invoiceNo": "INV-2026-2005", "buyer": "星野零售", "state": "paid", "amount": 1599.9, "tax": 96.0}},
+        {"id": "INV-2006", "fields": {"invoiceNo": "INV-2026-2006", "buyer": "青禾传媒", "state": "paid", "amount": 4200.0, "tax": 252.0}},
+        {"id": "INV-2007", "fields": {"invoiceNo": "INV-2026-2007", "buyer": "长河物流", "state": "issued", "amount": 6700.0, "tax": 402.0}},
+        {"id": "INV-2008", "fields": {"invoiceNo": "INV-2026-2008", "buyer": "星野零售", "state": "draft", "amount": 980.0, "tax": 58.8}},
+        {"id": "INV-2009", "fields": {"invoiceNo": "INV-2026-2009", "buyer": "远山制造", "state": "paid", "amount": 15300.0, "tax": 918.0}},
+        {"id": "INV-2010", "fields": {"invoiceNo": "INV-2026-2010", "buyer": "白鹭餐饮", "state": "paid", "amount": 760.0, "tax": 45.6}},
+        {"id": "INV-2011", "fields": {"invoiceNo": "INV-2026-2011", "buyer": "蓝鲸科技", "state": "issued", "amount": 5400.0, "tax": 324.0}}
+      ]
+    }
+  ],
+  "batchRecords": [
+    {"id": "CV-INV-01", "page": 1, "dataVersion": 2, "checksum": "sha256:inv-p1-v2-a1"},
+    {"id": "CV-INV-02", "page": 2, "dataVersion": 2, "checksum": "sha256:inv-p2-v2-b2"},
+    {"id": "CV-INV-03", "page": 3, "dataVersion": 2, "checksum": "sha256:inv-p3-v2-c3"}
+  ],
+  "checkpoints": [
+    {"id": "cp-invoice-overdue-v1", "name": "旧检查点 · 逾期发票 (v1)", "conditions": {"state": "overdue"}, "dataVersion": 1}
+  ]
+}

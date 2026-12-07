@@ -1,0 +1,37 @@
+{
+  "bizId": "ticket-page",
+  "title": "工单分页缓存样例",
+  "description": "业务标识 ticket-page：客服工单按优先级/渠道筛选，演示多业务隔离的回放。",
+  "defaultPageSize": 3,
+  "currentVersion": 1,
+  "filters": [
+    {"key": "priority", "label": "优先级", "type": "enum", "options": ["", "P0", "P1", "P2", "P3"]},
+    {"key": "channel", "label": "渠道", "type": "enum", "options": ["", "web", "app", "phone", "email"]}
+  ],
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-12-07T08:30:00+08:00",
+      "note": "今日早班工单快照",
+      "changedPages": [1],
+      "records": [
+        {"id": "T-3001", "fields": {"title": "支付回调延迟", "priority": "P0", "channel": "phone", "assignee": "值班组A"}},
+        {"id": "T-3002", "fields": {"title": "导出报表乱码", "priority": "P1", "channel": "web", "assignee": "数据组"}},
+        {"id": "T-3003", "fields": {"title": "登录验证码收不到", "priority": "P1", "channel": "app", "assignee": "账号组"}},
+        {"id": "T-3004", "fields": {"title": "发票抬头修改", "priority": "P2", "channel": "email", "assignee": "财务组"}},
+        {"id": "T-3005", "fields": {"title": "深色模式建议", "priority": "P3", "channel": "web", "assignee": "产品组"}},
+        {"id": "T-3006", "fields": {"title": "App 闪退", "priority": "P1", "channel": "app", "assignee": "客户端组"}},
+        {"id": "T-3007", "fields": {"title": "账单金额异议", "priority": "P0", "channel": "phone", "assignee": "财务组"}},
+        {"id": "T-3008", "fields": {"title": "通知推送重复", "priority": "P2", "channel": "app", "assignee": "客户端组"}}
+      ]
+    }
+  ],
+  "batchRecords": [
+    {"id": "CV-TKT-01", "page": 1, "dataVersion": 1, "checksum": "sha256:tkt-p1-v1-x1"},
+    {"id": "CV-TKT-02", "page": 2, "dataVersion": 1, "checksum": "sha256:tkt-p2-v1-x2"},
+    {"id": "CV-TKT-03", "page": 3, "dataVersion": 1, "checksum": "sha256:tkt-p3-v1-x3"}
+  ],
+  "checkpoints": [
+    {"id": "cp-ticket-p0-v1", "name": "旧检查点 · P0 工单", "conditions": {"priority": "P0"}, "dataVersion": 1}
+  ]
+}
