@@ -1,0 +1,3 @@
+proxy/bin/
+node_modules/
+*.log

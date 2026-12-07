@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>异步任务缓存工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>异步任务缓存工作台</h1>
+      <p class="sub">输入 / 版本 / 共享子任务三段键 · 命中与重算可区分 · 来源删除联动失效 · Go 代理联调</p>
+    </header>
+
+    <main>
+      <section class="card" id="run-panel">
+        <h2>1. 任务执行</h2>
+        <div class="grid">
+          <label>任务
+            <select id="task-name">
+              <option value="report">report（含共享子任务 enrich）</option>
+              <option value="flaky">flaky（首次失败，可重算）</option>
+            </select>
+          </label>
+          <label>输入 id
+            <input id="task-input" value="a" />
+          </label>
+          <label>来源 id（删除即联动失效）
+            <input id="task-source" value="src-1" />
+          </label>
+          <label>TTL(ms)
+            <input id="task-ttl" type="number" value="8000" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-run">运行</button>
+          <button id="btn-force">强制重算</button>
+          <button id="btn-retry">失败重算</button>
+          <button id="btn-cancel" class="warn">取消</button>
+          <button id="btn-bump">升级版本</button>
+        </div>
+        <div id="run-result" class="result"></div>
+      </section>
+
+      <section class="card" id="batch-panel">
+        <h2>2. 旧版本恢复 + 批量处理（两类结果独立展示）</h2>
+        <div class="btn-row">
+          <button id="btn-restore-batch">恢复旧快照并批量</button>
+          <button id="btn-batch">普通批量</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>缓存命中 / 回放</h3>
+            <ul id="batch-hits" class="bucket hit"></ul>
+          </div>
+          <div>
+            <h3>真实重新计算</h3>
+            <ul id="batch-recomputed" class="bucket miss"></ul>
+          </div>
+        </div>
+        <ul id="batch-errors" class="bucket error"></ul>
+      </section>
+
+      <section class="card" id="source-panel">
+        <h2>3. 来源管理</h2>
+        <div class="btn-row">
+          <label>删除来源
+            <input id="delete-source" value="src-1" />
+          </label>
+          <button id="btn-delete-source" class="warn">删除并联动失效</button>
+        </div>
+        <div id="source-result" class="result"></div>
+      </section>
+
+      <section class="card" id="proxy-panel">
+        <h2>4. Go 请求代理联调</h2>
+        <div class="btn-row">
+          <button id="btn-proxy-run">代理执行</button>
+          <button id="btn-proxy-replay">回放同一结果</button>
+          <button id="btn-proxy-fail">编排下一次失败</button>
+          <button id="btn-proxy-records">刷新调用记录</button>
+          <button id="btn-proxy-reset" class="warn">重置代理</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>任务</th><th>模式</th><th>状态</th><th>幂等键</th></tr></thead>
+          <tbody id="proxy-records"></tbody>
+        </table>
+      </section>
+
+      <section class="card" id="merge-panel">
+        <h2>5. 并发编辑合并保护</h2>
+        <p class="sub">先在“本地查询”里输入内容（标记编辑中），再点后台合并，编辑内容不会被挤掉。</p>
+        <div class="grid">
+          <label>标题（未聚焦编辑）
+            <input id="merge-title" />
+          </label>
+          <label>本地查询（编辑中受保护）
+            <input id="merge-query" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-local-edit">标记本地编辑</button>
+          <button id="btn-bg-merge">后台合并到达</button>
+          <button id="btn-accept-remote">冲突时采用后台值</button>
+        </div>
+        <div id="merge-result" class="result"></div>
+      </section>
+
+      <section class="card" id="cache-panel">
+        <h2>6. 缓存条目</h2>
+        <button id="btn-refresh-cache">刷新</button>
+        <table>
+          <thead><tr><th>id</th><th>状态</th><th>版本</th><th>来源</th><th>子任务键</th><th>恢复自</th></tr></thead>
+          <tbody id="cache-rows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

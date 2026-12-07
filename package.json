@@ -1,0 +1,16 @@
+{
+  "name": "async-task-cache-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "按输入参数缓存异步任务的前端工作台：命中/过期/取消/失败重算、共享子任务隔离、来源删除失效、版本防护、Go 代理联调、并发合并保护",
+  "scripts": {
+    "vendor": "mkdir -p web/vendor && cp src/core/*.js web/vendor/",
+    "test": "npm run vendor && node --test 'test/**/*.test.js'",
+    "smoke": "go -C proxy build -o bin/proxy . && node test/smoke.js",
+    "serve": "go run ./proxy"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
