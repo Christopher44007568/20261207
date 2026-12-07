@@ -1,0 +1,14 @@
+{
+  "name": "pullrefresh-coordinator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile pull-to-refresh conflict coordinator with a Go feed service",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"web-tests/**/*.test.js\"",
+    "serve": "go run ./cmd/feedservice"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
