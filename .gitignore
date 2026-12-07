@@ -1,0 +1,11 @@
+# Build output
+/focus-editor
+/focus-editor.exe
+/.runtime/
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+*.swp

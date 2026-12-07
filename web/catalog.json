@@ -1,0 +1,23 @@
+{
+  "catalogVersion": "focus-catalog-20261207",
+  "schema": "focus-target-catalog/v1",
+  "sections": [
+    { "id": "buttons", "label": "真实按钮", "testid": "section-buttons", "hint": "原生 <button> 与链接式按钮" },
+    { "id": "links", "label": "链接", "testid": "section-links", "hint": "原生 <a href>，含站内与外链" },
+    { "id": "composites", "label": "复合控件", "testid": "section-composites", "hint": "标签页、分段控件、开关、自定义下拉" }
+  ],
+  "targets": [
+    { "id": "btn-primary", "section": "buttons", "kind": "button", "label": "主要按钮", "tag": "button", "testid": "target-btn-primary", "selector": "[data-focus-target=\"btn-primary\"]", "coordinate": "buttons/btn-primary/outline", "radius": 8, "bg": "#0969da", "focusable": true },
+    { "id": "btn-secondary", "section": "buttons", "kind": "button", "label": "次要按钮", "tag": "button", "testid": "target-btn-secondary", "selector": "[data-focus-target=\"btn-secondary\"]", "coordinate": "buttons/btn-secondary/outline", "radius": 8, "bg": "#f6f8fa", "focusable": true },
+    { "id": "btn-danger", "section": "buttons", "kind": "button", "label": "危险按钮", "tag": "button", "testid": "target-btn-danger", "selector": "[data-focus-target=\"btn-danger\"]", "coordinate": "buttons/btn-danger/outline", "radius": 8, "bg": "#cf222e", "focusable": true },
+    { "id": "btn-ghost", "section": "buttons", "kind": "button", "label": "幽灵按钮", "tag": "button", "testid": "target-btn-ghost", "selector": "[data-focus-target=\"btn-ghost\"]", "coordinate": "buttons/btn-ghost/outline", "radius": 8, "bg": "transparent", "focusable": true },
+    { "id": "btn-disabled", "section": "buttons", "kind": "button", "label": "禁用按钮", "tag": "button", "testid": "target-btn-disabled", "selector": "[data-focus-target=\"btn-disabled\"]", "coordinate": "buttons/btn-disabled/outline", "radius": 8, "bg": "#f6f8fa", "focusable": false },
+    { "id": "link-docs", "section": "links", "kind": "link", "label": "文档中心（站内）", "tag": "a", "href": "/normal", "testid": "target-link-docs", "selector": "[data-focus-target=\"link-docs\"]", "coordinate": "links/link-docs/outline", "radius": 2, "bg": "transparent", "focusable": true },
+    { "id": "link-external", "section": "links", "kind": "link", "label": "外部规范（新标签）", "tag": "a", "href": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html", "external": true, "testid": "target-link-external", "selector": "[data-focus-target=\"link-external\"]", "coordinate": "links/link-external/outline", "radius": 2, "bg": "transparent", "focusable": true },
+    { "id": "link-inline", "section": "links", "kind": "link", "label": "行内链接", "tag": "a", "href": "#stage", "testid": "target-link-inline", "selector": "[data-focus-target=\"link-inline\"]", "coordinate": "links/link-inline/outline", "radius": 2, "bg": "transparent", "focusable": true },
+    { "id": "cmp-tabs", "section": "composites", "kind": "tabs", "label": "标签页复合控件", "tag": "div", "role": "tablist", "testid": "target-cmp-tabs", "selector": "[data-focus-target=\"cmp-tabs\"]", "coordinate": "composites/cmp-tabs/outline", "radius": 10, "bg": "#ffffff", "focusable": true, "composite": true, "children": ["tab-overview", "tab-outline", "tab-metrics"] },
+    { "id": "cmp-segmented", "section": "composites", "kind": "segmented", "label": "分段选择控件", "tag": "div", "role": "radiogroup", "testid": "target-cmp-segmented", "selector": "[data-focus-target=\"cmp-segmented\"]", "coordinate": "composites/cmp-segmented/outline", "radius": 10, "bg": "#f6f8fa", "focusable": true, "composite": true, "children": ["seg-light", "seg-dark", "seg-hc"] },
+    { "id": "cmp-switch", "section": "composites", "kind": "switch", "label": "自定义开关", "tag": "button", "role": "switch", "testid": "target-cmp-switch", "selector": "[data-focus-target=\"cmp-switch\"]", "coordinate": "composites/cmp-switch/outline", "radius": 999, "bg": "#0969da", "focusable": true, "composite": true, "children": [] },
+    { "id": "cmp-combobox", "section": "composites", "kind": "combobox", "label": "自定义下拉选择", "tag": "button", "role": "combobox", "testid": "target-cmp-combobox", "selector": "[data-focus-target=\"cmp-combobox\"]", "coordinate": "composites/cmp-combobox/outline", "radius": 8, "bg": "#ffffff", "focusable": true, "composite": true, "children": ["opt-light", "opt-dark", "opt-hc"] }
+  ]
+}

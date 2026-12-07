@@ -1,0 +1,17 @@
+{
+  "name": "focus-outline-theme-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "焦点轮廓主题编辑器：浅色/深色/高对比度对比、真实控件预览、原子导入、Go 焦点轮 mock 与恢复台账",
+  "scripts": {
+    "check:js": "for f in web/js/*.js web/normal.js; do node --check \"$f\" || exit 1; done; if [ -f e2e/smoke.mjs ]; then node --check e2e/smoke.mjs || exit 1; fi",
+    "test": "node --test test/js/*.test.js",
+    "test:all": "npm run check:js && npm test && go vet ./... && go test ./...",
+    "server": "go run ./cmd/focus-editor -addr 127.0.0.1:18009",
+    "e2e": "node e2e/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

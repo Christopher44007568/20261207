@@ -1,0 +1,9 @@
+{
+  "schema": "not-a-real-schema",
+  "version": 0,
+  "outlines": {
+    "light": { "color": "not-a-color", "width": 99, "style": "blink", "offset": 40 },
+    "dark": { "color": "#58a6ff", "width": 3, "style": "solid", "offset": 2 },
+    "hc": { "color": "#ffe500", "width": 3, "style": "solid", "offset": 2 }
+  }
+}

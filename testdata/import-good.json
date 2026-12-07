@@ -1,0 +1,10 @@
+{
+  "schema": "focus-outline-theme/v1",
+  "version": 7,
+  "updatedAt": "2026-12-07T00:00:00Z",
+  "outlines": {
+    "light": { "color": "#0d9488", "width": 3, "style": "solid", "offset": 2 },
+    "dark": { "color": "#2dd4bf", "width": 3, "style": "solid", "offset": 2 },
+    "hc": { "color": "#ffff00", "width": 3, "style": "solid", "offset": 2 }
+  }
+}

@@ -1,0 +1,84 @@
+/* Normal consumer page: only the PUBLISHED theme variables are applied by
+   normal.js on .normal-page. The editor draft never reaches this document. */
+:root {
+  --normal-surface: #ffffff;
+  --normal-text: #1f2328;
+  --normal-muted: #57606a;
+  --normal-border: #d0d7de;
+  --normal-primary-bg: #0969da;
+  --normal-primary-text: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--normal-surface);
+  color: var(--normal-text);
+  line-height: 1.6;
+}
+
+.normal-page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: #0969da; color: #fff; padding: 8px 14px; border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 32px; border-bottom: 1px solid var(--normal-border);
+  background: #fff; position: sticky; top: 0; z-index: 10;
+}
+.site-logo { font-weight: 700; font-size: 18px; color: var(--normal-text); text-decoration: none; }
+.site-nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+.fo-normal-link { color: #0969da; text-decoration: none; font-weight: 600; }
+.fo-normal-link:hover { text-decoration: underline; }
+
+.hero { padding: 72px 32px 48px; max-width: 980px; margin: 0 auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--normal-muted); margin: 0 0 12px; }
+.hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; margin: 0 0 16px; }
+.hero-copy { font-size: 17px; color: var(--normal-muted); max-width: 720px; }
+.hero-actions { display: flex; gap: 12px; margin: 28px 0 18px; flex-wrap: wrap; }
+.normal-version-line { color: var(--normal-muted); font-size: 14px; }
+.normal-version-line code { background: #f6f8fa; border: 1px solid var(--normal-border); border-radius: 6px; padding: 2px 8px; }
+
+.fo-normal-btn {
+  font: inherit; font-weight: 600; border-radius: 8px; padding: 11px 20px; cursor: pointer;
+  border: 1px solid transparent; transition: transform .05s ease, background .15s ease;
+}
+.fo-normal-btn:active { transform: translateY(1px); }
+.fo-normal-btn--primary { background: var(--normal-primary-bg); color: var(--normal-primary-text); }
+.fo-normal-btn--primary:hover { filter: brightness(1.08); }
+.fo-normal-btn--secondary { background: #f6f8fa; color: var(--normal-text); border-color: var(--normal-border); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; padding: 24px 32px 56px; max-width: 1100px; margin: 0 auto; width: 100%; }
+.feature-card { border: 1px solid var(--normal-border); border-radius: 14px; padding: 22px; background: #fff; }
+.feature-card h2 { margin: 0 0 8px; font-size: 18px; }
+.feature-card p { margin: 0 0 14px; color: var(--normal-muted); font-size: 14.5px; }
+
+.site-footer { margin-top: auto; border-top: 1px solid var(--normal-border); padding: 22px 32px; color: var(--normal-muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+.normal-switch-row { display: flex; gap: 8px; align-items: center; }
+.normal-error { color: #cf222e; padding: 24px; }
+
+/* The published focus ring. Variables are set on .normal-page by normal.js. */
+.normal-page [data-normal-target]:focus-visible,
+.normal-page .skip-link:focus-visible {
+  outline: var(--fo-outline-width, 3px) var(--fo-outline-style, solid) var(--fo-outline-color, #0969da);
+  outline-offset: var(--fo-outline-offset, 2px);
+  border-radius: 6px;
+}
+
+/* Print never paints the interactive edit/published focus ring. */
+@media print {
+  .site-header, .hero-actions, .site-footer .normal-switch-row, .skip-link { display: none !important; }
+  .normal-page [data-normal-target]:focus,
+  .normal-page [data-normal-target]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  body { background: #fff; color: #000; }
+}

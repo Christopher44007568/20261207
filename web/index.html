@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>焦点轮廓主题编辑器</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <div class="brand-text">
+        <h1>焦点轮廓主题编辑器</h1>
+        <p class="brand-sub">浅色 / 深色 / 高对比度对比 · 真实控件 · 焦点轮恢复台账</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="contract-badge" data-testid="contract-badge">focus-outline-theme/v1</span>
+      <span class="version-badge" data-testid="theme-version">主题 v1</span>
+      <span class="server-status" data-testid="server-status" data-state="loading">Mock server 连接中…</span>
+      <button type="button" class="fo-btn fo-btn--ghost" data-testid="print-check" id="print-check">打印检查</button>
+      <a class="fo-btn fo-btn--ghost" data-testid="open-normal-page" href="/normal" target="_blank" rel="noopener">普通页面 ↗</a>
+      <button type="button" class="fo-btn" data-testid="import-open" id="import-open">导入主题</button>
+      <button type="button" class="fo-btn fo-btn--primary" data-testid="publish-theme" id="publish-theme">保存并发布</button>
+      <button type="button" class="fo-btn fo-btn--ghost" data-testid="export-theme" id="export-theme">导出 JSON</button>
+    </div>
+  </header>
+
+  <div class="system-banner" data-testid="system-rule-banner" hidden>
+    <strong>系统规则优先：</strong>检测到系统「高对比度 / 强制颜色（forced-colors）」或「增强对比度」偏好，高对比度分区的实际轮廓由系统规则（Highlight / CanvasText）决定，编辑器颜色仅作建议。
+  </div>
+
+  <main class="layout">
+    <aside class="panel panel-tokens" aria-label="轮廓令牌编辑">
+      <section class="card">
+        <h2>环境模式</h2>
+        <div class="mode-tabs" role="tablist" aria-label="对比环境" data-testid="env-tabs">
+          <button type="button" role="tab" class="mode-tab" data-mode-tab="light" aria-pressed="true" data-testid="mode-tab-light">浅色</button>
+          <button type="button" role="tab" class="mode-tab" data-mode-tab="dark" aria-pressed="false" data-testid="mode-tab-dark">深色</button>
+          <button type="button" role="tab" class="mode-tab" data-mode-tab="hc" aria-pressed="false" data-testid="mode-tab-hc">高对比度</button>
+        </div>
+        <p class="mode-hint" data-testid="mode-hint">正在编辑 <strong id="mode-label">浅色</strong> 环境的轮廓令牌；三环境对比卡片始终并列展示已发布结果。</p>
+      </section>
+
+      <section class="card">
+        <h2>目标分区 <span class="card-hint">改颜色只预览此分区</span></h2>
+        <div class="scope-segmented" role="group" aria-label="目标分区" data-testid="target-section">
+          <button type="button" class="scope-btn is-active" data-section-scope="buttons" aria-pressed="true" data-testid="scope-buttons">真实按钮</button>
+          <button type="button" class="scope-btn" data-section-scope="links" aria-pressed="false" data-testid="scope-links">链接</button>
+          <button type="button" class="scope-btn" data-section-scope="composites" aria-pressed="false" data-testid="scope-composites">复合控件</button>
+        </div>
+        <p class="scope-note" data-testid="scope-note">颜色修改仅作用于「<span id="scope-label">真实按钮</span>」分区的真实控件；其他分区保留各自来源版本，保存并发布后全局同步。</p>
+      </section>
+
+      <section class="card token-card">
+        <h2>轮廓令牌</h2>
+        <label class="token-row">
+          <span class="token-label">轮廓颜色</span>
+          <span class="color-field">
+            <input type="color" id="token-color" data-testid="token-color" value="#0969da">
+            <code class="color-value" id="token-color-value" data-testid="token-color-value">#0969da</code>
+          </span>
+        </label>
+        <label class="token-row token-row--range">
+          <span class="token-label">宽度 <code id="token-width-value" data-testid="token-width-value">3px</code></span>
+          <input type="range" id="token-width" data-testid="token-width" min="1" max="8" step="1" value="3">
+        </label>
+        <label class="token-row">
+          <span class="token-label">样式</span>
+          <select id="token-style" data-testid="token-style">
+            <option value="solid">solid 实线</option>
+            <option value="dashed">dashed 虚线</option>
+            <option value="dotted">dotted 点线</option>
+            <option value="double">double 双线</option>
+          </select>
+        </label>
+        <label class="token-row token-row--range">
+          <span class="token-label">偏移 <code id="token-offset-value" data-testid="token-offset-value">2px</code></span>
+          <input type="range" id="token-offset" data-testid="token-offset" min="0" max="8" step="1" value="2">
+        </label>
+        <div class="token-source">草稿来源版本：<code id="draft-source" data-testid="draft-source">v1</code>（未发布，颜色为分区即时预览）</div>
+      </section>
+
+      <section class="card">
+        <h2>遮挡探针</h2>
+        <label class="switch-row">
+          <input type="checkbox" id="occlusion-toggle" data-testid="occlusion-toggle">
+          <span>在目标分区叠加悬浮遮挡条</span>
+        </label>
+        <p class="card-hint">开启后焦点轮实测焦点环被覆盖比例；超过 8% 会生成带待办坐标的差异。</p>
+      </section>
+    </aside>
+
+    <section class="stage-column" aria-label="真实控件预览">
+      <section class="compare-wrap">
+        <header class="section-title-row">
+          <h2>三环境对比：可见性 · 对比度 · 遮挡</h2>
+          <span class="card-hint">数值对应已发布主题的三环境令牌</span>
+        </header>
+        <div id="compare-mount" data-testid="compare-mount"></div>
+      </section>
+      <section class="stage-wrap">
+        <header class="section-title-row">
+          <h2>真实控件舞台</h2>
+          <span class="card-hint">真实 button / a / 标签页 / 分段 / 开关 / 下拉；Tab 遍历，点击或运行焦点轮检查轮廓</span>
+        </header>
+        <div id="stage-mount" data-testid="stage-mount"></div>
+      </section>
+    </section>
+
+    <aside class="panel panel-audit" aria-label="焦点轮与恢复控制台">
+      <section class="card round-card" data-testid="round-panel">
+        <header class="card-head">
+          <h2>焦点轮环节</h2>
+          <code class="round-source-badge" data-testid="round-source-version">v1</code>
+        </header>
+        <p class="round-context" data-testid="round-context">上下文快照：尚未运行</p>
+
+        <div class="round-controls">
+          <label class="field-row">
+            <span class="field-label">所选对象</span>
+            <select id="round-object-select" class="fo-select" data-testid="round-object-select"></select>
+          </label>
+          <fieldset class="filter-row" data-testid="filter-kinds">
+            <legend class="field-label">过滤条件（分区）</legend>
+            <div class="filter-checks">
+              <label><input type="checkbox" data-filter-kind="button" checked> 按钮</label>
+              <label><input type="checkbox" data-filter-kind="link" checked> 链接</label>
+              <label><input type="checkbox" data-filter-kind="composite" checked> 复合控件</label>
+            </div>
+          </fieldset>
+          <label class="field-row">
+            <span class="field-label">搜索坐标 / 标签</span>
+            <input type="search" id="round-query" class="fo-input" data-testid="round-query" placeholder="如 btn-primary / 标签页">
+          </label>
+          <label class="field-row">
+            <span class="field-label">Go mock 异常策略</span>
+            <select id="fault-mode" class="fo-select" data-testid="fault-mode">
+              <option value="off">正常延迟响应</option>
+              <option value="occlude-once" selected>第 2 步异常（仅一次，可恢复）</option>
+              <option value="timeout-always">持续超时异常（演练反复恢复）</option>
+            </select>
+          </label>
+          <label class="field-row field-row--range">
+            <span class="field-label">响应延迟 <code id="round-delay-value" data-testid="round-delay-value">120ms</code></span>
+            <input type="range" id="round-delay" data-testid="round-delay" min="0" max="600" step="20" value="120">
+          </label>
+          <div class="round-actions">
+            <button type="button" class="fo-btn fo-btn--primary" id="run-round" data-testid="run-round">运行焦点轮</button>
+            <button type="button" class="fo-btn fo-btn--warn" id="recover-round" data-testid="recover-round" hidden>从错误点恢复</button>
+            <button type="button" class="fo-btn fo-btn--ghost" id="skip-op" data-testid="skip-op" hidden>跳过该步</button>
+          </div>
+        </div>
+
+        <div class="round-status-host" data-testid="round-status-host"></div>
+
+        <section class="console-section">
+          <h3>差异列表 <span class="section-sub">每条带来源版本与待办坐标</span></h3>
+          <div class="diff-list" data-testid="diff-list"></div>
+        </section>
+
+        <section class="console-section">
+          <h3>每轮操作台账 <span class="section-sub">来源版本 · 错误点</span></h3>
+          <div class="ledger-wrap">
+            <table class="ledger-table" data-testid="ledger-table">
+              <thead>
+                <tr><th>#</th><th>目标坐标</th><th>来源版本</th><th>状态</th><th>延迟</th><th>错误点</th><th>时间</th></tr>
+              </thead>
+              <tbody data-testid="ledger-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="console-section">
+          <h3>恢复过程</h3>
+          <div class="recovery-timeline" data-testid="recovery-timeline"></div>
+        </section>
+      </section>
+    </aside>
+  </main>
+
+  <dialog class="import-dialog" id="import-dialog" data-testid="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-inner">
+      <h2 id="import-title">导入焦点轮廓主题</h2>
+      <p class="dialog-hint">候选主题先在本地完整校验、再由 Go 服务原子提交；任何失败都不会留下半应用主题，当前旧值自动恢复。</p>
+      <label class="import-field">主题 JSON 文件
+        <input type="file" id="import-file" data-testid="import-file" accept="application/json,.json">
+      </label>
+      <label class="import-field">或粘贴主题 JSON
+        <textarea id="import-paste" data-testid="import-paste" rows="8" spellcheck="false" placeholder='{"schema":"focus-outline-theme/v1","version":2,"outlines":{"light":{...},"dark":{...},"hc":{...}}}'></textarea>
+      </label>
+      <div class="import-error" id="import-error" data-testid="import-error" hidden></div>
+      <div class="dialog-actions">
+        <button type="button" class="fo-btn fo-btn--ghost" id="import-sample" data-testid="import-sample">填入示例</button>
+        <span class="dialog-spacer"></span>
+        <button type="button" class="fo-btn fo-btn--ghost" id="import-cancel" data-testid="import-cancel">取消</button>
+        <button type="button" class="fo-btn fo-btn--primary" id="import-confirm" data-testid="import-confirm">校验并导入</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" data-testid="toast-stack" aria-live="polite"></div>
+  <div id="announcer" class="sr-only" aria-live="polite" role="status"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
